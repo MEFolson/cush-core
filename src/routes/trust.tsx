@@ -44,7 +44,7 @@ function TrustPage() {
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Ledger</p>
             <h2 className="mt-4 font-display text-3xl font-normal">The book is the evidence.</h2>
             <p className="mt-5 max-w-[40ch] text-sm leading-relaxed text-muted">
-              The design writes every posting to the Cush Blockchain, an append only ledger hash linked with BLAKE3. Multi-entity books
+              The design writes every posting to the Cush Blockchain, an append only ledger hash linked with BLAKE3, which is quantum resistant. No RSA anywhere in the stack. Multi-entity books
               across companies, countries, and currencies. Agents follow rules the
               institution writes.
             </p>
