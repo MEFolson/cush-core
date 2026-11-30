@@ -189,7 +189,7 @@ const pageCopy = {
   trustDescription:
     "Immutable BLAKE3 ledger, agents under mandate, and principals with decades in payments. Built to be examined.",
   trustLedgerLead:
-    "The design writes every posting to the Cush Blockchain, an append only ledger hash linked with BLAKE3. Multi-entity books across companies, countries, and currencies. Agents follow rules the institution writes.",
+    "The design writes every posting to the Cush Blockchain, an append only ledger hash linked with BLAKE3, which is quantum resistant. No RSA anywhere in the stack. Multi-entity books across companies, countries, and currencies. Agents follow rules the institution writes.",
   insightsDescription: "Articles from Cush on the design of Cush Core and the Cush Blockchain.",
   insightsLead:
     "Notes from the Cush team on how Cush Core and the Cush Blockchain are designed for banks, payment companies and central banks.",

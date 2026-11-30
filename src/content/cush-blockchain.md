@@ -14,7 +14,7 @@ At Cush, we think the ledger itself should be the evidence. That is the idea beh
 
 The word blockchain carries baggage. For many people it means public networks, open participation and one global chain that every transaction must wait on. The Cush Blockchain is none of those things. It is a permissioned ledger designed for banks. Nodes are known and registered. The coordinators act as a registry and control which nodes may join, so the network is not open to anyone.
 
-The defining choice is that there is no single global chain. Every customer keeps its own tamper evident chain of events, and so does every account and every contract. Each chain is append only and hash linked with BLAKE3, so records are added and never modified. Where a transaction touches several customers or accounts, a shared transaction identifier ties the entries together. Micro blocks summarise runs of events, and projections give current state for queries without changing the chain underneath.
+The defining choice is that there is no single global chain. Every customer keeps its own tamper evident chain of events, and so does every account and every contract. Each chain is append only and hash linked with BLAKE3, which is quantum resistant, so records are added and never modified. No RSA anywhere in the stack. Where a transaction touches several customers or accounts, a shared transaction identifier ties the entries together. Micro blocks summarise runs of events, and projections give current state for queries without changing the chain underneath.
 
 Why does this matter? Because a posting for one customer never has to wait on the rest of the network. And because the history of each customer can be read, verified and handed to an auditor as one coherent record.
 
