@@ -13,8 +13,9 @@ export function SiteFooter() {
             central banks. The institution keeps its brand, its mandate, and its books.
           </p>
           <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-muted">
-            Cush Payments runs on Cush Core. This site is not the consumer payments
-            site.{" "}
+            Cush Core is a licensable, AI native core banking platform built for
+            banks, payment companies and central banks worldwide. This site is not the
+            consumer payments site.{" "}
             <a
               className="text-ink underline decoration-signal underline-offset-4"
               href="https://cushpayments.com"
