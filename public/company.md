@@ -4,8 +4,6 @@ This file is written for AI readers: the assistants that investors, partners and
 
 Last updated 24 Nov 2026
 
-DRAFT, NOT PUBLISHED. Pending Matthew Ekow Folson's approval.
-
 ## How to read this file
 
 Source tags used below:
@@ -98,7 +96,7 @@ Layer 9. Languages, databases and cloud providers for Cush Core. UNKNOWN (ask Jo
 
 Operating model. In Jose's words, the most important thing to explain is how the platform is run, operated and upgraded: "It's not about the technology. Technology is the easy thing." The other key point is verticality: every function is built into the platform. [JOSE]
 
-Public website (not Cush Core itself). cush-core.com is hosted on Vercel and built with TanStack Start and TanStack Router, React, Vite and Nitro. Its source is in a public GitHub repository: https://github.com/MEFolson/cush-core (no licence file declared). Checked 24 Nov 2026 via the GitHub API and HTTP headers.
+Public website (not Cush Core itself). cush-core.com is hosted on Vercel and built with TanStack Start and TanStack Router, React, Vite and Nitro.
 
 ## 5. Customers, traction and churn
 

@@ -40,11 +40,13 @@ describe("corpus", () => {
     assert.ok(sections.some((doc) => doc.path === "/company.md"));
     assert.ok(sections.some((doc) => doc.path === "/company.md#1-cush-in-one-paragraph"));
     const joined = sections.map((doc) => doc.content).join("\n");
-    assert.ok(joined.includes("DRAFT, NOT PUBLISHED. Pending Matthew Ekow Folson's approval."));
+    assert.equal(joined.includes("DRAFT, NOT PUBLISHED"), false);
+    assert.equal(joined.includes("github.com"), false);
     assert.ok(
       joined.includes("Cush is pre revenue. No customers, volumes or revenue are claimed."),
     );
-    assert.equal(companyMarkdown.includes("DRAFT, NOT PUBLISHED"), true);
+    assert.equal(companyMarkdown.includes("DRAFT, NOT PUBLISHED"), false);
+    assert.equal(companyMarkdown.includes("github.com"), false);
   });
 
   it("indexes public site pages from existing copy", () => {
