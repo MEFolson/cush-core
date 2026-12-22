@@ -305,7 +305,6 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
     const corePayload = {
       schema: "cush-core.verification-receipt.v1",
       disclaimer: "Illustrative settlement and cryptographic simulator output (not live production banking data).",
-      generatedAtUtc: new Date().toISOString(),
       corridor: {
         origin: origin.label,
         destination: dest.label,
@@ -461,7 +460,7 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
   }
 
   function handleDownloadReceipt() {
-    const json = JSON.stringify(receiptObject, null, 2);
+    const json = JSON.stringify({ ...receiptObject, exportedAtUtc: new Date().toISOString() }, null, 2);
     const blob = new Blob([json], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
