@@ -8,14 +8,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-ink text-paper hover:bg-ink-soft",
-        invert: "bg-paper text-ink hover:bg-paper-2",
-        night: "bg-night text-night-fg hover:bg-night-2",
+        primary: "bg-night text-night-fg hover:bg-night-3",
+        invert: "bg-paper text-night hover:bg-paper-2",
+        night: "bg-night-2 text-night-fg border border-night-line hover:bg-night-3",
         outline:
           "border border-line bg-transparent text-ink hover:border-ink-soft hover:bg-paper-2",
         ghost: "bg-transparent text-ink hover:bg-paper-2",
         nightOutline:
-          "border border-night-line bg-transparent text-night-fg hover:border-night-muted",
+          "border border-night-line bg-transparent text-night-fg hover:border-night-muted hover:bg-night-2",
       },
       size: {
         default: "h-11 rounded-md px-5",

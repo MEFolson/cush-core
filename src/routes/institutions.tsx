@@ -1,9 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageIntro } from "@/components/page-intro";
 import { SiteShell } from "@/components/site-shell";
-import { Button } from "@/components/ui/button";
-import { pageMeta } from "@/lib/page-meta";
 import { CopySection } from "@/components/copy-section";
+import { CostModelSlider } from "@/components/cost-model-slider";
+import { PrincipalsBand } from "@/components/principals-band";
+import { ClosingCtaBand } from "@/components/closing-cta-band";
+import { pageMeta } from "@/lib/page-meta";
 import { brandsEcho, customerNetwork } from "@/lib/copy-v2";
 import { institutions } from "@/lib/site";
 
@@ -31,11 +33,11 @@ function InstitutionsPage() {
         <div className="mx-auto grid max-w-6xl lg:grid-cols-12">
           <figure className="border-b border-line px-5 py-10 sm:px-8 lg:col-span-5 lg:border-b-0 lg:border-r lg:py-16">
             <img
-              src="/images/global-towers.jpg"
-              alt="Institutional skyline. Global banks and Tier 1 houses that must still explain the books."
+              src="/images/global-towers.webp"
+              alt="Institutional skyline representing global banks and Tier 1 financial institutions"
               className="aspect-[4/5] w-full object-cover"
-              width={1280}
-              height={800}
+              width={1400}
+              height={787}
               loading="lazy"
             />
             <figcaption className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
@@ -45,43 +47,25 @@ function InstitutionsPage() {
           <div className="px-5 py-12 sm:px-8 lg:col-span-7 lg:py-16 lg:pl-12">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">The meeting</p>
             <p className="mt-5 max-w-[36ch] font-display text-3xl font-normal leading-snug sm:text-4xl">
-              The core has to survive the supervisor, the correspondent, and the board.
+              Your licence. Your brand. Your books.
             </p>
-            <p className="mt-6 max-w-[65ch] text-base leading-relaxed text-muted">
-              A payments overlay can demo a journey. It cannot answer for the books.
-              Cush Core is specified for the institution that already has a licence,
-              a brand, and a duty to explain postings. Cush Payments, the remittance
-              business, runs on this platform. It is a separate site.
+            <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-muted">
+              Global banks, Tier 1 institutions, correspondent networks and central banks cannot
+              hand their system of record to a multi tenant SaaS vendor. Cush Core is licensable
+              core banking infrastructure going into production in 2027, designed to run sidecar
+              beside incumbent estates or power greenfield regulated entities from day one.
             </p>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              <a
-                className="text-ink underline decoration-signal underline-offset-4"
-                href="https://cushpayments.com"
-                target="_blank"
-                rel="noreferrer"
-              >
-                cushpayments.com
-              </a>
-              {" · "}
-              <a
-                className="text-ink underline decoration-signal underline-offset-4"
-                href="https://cushpayments.com/core"
-                target="_blank"
-                rel="noreferrer"
-              >
-                cushpayments.com/core
-              </a>
+            <p className="mt-4 max-w-[58ch] text-base leading-relaxed text-muted">
+              Cush Payments is designed to run on Cush Core as a consumer payments brand, while
+              banks and central banks license Cush Core directly under their own supervision and brand.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Buyers</p>
-          <h2 className="mt-4 max-w-[22ch] font-display text-3xl font-normal">Four mandates. One system of record.</h2>
-        </div>
-        <div className="mx-auto hidden max-w-6xl border-t border-line px-5 sm:px-8 lg:grid lg:grid-cols-12">
+      {/* Mandates list */}
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto hidden max-w-6xl grid-cols-12 px-8 lg:grid">
           <p className="col-span-1 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">No.</p>
           <p className="col-span-4 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Institution</p>
           <p className="col-span-7 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Stance</p>
@@ -110,19 +94,25 @@ function InstitutionsPage() {
         </div>
       </section>
 
-      <CopySection block={customerNetwork} />
-
-      <section className="bg-paper">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="max-w-[48ch] text-sm leading-relaxed text-muted">
-            If you already run international, correspondent, or a multi-entity book,
-            the briefing walks the stack against that mandate.
-          </p>
-          <Button asChild>
-            <Link to="/briefing">Request a briefing</Link>
-          </Button>
+      {/* Interactive Operating Cost Model Slider */}
+      <section className="border-b border-line bg-paper-2/50 py-16 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <CostModelSlider />
         </div>
       </section>
+
+      <CopySection block={customerNetwork} />
+
+      {/* Principals Band */}
+      <PrincipalsBand />
+
+      <ClosingCtaBand
+        eyebrow="Institutional licensing"
+        title="Walk the stack against your mandate."
+        body="If you run an international, correspondent, central bank or multi entity book, book a private briefing directly with the principals."
+        secondaryHref="/platform"
+        secondaryLabel="Configure a product blueprint"
+      />
     </SiteShell>
   );
 }

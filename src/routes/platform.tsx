@@ -1,14 +1,14 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ArchitectureExplorer } from "@/components/architecture-explorer";
 import { BlueprintStudio } from "@/components/blueprint-studio";
-import { RailIndex } from "@/components/rail-index";
+import { RailMesh } from "@/components/rail-mesh";
 import { PageIntro } from "@/components/page-intro";
 import { SiteShell } from "@/components/site-shell";
-import { Button } from "@/components/ui/button";
-import { products } from "@/lib/site";
 import { AdoptionPaths } from "@/components/adoption-paths";
-import { pageMeta } from "@/lib/page-meta";
+import { ClosingCtaBand } from "@/components/closing-cta-band";
 import { CopyAddition, CopyFaq, CopySection } from "@/components/copy-section";
+import { pageMeta } from "@/lib/page-meta";
+import { products } from "@/lib/site";
 import {
   brandsOneBook,
   contractIsProduct,
@@ -27,7 +27,7 @@ export const Route = createFileRoute("/platform")({
     pageMeta({
       title: "Architecture",
       description:
-        "Four layers under one examination: product catalogue, orchestration, immutable ledger, and multi-rail connectivity.",
+        "Four layers under one examination: product catalogue, orchestration, immutable BLAKE3 ledger, and multi rail connectivity.",
     }),
   component: PlatformPage,
 });
@@ -42,13 +42,15 @@ function PlatformPage() {
         lead="Many institutions still stitch a domestic core, a payments hub, and a card processor. Cush Core is the book, the agents, and the rails, licensable under your name."
       />
 
+      {/* Visual 4-Layer Architecture Explorer */}
       <section className="border-b border-line bg-paper">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
           <ArchitectureExplorer />
         </div>
       </section>
 
-      <section className="border-b border-line bg-paper">
+      {/* Product Catalogue */}
+      <section className="border-b border-line bg-paper-2/40">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-20">
           <div className="lg:col-span-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Catalogue</p>
@@ -59,7 +61,7 @@ function PlatformPage() {
             the institution. The examination sees one book.
           </p>
         </div>
-        <ul className="mx-auto max-w-6xl border-t border-line">
+        <ul className="mx-auto max-w-6xl border-t border-line bg-paper">
           {products.map((item, i) => (
             <li key={item.id} className="border-b border-line">
               <div className="grid gap-2 px-5 py-6 sm:px-8 lg:grid-cols-12 lg:gap-8">
@@ -81,11 +83,11 @@ function PlatformPage() {
       </section>
 
       <CopySection block={operatorPortal} />
-
       <CopySection block={scaleOut} />
 
-      <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
+      {/* Visual Blueprint Studio */}
+      <section className="border-b border-line bg-paper-2/50">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
           <BlueprintStudio />
           <div className="mt-12 grid gap-10 lg:grid-cols-2">
             <CopyAddition block={contractIsProduct} />
@@ -96,64 +98,53 @@ function PlatformPage() {
 
       <CopySection block={replayExact} />
 
+      {/* Interactive RailMesh */}
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Adoption</p>
-            <h2 className="mt-4 font-display text-3xl font-normal">Sidecar, replatform, or greenfield.</h2>
-          </div>
-          <p className="max-w-[65ch] text-sm leading-relaxed text-muted lg:col-span-7 lg:pt-10">
-            The same licensable core. Three ways in, so the board does not have to
-            bet the house on a weekend.
-          </p>
-        </div>
-        <div className="mx-auto max-w-6xl px-5 pb-16 sm:px-8">
-          <AdoptionPaths />
-        </div>
-      </section>
-
-      <section className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Connectivity</p>
-            <h2 className="mt-4 font-display text-3xl font-normal text-ink">On-ramp in. Off-ramp out.</h2>
-          </div>
-          <p className="max-w-[48ch] text-sm leading-relaxed text-muted lg:col-span-5">
-            Faster Payments, SEPA, Fedwire, cards, and SWIFT inbound. CHAPS, TARGET2,
-            FAST, PIX, and SWIFT outbound. Routing follows rules you set. The ledger is the book.
-          </p>
-        </div>
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <RailIndex />
-        </div>
-        <div className="mx-auto max-w-6xl px-5 pt-12 sm:px-8 lg:grid lg:grid-cols-12">
-          <div className="lg:col-span-8 lg:col-start-5">
-            <CopyAddition
-              block={{ ...paymentsProcessing, faq: undefined }}
-            />
-            <div className="mt-6 max-w-[65ch] border-l-2 border-signal pl-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Rails</p>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">{paymentsRailsLine}</p>
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
+                Multi rail clearing
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-normal">
+                Inbound and outbound rails on one book.
+              </h2>
             </div>
-            {paymentsProcessing.faq ? (
-              <div className="max-w-[65ch]">
-                <CopyFaq faq={paymentsProcessing.faq} />
-              </div>
-            ) : null}
+            <p className="max-w-[56ch] text-sm leading-relaxed text-muted lg:col-span-6">
+              {paymentsRailsLine}
+            </p>
           </div>
-        </div>
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-12 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="max-w-[48ch] text-sm leading-relaxed text-muted">
-            Commercial terms, including the per-customer model, are set in the briefing
-            and recorded under Governance.
-          </p>
-          <Button asChild>
-            <Link to="/briefing">Discuss a licence</Link>
-          </Button>
+          <RailMesh />
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <CopyAddition block={paymentsProcessing} />
+            <CopyAddition block={openBanking} />
+          </div>
         </div>
       </section>
 
-      <CopySection block={openBanking} last />
+      {/* Adoption Paths */}
+      <section className="border-b border-line bg-paper-2/40">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
+            Adoption paths
+          </p>
+          <h2 className="mt-3 max-w-[20ch] font-display text-3xl font-normal sm:text-4xl">
+            Coexist beside your incumbent core from day one.
+          </h2>
+          <div className="mt-10">
+            <AdoptionPaths />
+          </div>
+          {replayExact.faq ? <div className="mt-10"><CopyFaq faq={replayExact.faq} /></div> : null}
+        </div>
+      </section>
+
+      <ClosingCtaBand
+        eyebrow="Architecture walkthrough"
+        title="Examine all four layers under your mandate."
+        body="Walk through the Product Catalogue Studio, balanced NUMERIC(24,8) double entry envelopes and multi rail clearing with our Chief Architect."
+        secondaryHref="/sandbox"
+        secondaryLabel="Try the tamper demo"
+      />
     </SiteShell>
   );
 }

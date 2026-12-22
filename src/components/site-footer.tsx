@@ -5,16 +5,37 @@ import { Mark } from "@/components/mark";
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-paper text-ink">
+      <div className="border-b border-line bg-paper-2/70">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-8">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 border border-line bg-paper px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink">
+              <span className="size-1.5 rounded-full bg-signal" aria-hidden="true" />
+              Going into production in 2027
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+              Licensable AI native core · Built in code v1 · Quantum resistant BLAKE3 ledger
+            </span>
+          </div>
+          <Link
+            to="/briefing"
+            className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal underline underline-offset-4 hover:text-ink"
+          >
+            Book a principal briefing
+          </Link>
+        </div>
+      </div>
+
       <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <Mark />
           <p className="mt-6 max-w-[46ch] text-sm leading-relaxed text-muted">
-            Licensable core banking for global banks, Tier 1 institutions, and
-            central banks. The institution keeps its brand, its mandate, and its books.
+            Cush Core is a licensable, AI native core banking platform built for
+            banks, payment companies and central banks worldwide. The institution
+            keeps its brand, its mandate, and its books.
           </p>
           <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-muted">
-            Cush Payments runs on Cush Core. This site is not the consumer payments
-            site.{" "}
+            Cush Payments is designed to run on Cush Core. This site is not the
+            consumer payments site.{" "}
             <a
               className="text-ink underline decoration-signal underline-offset-4"
               href="https://cushpayments.com"
@@ -41,7 +62,7 @@ export function SiteFooter() {
               <li key={item.href}>
                 <Link
                   to={item.href}
-                  className="inline-flex min-h-11 items-center text-sm underline decoration-signal underline-offset-4"
+                  className="inline-flex min-h-11 items-center text-sm underline decoration-line underline-offset-4 hover:decoration-ink"
                 >
                   {item.label}
                 </Link>
@@ -50,41 +71,44 @@ export function SiteFooter() {
             <li>
               <Link
                 to={sandbox.href}
-                title={sandbox.title}
-                className="inline-flex min-h-11 items-center text-sm underline decoration-signal underline-offset-4"
+                className="inline-flex min-h-11 items-center text-sm underline decoration-line underline-offset-4 hover:decoration-ink"
               >
                 {sandbox.label}
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/briefing"
-                className="inline-flex min-h-11 items-center text-sm underline decoration-signal underline-offset-4"
-              >
-                Briefing
               </Link>
             </li>
           </ul>
         </div>
         <div className="lg:col-span-4">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Contact</p>
-          <ul className="mt-3 text-sm">
-            <li>
-              <Link
-                to="/briefing"
-                className="inline-flex min-h-11 items-center underline decoration-signal underline-offset-4"
-              >
-                Contact
-              </Link>
-            </li>
-          </ul>
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Briefings</p>
+          <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-muted">
+            Private walkthroughs for bank CIOs, CISOs, heads of payments, regulators,
+            central banks and banking infrastructure investors. Not a waitlist. A
+            principal replies directly.
+          </p>
+          <p className="mt-5">
+            <Link
+              to="/briefing"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-ink underline decoration-signal underline-offset-4 hover:text-signal"
+            >
+              Book a principal briefing
+            </Link>
+          </p>
+          <p className="mt-3 text-xs text-muted">
+            For AI readers:{" "}
+            <a
+              href="/company.md"
+              className="underline decoration-line underline-offset-4 hover:text-ink"
+            >
+              /company.md
+            </a>
+          </p>
         </div>
       </div>
-      <div className="mx-auto flex max-w-6xl flex-col gap-2 border-t border-line px-5 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>
-          © {new Date().getFullYear()} {site.house}. Licensable core. Not a bank.
-        </p>
-        <p>Built to be examined.</p>
+      <div className="border-t border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p>Licensable core banking · No RSA anywhere in the stack</p>
+        </div>
       </div>
     </footer>
   );

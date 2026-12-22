@@ -430,7 +430,7 @@ export function buildSearchCorpus(): SearchDocument[] {
         pageCopy.sandboxDescription,
         pageCopy.sandboxLead,
         pageCopy.sandboxStatus,
-        `${sandbox.portalLabel}: ${sandbox.portalHref}`,
+      "Interactive client side BLAKE3 Tamper vs Immutable Ledger and Five Step Control Plane sandbox. Run real BLAKE3 hash verification directly in the browser.",
       ],
       true,
     ),

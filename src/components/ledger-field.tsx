@@ -52,7 +52,7 @@ export function LedgerField({ className }: { className?: string }) {
       const startY = cy - spread / 2;
 
       const glow = ctx.createRadialGradient(cx, cy, 12, cx, cy, 160);
-      glow.addColorStop(0, hexAlpha(tok.signal, 0.2));
+      glow.addColorStop(0, hexAlpha("#d96b6b", 0.2));
       glow.addColorStop(1, hexAlpha(tok.night, 0));
       ctx.fillStyle = glow;
       ctx.beginPath();
@@ -79,7 +79,7 @@ export function LedgerField({ className }: { className?: string }) {
         const c1 = { x: mid, y: p0.y };
         const c2 = { x: mid, y: p3.y };
 
-        ctx.strokeStyle = inbound ? hexAlpha(tok.signal, 0.35) : hexAlpha(tok.nightFg, 0.18);
+        ctx.strokeStyle = inbound ? hexAlpha("#d96b6b", 0.35) : hexAlpha(tok.nightFg, 0.18);
         ctx.lineWidth = 1.25;
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
@@ -89,42 +89,42 @@ export function LedgerField({ className }: { className?: string }) {
         if (!reduce) {
           const p = (t * 0.22 + i * 0.11) % 1;
           const pt = bezier(p, p0, c1, c2, p3);
-          ctx.fillStyle = inbound ? tok.signal : tok.nightFg;
+          ctx.fillStyle = inbound ? "#d96b6b" : tok.nightFg;
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, inbound ? 3.4 : 2.6, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = inbound ? hexAlpha(tok.signal, 0.22) : hexAlpha(tok.nightFg, 0.12);
+          ctx.fillStyle = inbound ? hexAlpha("#d96b6b", 0.22) : hexAlpha(tok.nightFg, 0.12);
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, 9, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        ctx.fillStyle = inbound ? hexAlpha(tok.signal, 0.16) : tok.night2;
-        ctx.strokeStyle = inbound ? tok.signal : hexAlpha(tok.nightFg, 0.28);
+        ctx.fillStyle = inbound ? hexAlpha("#d96b6b", 0.16) : tok.night2;
+        ctx.strokeStyle = inbound ? "#d96b6b" : hexAlpha(tok.nightFg, 0.28);
         ctx.lineWidth = 1.25;
         roundRectPath(ctx, node.x - 30, node.y - 14, 60, 28, 4);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = inbound ? tok.signal : tok.nightFg;
+        ctx.fillStyle = inbound ? "#d96b6b" : tok.nightFg;
         ctx.font = "500 10px 'IBM Plex Mono', ui-monospace, monospace";
         ctx.textAlign = "center";
         ctx.fillText(node.code, node.x, node.y + 3);
       });
 
-      drawCoreMark(ctx, cx, cy, compact ? 52 : 64, tok.nightFg, tok.signal);
-      ctx.fillStyle = tok.signal;
+      drawCoreMark(ctx, cx, cy, compact ? 52 : 64, tok.nightFg, "#d96b6b");
+      ctx.fillStyle = "#d96b6b";
       ctx.font = "400 9px 'IBM Plex Mono', ui-monospace, monospace";
       ctx.textAlign = "center";
       ctx.fillText("BLAKE3", cx, cy + (compact ? 42 : 52));
 
       ctx.textAlign = "start";
-      ctx.fillStyle = tok.signal;
+      ctx.fillStyle = "#d96b6b";
       ctx.font = "500 10px 'IBM Plex Mono', ui-monospace, monospace";
-      ctx.fillText("ON-RAMP", leftX - 30, startY - 28);
+      ctx.fillText("ON RAMP", leftX - 30, startY - 28);
       ctx.fillStyle = tok.nightMuted;
-      ctx.fillText("OFF-RAMP", rightX - 32, startY - 28);
+      ctx.fillText("OFF RAMP", rightX - 32, startY - 28);
 
-      ctx.fillStyle = hexAlpha(tok.signal, 0.9);
+      ctx.fillStyle = hexAlpha("#d96b6b", 0.9);
       ctx.fillText("HEAD  " + hashNibble(90 + Math.floor(t * 0.2)), 20, 28);
 
       const tapeY = height - 36;
@@ -139,7 +139,7 @@ export function LedgerField({ className }: { className?: string }) {
   }, []);
 
   return (
-    <div ref={wrapRef} className={cn("relative overflow-hidden bg-paper", className)}>
+    <div ref={wrapRef} className={cn("relative overflow-hidden bg-night", className)}>
       <canvas ref={canvasRef} className="absolute inset-0 size-full" aria-hidden="true" />
     </div>
   );
