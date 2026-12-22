@@ -7,6 +7,7 @@ import { ExamFaq } from "@/components/exam-faq";
 import { ClosingCtaBand } from "@/components/closing-cta-band";
 import { CopyAddition, CopySection } from "@/components/copy-section";
 import { pageMeta } from "@/lib/page-meta";
+import { DetailsDrawer } from "@/components/details-drawer";
 import {
   accessControl,
   authentication,
@@ -99,9 +100,18 @@ function TrustPage() {
           </div>
           <dl className="lg:col-span-7">
             {trustPoints.map((item) => (
-              <div key={item.title} className="grid gap-2 border-b border-line px-5 py-7 last:border-b-0 sm:px-10 lg:grid-cols-12 lg:gap-6">
-                <dt className="font-display text-xl lg:col-span-5">{item.title}</dt>
-                <dd className="max-w-[52ch] text-sm leading-relaxed text-muted lg:col-span-7">{item.body}</dd>
+              <div key={item.title} className="border-b border-line last:border-b-0">
+                <details className="group/item details-drawer">
+                  <summary className="grid min-h-14 cursor-pointer list-none gap-2 px-5 py-7 sm:px-10 lg:grid-cols-12 lg:gap-6 [&::-webkit-details-marker]:hidden">
+                    <dt className="font-display text-xl lg:col-span-9">{item.title}</dt>
+                    <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-signal lg:col-span-3 lg:justify-end">
+                      <span aria-hidden="true" className="text-sm leading-none transition-transform duration-150 group-open/item:rotate-45">+</span>
+                      <span className="group-open/item:hidden">Read full details</span>
+                      <span className="hidden group-open/item:inline">Hide details</span>
+                    </span>
+                  </summary>
+                  <dd className="details-drawer-body max-w-[60ch] px-5 pb-7 text-sm leading-relaxed text-muted sm:px-10">{item.body}</dd>
+                </details>
               </div>
             ))}
           </dl>
@@ -114,7 +124,7 @@ function TrustPage() {
       <CopySection block={cushBlockchain} />
 
       <section className="border-b border-line bg-paper-2/40">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-20">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Lineage</p>
             <h2 className="mt-4 font-display text-3xl font-normal">Controls the officer already knows.</h2>
@@ -126,33 +136,37 @@ function TrustPage() {
               in more than one country. Preparation is a design claim. It is not a
               licence already granted.
             </p>
-            <p>
-              Direct CHAPS lineage: the founder led the first non bank PSP onboarded
-              by the Bank of England as a Direct CHAPS member.
-            </p>
-            <p>
-              Multi jurisdiction books: UK Ltd, Singapore Pte, and US Inc. Isolation
-              on one control plane, not three vendor estates.
-            </p>
-            <div className="grid gap-8 pt-4 sm:grid-cols-2">
-              <CopyAddition block={complianceByDesign} />
-              <CopyAddition block={securityLayers} />
-              <CopyAddition block={authentication} />
-              <CopyAddition block={accessControl} />
-              <CopyAddition block={observability} />
-            </div>
+            <DetailsDrawer className="pt-2" label="View technical notes" hideLabel="Hide technical notes">
+              <div className="space-y-5">
+                <p>
+                  Direct CHAPS lineage: the founder led the first non bank PSP onboarded
+                  by the Bank of England as a Direct CHAPS member.
+                </p>
+                <p>
+                  Multi jurisdiction books: UK Ltd, Singapore Pte, and US Inc. Isolation
+                  on one control plane, not three vendor estates.
+                </p>
+              </div>
+              <div className="grid gap-8 pt-8 sm:grid-cols-2">
+                <CopyAddition block={complianceByDesign} />
+                <CopyAddition block={securityLayers} />
+                <CopyAddition block={authentication} />
+                <CopyAddition block={accessControl} />
+                <CopyAddition block={observability} />
+              </div>
+            </DetailsDrawer>
           </div>
         </div>
       </section>
 
       {/* Principals */}
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Principals</p>
           <h2 className="mt-3 font-display text-3xl font-normal">Who sits at the table.</h2>
-          <ul className="mt-8 grid gap-6 md:grid-cols-3">
+          <ul className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {leadership.map((person) => (
-              <li key={person.name} className="border border-line bg-paper-2/40 p-6">
+              <li key={person.name} className="border-t border-line pt-5">
                 <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                   {person.role}
                 </p>
@@ -166,7 +180,7 @@ function TrustPage() {
 
       {/* Examination FAQ */}
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
             Examination questions
           </p>

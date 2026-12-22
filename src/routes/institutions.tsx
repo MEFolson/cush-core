@@ -76,14 +76,23 @@ function InstitutionsPage() {
         <ul className="mx-auto max-w-6xl border-t border-line">
           {institutions.map((item) => (
             <li key={item.id} id={item.id} className="scroll-mt-24 border-b border-line">
-              <div className="grid gap-3 px-5 py-8 sm:px-8 lg:grid-cols-12 lg:gap-8">
-                <p className="font-mono text-xs text-signal lg:col-span-1">{item.index}</p>
-                <div className="lg:col-span-4">
-                  <h3 className="font-display text-2xl font-normal">{item.name}</h3>
-                  <p className="mt-2 text-sm italic text-ink-soft">{item.title}</p>
+              <details className="group/item details-drawer">
+                <summary className="grid min-h-14 cursor-pointer list-none gap-3 px-5 py-8 sm:px-8 lg:grid-cols-12 lg:gap-8 [&::-webkit-details-marker]:hidden">
+                  <p className="font-mono text-xs text-signal lg:col-span-1">{item.index}</p>
+                  <div className="lg:col-span-4">
+                    <h3 className="font-display text-2xl font-normal">{item.name}</h3>
+                    <p className="mt-2 text-sm italic text-ink-soft">{item.title}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-signal lg:col-span-7 lg:justify-end">
+                    <span aria-hidden="true" className="text-sm leading-none transition-transform duration-150 group-open/item:rotate-45">+</span>
+                    <span className="group-open/item:hidden">Read full details</span>
+                    <span className="hidden group-open/item:inline">Hide details</span>
+                  </span>
+                </summary>
+                <div className="details-drawer-body grid gap-3 px-5 pb-8 sm:px-8 lg:grid-cols-12 lg:gap-8">
+                  <p className="max-w-[65ch] text-sm leading-relaxed text-muted lg:col-span-7 lg:col-start-6">{item.body}</p>
                 </div>
-                <p className="max-w-[65ch] text-sm leading-relaxed text-muted lg:col-span-7">{item.body}</p>
-              </div>
+              </details>
             </li>
           ))}
         </ul>
@@ -98,7 +107,7 @@ function InstitutionsPage() {
       </section>
 
       {/* Interactive Operating Cost Model Slider */}
-      <section className="border-b border-line bg-paper-2/50 py-16 lg:py-20">
+      <section className="border-b border-line bg-paper-2/50 py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <CostModelSlider />
         </div>

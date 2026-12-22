@@ -1,4 +1,5 @@
 import { adoptionPaths } from "@/lib/site";
+import { DetailsDrawer } from "@/components/details-drawer";
 
 export function AdoptionPaths() {
   return (
@@ -11,7 +12,9 @@ export function AdoptionPaths() {
           </p>
           <div className="lg:col-span-9">
             <h3 className="font-display text-2xl font-normal">{path.title}</h3>
-            <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-muted">{path.body}</p>
+            <DetailsDrawer className="mt-2">
+              <p className="max-w-[65ch] text-sm leading-relaxed text-muted">{path.body}</p>
+            </DetailsDrawer>
           </div>
         </li>
       ))}

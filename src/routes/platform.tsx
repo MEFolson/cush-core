@@ -9,6 +9,7 @@ import { AdoptionPaths } from "@/components/adoption-paths";
 import { ClosingCtaBand } from "@/components/closing-cta-band";
 import { CopyAddition, CopyFaq, CopySection } from "@/components/copy-section";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { DetailsDrawer } from "@/components/details-drawer";
 import { EXECUTIVE_LENSES, EXECUTIVE_LENS_LIST, parseExecutiveLens, type ExecutiveLensId } from "@/lib/executive-lens";
 import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/page-meta";
@@ -72,7 +73,7 @@ function PlatformPage() {
 
       {/* Executive Lens Architecture Strip */}
       <section className="border-b border-line bg-paper-2/50">
-        <ScrollReveal className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+        <ScrollReveal className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Platform executive lens">
               {EXECUTIVE_LENS_LIST.map((item) => {
@@ -85,10 +86,10 @@ function PlatformPage() {
                     aria-selected={active}
                     onClick={() => handleSelectLens(item.id)}
                     className={cn(
-                      "min-h-9 border px-3 font-mono text-xs transition-colors",
+                      "min-h-9 border-b-2 px-1 pb-1 pt-1 font-mono text-xs transition-colors sm:mr-4",
                       active
-                        ? "border-night bg-night text-night-fg font-medium"
-                        : "border-line bg-paper text-muted hover:text-ink",
+                        ? "border-night text-ink font-medium"
+                        : "border-transparent text-muted hover:text-ink",
                     )}
                   >
                     {item.label}
@@ -109,9 +110,9 @@ function PlatformPage() {
               Export {activeLens.label} Boardroom Brief →
             </Link>
           </div>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {activeLens.architectureHighlights.map((item) => (
-              <div key={item.title} className="border border-line bg-paper p-5">
+              <div key={item.title} className="border-t border-line pt-5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
                   {item.tag}
                 </p>
@@ -125,14 +126,14 @@ function PlatformPage() {
 
       {/* Visual 4-Layer Architecture Explorer */}
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
           <ArchitectureExplorer />
         </div>
       </section>
 
       {/* Product Catalogue */}
       <section className="border-b border-line bg-paper-2/40">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-20">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Catalogue</p>
             <h2 className="mt-4 font-display text-3xl font-normal">What the institution can issue.</h2>
@@ -151,8 +152,10 @@ function PlatformPage() {
                 </p>
                 <h3 className="font-display text-2xl font-normal lg:col-span-4">{item.name}</h3>
                 <div className="lg:col-span-6">
-                  <p className="max-w-[65ch] text-sm leading-relaxed text-muted">{item.line}</p>
-                  {item.id === "kyc" ? <CopyAddition block={onboardingJourney} className="mt-6" /> : null}
+                  <DetailsDrawer label="Read full details">
+                    <p className="max-w-[65ch] text-sm leading-relaxed text-muted">{item.line}</p>
+                    {item.id === "kyc" ? <CopyAddition block={onboardingJourney} className="mt-6" /> : null}
+                  </DetailsDrawer>
                 </div>
               </div>
             </li>
@@ -168,7 +171,7 @@ function PlatformPage() {
 
       {/* Visual Blueprint Studio */}
       <section className="border-b border-line bg-paper-2/50">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
           <BlueprintStudio />
           <div className="mt-12 grid gap-10 lg:grid-cols-2">
             <CopyAddition block={contractIsProduct} />
@@ -181,7 +184,7 @@ function PlatformPage() {
 
       {/* Interactive RailMesh */}
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
           <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
@@ -205,7 +208,7 @@ function PlatformPage() {
 
       {/* Adoption Paths */}
       <section className="border-b border-line bg-paper-2/40">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
             Adoption paths
           </p>
