@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export function PrincipalsBand() {
   return (
     <section className="border-b border-line bg-paper-2/60 text-ink">
-      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
@@ -34,9 +34,9 @@ export function PrincipalsBand() {
           </div>
         </div>
 
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-3">
           {leadership.map((person) => (
-            <li key={person.name} className="flex flex-col border border-line bg-paper p-6">
+            <li key={person.name} className="flex flex-col border-t border-line pt-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
                 {person.role}
               </p>
@@ -48,7 +48,7 @@ export function PrincipalsBand() {
           ))}
         </ul>
 
-        <div className="mt-8 flex flex-col gap-4 border border-line bg-paper p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-display text-xl text-ink">
               Regulatory and Architecture Briefing Pack

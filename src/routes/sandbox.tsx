@@ -31,13 +31,13 @@ function SandboxPage() {
       />
 
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-16">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
           <TamperDemo />
         </div>
       </section>
 
       <section className="border-b border-line bg-paper-2/40">
-        <ScrollReveal className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-18">
+        <ScrollReveal className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-24">
           <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">

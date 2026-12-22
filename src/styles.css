@@ -91,6 +91,23 @@
   }
 }
 
+/* Progressive disclosure drawers: keep tucked copy in the DOM and reveal it for print. */
+details.details-drawer > summary {
+  list-style: none;
+}
+
+@media print {
+  details.details-drawer > .details-drawer-body,
+  details.details-drawer > summary ~ * {
+    display: block !important;
+    content-visibility: visible !important;
+  }
+
+  details.details-drawer > summary {
+    display: none !important;
+  }
+}
+
 @media print {
   @page {
     margin: 14mm;

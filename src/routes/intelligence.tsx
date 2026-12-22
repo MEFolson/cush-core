@@ -7,6 +7,7 @@ import { ClosingCtaBand } from "@/components/closing-cta-band";
 import { CopySection } from "@/components/copy-section";
 import { agents } from "@/lib/site";
 import { pageMeta } from "@/lib/page-meta";
+import { DetailsDrawer } from "@/components/details-drawer";
 import { governedAgents, intentAndExecution } from "@/lib/copy-v2";
 
 const procedure = [
@@ -66,7 +67,7 @@ function IntelligencePage() {
 
       {/* Visual 6-Station Instruction Pipeline */}
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-20">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:py-28">
           <div className="lg:col-span-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Procedure</p>
             <h2 className="mt-4 font-display text-3xl font-normal">One instruction, six stations.</h2>
@@ -75,17 +76,19 @@ function IntelligencePage() {
               its policy, and a governed loop that can score, route, flag, or resolve, then show
               its work.
             </p>
-            <p className="mt-4 max-w-[48ch] text-sm leading-relaxed text-muted">
-              Not a chatbot on yesterday&apos;s ledger. Governed agents that weigh trade offs inside
-              consent and regulatory boundaries, with every decision replayable for the supervisor
-              the same afternoon.
-            </p>
+            <DetailsDrawer className="mt-4">
+              <p className="max-w-[48ch] text-sm leading-relaxed text-muted">
+                Not a chatbot on yesterday&apos;s ledger. Governed agents that weigh trade offs inside
+                consent and regulatory boundaries, with every decision replayable for the supervisor
+                the same afternoon.
+              </p>
+            </DetailsDrawer>
           </div>
           <ol className="space-y-3 lg:col-span-7">
             {procedure.map((step) => (
               <li
                 key={step.index}
-                className="grid grid-cols-[3rem_1fr] gap-4 border border-line bg-paper-2/40 px-5 py-4"
+                className="grid grid-cols-[3rem_1fr] gap-4 border-t border-line px-1 py-5"
               >
                 <span className="font-mono text-xs text-signal">{step.index}</span>
                 <div>
@@ -104,7 +107,7 @@ function IntelligencePage() {
       </section>
 
       {/* Dark Navy Band: Live Real-BLAKE3 Six Station Replay */}
-      <section className="border-b border-night-line bg-night py-16 text-night-fg lg:py-20">
+      <section className="border-b border-night-line bg-night py-20 text-night-fg lg:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
           <div className="mb-8 max-w-[62ch]">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-night-signal">
@@ -130,14 +133,23 @@ function IntelligencePage() {
         </div>
         <div className="mx-auto max-w-6xl">
           {agents.map((agent) => (
-            <article key={agent.id} className="grid gap-3 border-b border-line px-5 py-10 sm:px-8 lg:grid-cols-12 lg:gap-8">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal lg:col-span-3">
-                {agent.name}
-              </p>
-              <div className="lg:col-span-9">
-                <h3 className="font-display text-2xl font-normal">{agent.title}</h3>
-                <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-muted">{agent.body}</p>
-              </div>
+            <article key={agent.id} className="border-b border-line">
+              <details className="group/item details-drawer">
+                <summary className="grid min-h-14 cursor-pointer list-none gap-3 px-5 py-8 sm:px-8 lg:grid-cols-12 lg:gap-8 [&::-webkit-details-marker]:hidden">
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal lg:col-span-3">
+                    {agent.name}
+                  </p>
+                  <h3 className="font-display text-2xl font-normal lg:col-span-7">{agent.title}</h3>
+                  <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-signal lg:col-span-2 lg:justify-end">
+                    <span aria-hidden="true" className="text-sm leading-none transition-transform duration-150 group-open/item:rotate-45">+</span>
+                    <span className="group-open/item:hidden">Read full details</span>
+                    <span className="hidden group-open/item:inline">Hide details</span>
+                  </span>
+                </summary>
+                <div className="details-drawer-body px-5 pb-8 sm:px-8 lg:grid lg:grid-cols-12 lg:gap-8">
+                  <p className="max-w-[65ch] text-sm leading-relaxed text-muted lg:col-span-9 lg:col-start-4">{agent.body}</p>
+                </div>
+              </details>
             </article>
           ))}
         </div>

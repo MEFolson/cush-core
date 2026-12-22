@@ -91,7 +91,7 @@ function BriefingPage() {
 
       {/* Print Ready Boardroom Brief Generator */}
       <section className="border-b border-line bg-paper-2/40">
-        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-16">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
           <BoardroomBrief
             initialLens={initialLens}
             initialAccounts={search.accounts}

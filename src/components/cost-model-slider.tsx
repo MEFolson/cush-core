@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DetailsDrawer } from "@/components/details-drawer";
 import { cn } from "@/lib/utils";
 import {
   EXECUTIVE_LENSES,
@@ -45,7 +46,7 @@ export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
             Legacy core estate vs Cush Core illustrative model
           </h3>
         </div>
-        <span className="border border-night-line bg-night px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
           Illustrative model · Going into production in 2027
         </span>
       </div>
@@ -118,16 +119,18 @@ export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
               aria-label="Illustrative modernisation delay window in months"
             />
 
-            <p className="mt-4 text-xs leading-relaxed text-night-muted">
-              Quantifies the illustrative cumulative run cost gap accrued while deferring legacy
-              estate consolidation. All figures are illustrative modelling assumptions rather than
-              guaranteed savings or live client metrics.
-            </p>
+            <DetailsDrawer className="mt-3" tone="night" label="View technical notes" hideLabel="Hide technical notes">
+              <p className="max-w-[60ch] text-xs leading-relaxed text-night-muted">
+                Quantifies the illustrative cumulative run cost gap accrued while deferring legacy
+                estate consolidation. All figures are illustrative modelling assumptions rather than
+                guaranteed savings or live client metrics.
+              </p>
+            </DetailsDrawer>
           </div>
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          <div className="border border-night-line bg-night-2 p-5">
+        <div className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
+          <div className="border-t border-night-line pt-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
               Legacy retail core benchmark
             </p>
@@ -140,7 +143,7 @@ export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
             </p>
           </div>
 
-          <div className="border border-night-line bg-night-2 p-5">
+          <div className="border-t border-night-line pt-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
               Cush Core illustrative target
             </p>
@@ -153,7 +156,7 @@ export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
             </p>
           </div>
 
-          <div className="border border-night-line bg-night-2 p-5">
+          <div className="border-t border-night-line pt-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
               Illustrative annual delta
             </p>
@@ -166,7 +169,7 @@ export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
             </p>
           </div>
 
-          <div className="border border-night-signal/50 bg-[#1a1829] p-5">
+          <div className="border-t border-night-signal/60 pt-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-signal">
               Illustrative Cost of Delay ({delayMonths} mo)
             </p>

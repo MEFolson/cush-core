@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown, ChevronUp, FileText, ShieldCheck } from "lucide-react";
+import { ArrowRight, FileText, ShieldCheck } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { QuickProofWalkthrough } from "@/components/quick-proof-walkthrough";
@@ -12,6 +12,7 @@ import { CompareTable } from "@/components/compare-table";
 import { PrincipalsBand } from "@/components/principals-band";
 import { ClosingCtaBand } from "@/components/closing-cta-band";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { DetailsDrawer } from "@/components/details-drawer";
 import {
   EXECUTIVE_LENSES,
   EXECUTIVE_LENS_LIST,
@@ -46,7 +47,6 @@ function Home() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: Route.fullPath });
   const [localLens, setLocalLens] = useState<ExecutiveLensId>(() => parseExecutiveLens(search.lens));
-  const [showFullCompare, setShowFullCompare] = useState(false);
 
   const activeLensId = search.lens ?? localLens;
   const activeLens = EXECUTIVE_LENSES[activeLensId];
@@ -62,57 +62,21 @@ function Home() {
 
   return (
     <SiteShell>
-      {/* Hero with Executive Lens Switcher & 30 Second Proof Walkthrough */}
-      <section className="relative overflow-hidden border-b border-line bg-paper text-ink">
-        <div className="mx-auto grid max-w-6xl lg:grid-cols-12">
-          <div className="px-5 py-12 sm:px-8 sm:py-16 lg:col-span-7 lg:py-20 lg:pr-10">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
-              <span className="size-1.5 rounded-full bg-signal" aria-hidden="true" />
+      {/* Single focus editorial hero */}
+      <section className="bg-paper text-ink">
+        <div className="mx-auto max-w-6xl px-5 pb-20 pt-20 sm:px-8 sm:pb-28 sm:pt-28 lg:pb-32 lg:pt-36">
+          <div className="max-w-3xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
               Licensable AI native core banking · Going into production in 2027
             </p>
-
-            {/* 3 Way Executive Lens Toggle */}
-            <div className="mt-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                Choose your executive lens
-              </p>
-              <div
-                className="mt-2 inline-flex flex-wrap gap-1.5"
-                role="tablist"
-                aria-label="Executive lens switcher"
-              >
-                {EXECUTIVE_LENS_LIST.map((item) => {
-                  const active = item.id === activeLensId;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => handleSelectLens(item.id)}
-                      className={cn(
-                        "min-h-9 border px-3 font-mono text-xs transition-colors",
-                        active
-                          ? "border-night bg-night text-night-fg font-medium"
-                          : "border-line bg-paper-2/60 text-muted hover:border-ink hover:text-ink",
-                      )}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-5 h-px w-12 bg-signal" aria-hidden="true" />
-            <h1 className="mt-5 max-w-[16ch] font-display text-4xl font-normal leading-[1.04] sm:text-6xl">
+            <h1 className="mt-8 max-w-[16ch] font-display text-4xl font-normal leading-[1.04] sm:text-6xl lg:text-7xl">
               The immutable, quantum resistant core for global banks.
             </h1>
-            <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-8 max-w-[56ch] text-lg leading-relaxed text-muted sm:text-xl">
               {activeLens.heroFocus}
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Button asChild size="lg">
                 <Link to="/briefing" search={{ lens: activeLensId }}>
                   Book a principal briefing
@@ -133,35 +97,83 @@ function Home() {
                 </Link>
               </Button>
             </div>
-
-            <p className="mt-6 text-sm text-muted">
-              New essay:{" "}
-              <Link
-                to={latestArticle.href}
-                className="font-medium text-ink underline decoration-signal underline-offset-4 hover:text-signal"
-              >
-                Read &ldquo;{latestArticle.title}&rdquo;
-              </Link>
-            </p>
           </div>
+        </div>
+      </section>
 
-          {/* Right Column: Interactive 30 Second Proof Above the Fold */}
-          <div className="relative flex flex-col justify-between border-t border-line bg-night p-5 sm:p-8 lg:col-span-5 lg:border-l lg:border-t-0">
+      {/* Quiet executive lens bar, with the latest essay */}
+      <section className="border-y border-line bg-paper text-ink" aria-label="Executive lens">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+              Choose your executive lens
+            </p>
+            <div
+              className="flex flex-wrap gap-x-6 gap-y-1"
+              role="tablist"
+              aria-label="Executive lens switcher"
+            >
+              {EXECUTIVE_LENS_LIST.map((item) => {
+                const active = item.id === activeLensId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleSelectLens(item.id)}
+                    className={cn(
+                      "min-h-9 whitespace-nowrap border-b-2 px-0.5 pb-1 pt-1 font-mono text-xs transition-colors",
+                      active
+                        ? "border-night font-medium text-ink"
+                        : "border-transparent text-muted hover:text-ink",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <p className="text-sm text-muted">
+            New essay:{" "}
+            <Link
+              to={latestArticle.href}
+              className="font-medium text-ink underline decoration-signal underline-offset-4 hover:text-signal"
+            >
+              Read &ldquo;{latestArticle.title}&rdquo;
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* Full width 30 second BLAKE3 proof */}
+      <section className="border-b border-night-line bg-night text-night-fg" aria-label="30 second proof">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+          <div className="max-w-4xl">
             <QuickProofWalkthrough lens={activeLensId} />
-            <div className="mt-5 border-t border-night-line pt-4 text-night-fg">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-night-fg">
-                  <ShieldCheck className="size-3.5 text-[#86efac]" aria-hidden="true" />
-                  Zero RSA · BLAKE3 hash chains
-                </span>
-                <Link
-                  to="/platform"
-                  search={{ lens: activeLensId }}
-                  className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-signal hover:text-night-fg"
-                >
-                  Platform →
-                </Link>
-              </div>
+          </div>
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-night-line pt-6">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-night-fg">
+              <ShieldCheck className="size-3.5 text-[#86efac]" aria-hidden="true" />
+              Zero RSA · BLAKE3 hash chains
+            </span>
+            <div className="flex flex-wrap items-center gap-6">
+              <Link
+                to="/briefing"
+                search={{ lens: activeLensId }}
+                hash="boardroom-brief"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-signal hover:text-night-fg"
+              >
+                Boardroom brief
+              </Link>
+              <Link
+                to="/platform"
+                search={{ lens: activeLensId }}
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-signal hover:text-night-fg"
+              >
+                Platform →
+              </Link>
             </div>
           </div>
         </div>
@@ -171,7 +183,7 @@ function Home() {
       <section className="border-b border-night-line bg-night text-night-fg" aria-label="Institutional proof">
         <div className="mx-auto grid max-w-6xl divide-y divide-night-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {activeLens.proofStats.map((stat) => (
-            <div key={stat.label} className="px-5 py-7 sm:px-7">
+            <div key={stat.label} className="px-5 py-9 sm:px-7 lg:py-10">
               <p className="font-display text-3xl font-normal text-night-fg sm:text-4xl">
                 {stat.value}
               </p>
@@ -186,7 +198,7 @@ function Home() {
 
       {/* Lens Tuned Architecture Depth Strip */}
       <section className="border-b border-line bg-paper-2/50 text-ink">
-        <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
               Architecture priorities for {activeLens.label}
@@ -199,14 +211,16 @@ function Home() {
               Inspect full four layer stack →
             </Link>
           </div>
-          <div className="mt-5 grid gap-4 md:grid-cols-3">
+          <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {activeLens.architectureHighlights.map((item) => (
-              <div key={item.title} className="border border-line bg-paper p-5">
+              <div key={item.title} className="border-t border-line pt-5">
                 <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
                   {item.tag}
                 </p>
                 <h2 className="mt-2 font-display text-xl font-normal text-ink">{item.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.detail}</p>
+                <DetailsDrawer className="mt-2">
+                  <p className="max-w-[48ch] text-sm leading-relaxed text-muted">{item.detail}</p>
+                </DetailsDrawer>
               </div>
             ))}
           </div>
@@ -215,7 +229,7 @@ function Home() {
 
       {/* Category Level Visual: Legacy vs Mutable Row Cloud Cores vs Cush Core */}
       <section className="border-b border-line bg-paper text-ink">
-        <ScrollReveal className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+        <ScrollReveal className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
@@ -232,34 +246,15 @@ function Home() {
             </p>
           </div>
 
-          <div className="mt-10">
-            <CoreCategoryVisual />
-          </div>
-
-          <div className="mt-6">
-            <button
-              type="button"
-              onClick={() => setShowFullCompare((v) => !v)}
-              aria-expanded={showFullCompare}
-              className="inline-flex min-h-10 items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-signal hover:text-ink"
-            >
-              {showFullCompare ? (
-                <>
-                  <ChevronUp className="size-4" aria-hidden="true" />
-                  Hide full 6 point institutional matrix
-                </>
-              ) : (
-                <>
-                  <ChevronDown className="size-4" aria-hidden="true" />
-                  Expand full 6 point institutional matrix
-                </>
-              )}
-            </button>
-            {showFullCompare ? (
-              <div className="mt-6">
-                <CompareTable />
+          <div className="mt-12 border-t border-line pt-6">
+            <DetailsDrawer label="Show comparison" hideLabel="Hide comparison">
+              <CoreCategoryVisual />
+              <div className="mt-12 border-t border-line pt-6">
+                <DetailsDrawer label="Expand full 6 point institutional matrix" hideLabel="Hide full 6 point institutional matrix">
+                  <CompareTable />
+                </DetailsDrawer>
               </div>
-            ) : null}
+            </DetailsDrawer>
           </div>
         </ScrollReveal>
       </section>
@@ -278,7 +273,7 @@ function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-night via-night/90 to-night" />
         </div>
 
-        <ScrollReveal className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+        <ScrollReveal className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
           <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-night-signal">
@@ -315,7 +310,7 @@ function Home() {
 
       {/* Restored RailMesh + Configure a Licence teaser */}
       <section className="border-b border-line bg-paper text-ink">
-        <ScrollReveal className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+        <ScrollReveal className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
@@ -337,7 +332,7 @@ function Home() {
           </div>
 
           {/* Configure a licence teaser card */}
-          <div className="mt-10 grid gap-6 border border-line bg-paper-2/70 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+          <div className="mt-16 grid gap-6 border-t border-line pt-10 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-8">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
                 Product catalogue studio
@@ -363,7 +358,7 @@ function Home() {
       </section>
 
       {/* Operating Cost & Cost of Delay Model Slider */}
-      <section className="border-b border-line bg-paper-2/50 py-16 lg:py-20">
+      <section className="border-b border-line bg-paper-2/50 py-20 lg:py-28">
         <ScrollReveal className="mx-auto max-w-6xl px-5 sm:px-8">
           <CostModelSlider lens={activeLensId} />
         </ScrollReveal>
@@ -374,7 +369,7 @@ function Home() {
 
       {/* Insights & Further Examination */}
       <section className="border-b border-line bg-paper text-ink">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
