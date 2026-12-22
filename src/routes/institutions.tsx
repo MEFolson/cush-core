@@ -15,6 +15,9 @@ export const Route = createFileRoute("/institutions")({
       title: "Institutions",
       description:
         "Cush Core for global banks, Tier 1 institutions, digital brands, correspondents, and central banks. Sidecar, replatform, or greenfield under your licence.",
+      path: "/institutions",
+      image: "/og-institutions.jpg",
+      imageAlt: "Cush Core for global Tier 1 banks, payment institutions and central banks",
     }),
   component: InstitutionsPage,
 });

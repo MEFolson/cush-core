@@ -2,15 +2,20 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { PageIntro } from "@/components/page-intro";
 import { SiteShell } from "@/components/site-shell";
 import { TamperDemo } from "@/components/tamper-demo";
+import { RailMesh } from "@/components/rail-mesh";
 import { ClosingCtaBand } from "@/components/closing-cta-band";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/sandbox")({
   head: () =>
     pageMeta({
-      title: "Interactive Sandbox · Tamper vs Immutable BLAKE3 Ledger",
+      title: "Interactive Sandbox · Multi Rail Settlement and BLAKE3 Tamper Simulator",
       description:
-        "Test Cush Core’s quantum resistant BLAKE3 ledger and five step control plane directly in the browser. Simulate an insider tamper and watch cryptographic detection.",
+        "Test Cush Core’s quantum resistant BLAKE3 ledger, global settlement corridors and five step control plane directly in the browser. Export real JSON verification receipts.",
+      path: "/sandbox",
+      image: "/og-sandbox.jpg",
+      imageAlt: "Cush Core Interactive Sandbox and BLAKE3 Tamper Simulator",
     }),
   component: SandboxPage,
 });
@@ -19,72 +24,55 @@ function SandboxPage() {
   return (
     <SiteShell>
       <PageIntro
-        folio="Sandbox"
-        kicker="Interactive proof"
-        title="Tamper vs immutable BLAKE3 ledger."
-        lead="Run a live client side BLAKE3 hash chain in your browser. Post entries, simulate an insider overwriting a £50.00 deposit in place, and see how Cush Core detects the mismatch and records corrections through append only reversals."
+        folio="05"
+        kicker="Interactive sandbox"
+        title="Multi rail settlement and BLAKE3 tamper simulator."
+        lead="Select two global financial centres, run a simulated double entry settlement batch, trigger an insider edit or weekend cutover failure, and download a cryptographic JSON verification receipt directly in your browser."
       />
 
-      <section className="border-b border-night-line bg-night py-12 text-night-fg sm:py-16">
-        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-16">
           <TamperDemo />
         </div>
       </section>
 
-      <section className="border-b border-line bg-paper text-ink">
-        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-3">
-          <div className="border-t border-line pt-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
-              01 · Real BLAKE3
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-normal">
-              Genuine cryptographic hashes
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Every block hash above is computed live in your browser using the BLAKE3 specification.
-              No RSA anywhere in the stack. Illustrative transaction data only.
-            </p>
-          </div>
-          <div className="border-t border-line pt-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
-              02 · Hard AI boundary
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-normal">
-              AI reads intent. Ledger keeps the promise.
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Switch to Tab 02 above to walk through the five step control plane showing how advisory
-              agents propose and score without ever holding write access to the ledger.
+      <section className="border-b border-line bg-paper-2/40">
+        <ScrollReveal className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-18">
+          <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
+                Global rail mesh
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-normal text-ink">
+                Inspect every inbound and outbound rail on the single book.
+              </h2>
+            </div>
+            <p className="max-w-[54ch] text-sm leading-relaxed text-muted lg:col-span-6">
+              Explore how domestic instant payment schemes, RTGS rails and card networks connect
+              directly to Cush Core’s append only ledger without separate reconciliation silos.
             </p>
           </div>
-          <div className="border-t border-line pt-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
-              03 · Dedicated environment
-            </p>
-            <h2 className="mt-2 font-display text-2xl font-normal">
-              Private institutional evaluation
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              For bank engineering teams and supervisors evaluating Cush Core v1 ahead of 2027
-              production, dedicated evaluation environments are provisioned during a{" "}
-              <Link
-                to="/briefing"
-                className="text-ink underline decoration-signal underline-offset-4 hover:text-signal"
-              >
-                principal briefing
-              </Link>
-              .
-            </p>
-          </div>
-        </div>
+          <RailMesh />
+          <p className="mt-6 text-sm text-muted">
+            Ready to share a tailored summary with your committee?{" "}
+            <Link
+              to="/briefing"
+              hash="boardroom-brief"
+              className="font-medium text-ink underline decoration-signal underline-offset-4 hover:text-signal"
+            >
+              Generate a print ready Boardroom Brief
+            </Link>
+            .
+          </p>
+        </ScrollReveal>
       </section>
 
       <ClosingCtaBand
-        eyebrow="Engineering & supervisory review"
-        title="Examine Cush Core v1 with our Chief Architect."
-        body="Walk through the live Cush Core v1 codebase, PostgreSQL backed ledger shards, BLAKE3 verification and examiner replay in a private session."
-        secondaryHref="/intelligence"
-        secondaryLabel="Replay an instruction"
+        eyebrow="Live principal walkthrough"
+        title="Examine the full control plane under your mandate."
+        body="Book a private technical session with our principals to inspect the Product Catalogue Studio, deterministic policy engine and BLAKE3 ledger replay."
+        secondaryHref="/platform"
+        secondaryLabel="Explore platform architecture"
       />
     </SiteShell>
   );

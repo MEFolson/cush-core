@@ -26,6 +26,9 @@ export const Route = createFileRoute("/trust")({
       title: "Governance & Trust",
       description:
         "Quantum resistant BLAKE3 ledger with zero RSA anywhere in the stack, governed agents, and principals with decades in banking. Built to be examined.",
+      path: "/trust",
+      image: "/og-trust.jpg",
+      imageAlt: "Cush Core Cryptography and Trust: Quantum resistant BLAKE3 hash chains with zero RSA",
     }),
   component: TrustPage,
 });
