@@ -436,6 +436,23 @@ export function documentDeclaresArticleShareTags(html) {
   );
 }
 
+/**
+ * A route that renders its own per route share card (/og-<route>.jpg, set by
+ * pageMeta) owns its share tags, including og:image and twitter:image. Keep
+ * them instead of replacing them with the site wide /og.jpg card. Pages that
+ * only carry the root /og.jpg default keep the existing behaviour.
+ */
+const PER_ROUTE_OG_IMAGE = /\/og-[a-z0-9-]+\.(?:jpe?g|png)(?:[?#]|$)/i;
+
+export function documentDeclaresRouteShareCard(html) {
+  const tags = String(html).match(/<meta\b[^>]*>/gi) ?? [];
+  return tags.some((tag) => {
+    if (!/\b(?:property|name)\s*=\s*["'](?:og|twitter):image["']/i.test(tag)) return false;
+    const content = tag.match(/\bcontent\s*=\s*["']([^"']*)["']/i);
+    return Boolean(content && PER_ROUTE_OG_IMAGE.test(content[1]));
+  });
+}
+
 export function injectGrokPwaHead(html, ctx = {}) {
   if (typeof html !== "string") return html;
   const { site, projectId, creator, creatorId, host, cwd } = normalizeHeadContext(ctx);
@@ -446,7 +463,8 @@ export function injectGrokPwaHead(html, ctx = {}) {
     host,
     documentTitle,
   );
-  const keepRouteShareTags = documentDeclaresArticleShareTags(html);
+  const keepRouteShareTags =
+    documentDeclaresArticleShareTags(html) || documentDeclaresRouteShareCard(html);
   let next = keepRouteShareTags ? String(html) : stripShareMetaTags(html);
 
   const missing = grokPwaHeadTags(appName)
