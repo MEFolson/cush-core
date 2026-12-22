@@ -26,6 +26,9 @@ export const Route = createFileRoute("/intelligence")({
       title: "Control plane",
       description:
         "Risk, routing, reconciliation, and operations agents under your institutional mandate, with real BLAKE3 replay.",
+      path: "/intelligence",
+      image: "/og-intelligence.jpg",
+      imageAlt: "Cush Core Governed Intelligence: Advisory AI with zero ledger write access",
     }),
   component: IntelligencePage,
 });

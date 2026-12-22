@@ -5,7 +5,14 @@ import { cushBlockchain as article } from "@/lib/articles";
 import { pageMeta } from "@/lib/page-meta";
 
 export const Route = createFileRoute("/insights/cush-blockchain")({
-  head: () => pageMeta({ title: article.title, description: article.standfirst }),
+  head: () =>
+    pageMeta({
+      title: article.title,
+      description: article.standfirst,
+      path: "/insights/cush-blockchain",
+      image: "/og-insights.jpg",
+      imageAlt: "Cush Blockchain: Quantum resistant BLAKE3 append only ledger",
+    }),
   component: ArticlePage,
 });
 

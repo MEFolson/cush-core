@@ -1,7 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
+import { FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import {
+  EXECUTIVE_LENSES,
+  computeIllustrativeEconomics,
+  formatAccountsCompact,
+  formatUsdCompact,
+  type ExecutiveLensId,
+} from "@/lib/executive-lens";
 
 const PRESETS = [
   { label: "Regional bank · 250k", accounts: 250_000 },
@@ -10,40 +18,28 @@ const PRESETS = [
   { label: "National scale · 10M", accounts: 10_000_000 },
 ] as const;
 
-const LEGACY_MONTHLY_USD = 25;
-const CUSH_MONTHLY_USD = 1;
-
-function formatUsd(amount: number) {
-  if (amount >= 1_000_000_000) {
-    return `$${(amount / 1_000_000_000).toFixed(2)}B`;
-  }
-  if (amount >= 1_000_000) {
-    return `$${(amount / 1_000_000).toFixed(1)}M`;
-  }
-  return `$${amount.toLocaleString("en-US")}`;
+interface CostModelSliderProps {
+  lens?: ExecutiveLensId;
 }
 
-function formatAccounts(n: number) {
-  if (n >= 1_000_000) {
-    const m = n / 1_000_000;
-    return `${Number.isInteger(m) ? m : m.toFixed(1)}M`;
-  }
-  return `${Math.round(n / 1_000)}k`;
-}
+export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
+  const lensConfig = EXECUTIVE_LENSES[lens];
+  const [accounts, setAccounts] = useState(lensConfig.defaultAccounts);
+  const [delayMonths, setDelayMonths] = useState(lensConfig.defaultDelayMonths);
 
-export function CostModelSlider() {
-  const [accounts, setAccounts] = useState(1_000_000);
+  useEffect(() => {
+    setAccounts(EXECUTIVE_LENSES[lens].defaultAccounts);
+    setDelayMonths(EXECUTIVE_LENSES[lens].defaultDelayMonths);
+  }, [lens]);
 
-  const legacyAnnual = accounts * LEGACY_MONTHLY_USD * 12;
-  const cushAnnual = accounts * CUSH_MONTHLY_USD * 12;
-  const annualDelta = legacyAnnual - cushAnnual;
+  const econ = computeIllustrativeEconomics(accounts, delayMonths);
 
   return (
     <div className="border border-night-line bg-night text-night-fg">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-night-line bg-night-2 px-5 py-4 sm:px-8">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-night-signal">
-            Operating cost model
+            Operating cost and Cost of Delay model · {lensConfig.label} defaults
           </p>
           <h3 className="mt-1 font-display text-2xl font-normal text-night-fg">
             Legacy core estate vs Cush Core illustrative model
@@ -55,97 +51,151 @@ export function CostModelSlider() {
       </div>
 
       <div className="p-5 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <label htmlFor="account-volume-slider" className="text-sm text-night-muted">
-            Institution active accounts
-          </label>
-          <p className="font-display text-3xl text-night-fg">
-            {formatAccounts(accounts)} accounts
-          </p>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <label htmlFor="account-volume-slider" className="text-sm text-night-muted">
+                Institution active accounts
+              </label>
+              <p className="font-display text-3xl text-night-fg">
+                {formatAccountsCompact(accounts)} accounts
+              </p>
+            </div>
+
+            <input
+              id="account-volume-slider"
+              type="range"
+              min={100_000}
+              max={10_000_000}
+              step={100_000}
+              value={accounts}
+              onChange={(e) => setAccounts(Number(e.target.value))}
+              className="mt-4 h-2 w-full cursor-pointer appearance-none bg-night-3 accent-[#f5f2eb]"
+              aria-label="Institution active accounts"
+            />
+
+            <div className="mt-4 flex flex-wrap gap-2">
+              {PRESETS.map((preset) => {
+                const on = accounts === preset.accounts;
+                return (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => setAccounts(preset.accounts)}
+                    className={cn(
+                      "min-h-9 border px-3 font-mono text-xs transition-colors",
+                      on
+                        ? "border-paper bg-paper text-night font-medium"
+                        : "border-night-line bg-night-2 text-night-muted hover:text-night-fg",
+                    )}
+                  >
+                    {preset.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <label htmlFor="delay-months-slider" className="text-sm text-night-muted">
+                Illustrative modernisation delay window
+              </label>
+              <p className="font-display text-3xl text-night-fg">
+                {delayMonths} months
+              </p>
+            </div>
+
+            <input
+              id="delay-months-slider"
+              type="range"
+              min={6}
+              max={36}
+              step={3}
+              value={delayMonths}
+              onChange={(e) => setDelayMonths(Number(e.target.value))}
+              className="mt-4 h-2 w-full cursor-pointer appearance-none bg-night-3 accent-[#d96b6b]"
+              aria-label="Illustrative modernisation delay window in months"
+            />
+
+            <p className="mt-4 text-xs leading-relaxed text-night-muted">
+              Quantifies the illustrative cumulative run cost gap accrued while deferring legacy
+              estate consolidation. All figures are illustrative modelling assumptions rather than
+              guaranteed savings or live client metrics.
+            </p>
+          </div>
         </div>
 
-        <input
-          id="account-volume-slider"
-          type="range"
-          min={100_000}
-          max={10_000_000}
-          step={100_000}
-          value={accounts}
-          onChange={(e) => setAccounts(Number(e.target.value))}
-          className="mt-4 h-2 w-full cursor-pointer appearance-none bg-night-3 accent-[#f5f2eb]"
-          aria-label="Institution active accounts"
-        />
-
-        <div className="mt-4 flex flex-wrap gap-2">
-          {PRESETS.map((preset) => {
-            const on = accounts === preset.accounts;
-            return (
-              <button
-                key={preset.label}
-                type="button"
-                onClick={() => setAccounts(preset.accounts)}
-                className={cn(
-                  "min-h-9 border px-3 font-mono text-xs transition-colors",
-                  on
-                    ? "border-paper bg-paper text-night font-medium"
-                    : "border-night-line bg-night-2 text-night-muted hover:text-night-fg",
-                )}
-              >
-                {preset.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div className="border border-night-line bg-night-2 p-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
               Legacy retail core benchmark
             </p>
             <p className="mt-3 font-display text-3xl text-night-fg">
-              {formatUsd(legacyAnnual)}
+              {formatUsdCompact(econ.legacyAnnual)}
               <span className="font-sans text-sm text-night-muted"> / yr</span>
             </p>
             <p className="mt-2 text-xs text-night-muted">
-              At approx. $25+ per customer per month across stitched vendor stacks
+              Illustrative $25 per active account per month across stitched core and middleware.
             </p>
           </div>
 
           <div className="border border-night-line bg-night-2 p-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-signal">
-              Cush Core illustrative model
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
+              Cush Core illustrative target
             </p>
-            <p className="mt-3 font-display text-3xl text-night-fg">
-              {formatUsd(cushAnnual)}
+            <p className="mt-3 font-display text-3xl text-[#86efac]">
+              {formatUsdCompact(econ.cushAnnual)}
               <span className="font-sans text-sm text-night-muted"> / yr</span>
             </p>
             <p className="mt-2 text-xs text-night-muted">
-              At approx. $1 per customer per month on one licensable architecture
+              Illustrative $1 per active account per month target architecture benchmark.
             </p>
           </div>
 
-          <div className="border border-emerald-500/40 bg-emerald-950/30 p-5">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-emerald-300">
+          <div className="border border-night-line bg-night-2 p-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
               Illustrative annual delta
             </p>
-            <p className="mt-3 font-display text-3xl text-emerald-200">
-              {formatUsd(annualDelta)}
-              <span className="font-sans text-sm text-emerald-300/80"> / yr</span>
+            <p className="mt-3 font-display text-3xl text-night-fg">
+              {formatUsdCompact(econ.annualDelta)}
+              <span className="font-sans text-sm text-night-muted"> / yr</span>
             </p>
             <p className="mt-2 text-xs text-night-muted">
-              Commercial model only, not guaranteed or reported live savings
+              Annualised illustrative difference before institution specific migration scope.
+            </p>
+          </div>
+
+          <div className="border border-night-signal/50 bg-[#1a1829] p-5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-signal">
+              Illustrative Cost of Delay ({delayMonths} mo)
+            </p>
+            <p className="mt-3 font-display text-3xl text-night-fg">
+              {formatUsdCompact(econ.costOfDelay)}
+            </p>
+            <p className="mt-2 text-xs text-night-muted">
+              Illustrative cumulative run cost difference over {delayMonths} months of deferral.
             </p>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-4 border-t border-night-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-night-line pt-6">
           <p className="max-w-[60ch] text-xs leading-relaxed text-night-muted">
-            Figures are an illustrative commercial model for Cush Core, which is built in code v1
-            and going into production in 2027. Exact licensing terms are set in the principal briefing.
+            Carry these illustrative parameters directly into a print ready executive summary for
+            your board, technology committee or supervisory review.
           </p>
-          <Button asChild variant="invert" size="sm">
-            <Link to="/briefing">Review commercial model in briefing</Link>
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild variant="invert">
+              <Link
+                to="/briefing"
+                search={{ lens, accounts, delay: delayMonths }}
+                hash="boardroom-brief"
+              >
+                <FileText className="size-4" aria-hidden="true" />
+                Generate Boardroom Brief
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </div>

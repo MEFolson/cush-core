@@ -10,6 +10,9 @@ export const Route = createFileRoute("/insights/")({
     pageMeta({
       title: "Insights",
       description: "Articles from Cush on the design of Cush Core and the Cush Blockchain.",
+      path: "/insights",
+      image: "/og-insights.jpg",
+      imageAlt: "Cush Core Insights and Architectural Research",
     }),
   component: InsightsPage,
 });

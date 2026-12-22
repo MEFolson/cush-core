@@ -1,4 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArchitectureExplorer } from "@/components/architecture-explorer";
 import { BlueprintStudio } from "@/components/blueprint-studio";
 import { RailMesh } from "@/components/rail-mesh";
@@ -7,6 +8,9 @@ import { SiteShell } from "@/components/site-shell";
 import { AdoptionPaths } from "@/components/adoption-paths";
 import { ClosingCtaBand } from "@/components/closing-cta-band";
 import { CopyAddition, CopyFaq, CopySection } from "@/components/copy-section";
+import { ScrollReveal } from "@/components/scroll-reveal";
+import { EXECUTIVE_LENSES, EXECUTIVE_LENS_LIST, parseExecutiveLens, type ExecutiveLensId } from "@/lib/executive-lens";
+import { cn } from "@/lib/utils";
 import { pageMeta } from "@/lib/page-meta";
 import { products } from "@/lib/site";
 import {
@@ -23,16 +27,40 @@ import {
 } from "@/lib/copy-v2";
 
 export const Route = createFileRoute("/platform")({
+  validateSearch: (search: Record<string, unknown>): { lens?: ExecutiveLensId } => ({
+    lens:
+      search.lens === "cto" || search.lens === "cfo" || search.lens === "investor"
+        ? search.lens
+        : undefined,
+  }),
   head: () =>
     pageMeta({
       title: "Architecture",
       description:
         "Four layers under one examination: product catalogue, orchestration, immutable BLAKE3 ledger, and multi rail connectivity.",
+      path: "/platform",
+      image: "/og-platform.jpg",
+      imageAlt: "Cush Core Platform Architecture: Four layers, one double entry ledger",
     }),
   component: PlatformPage,
 });
 
 function PlatformPage() {
+  const search = Route.useSearch();
+  const navigate = useNavigate({ from: Route.fullPath });
+  const [localLens, setLocalLens] = useState<ExecutiveLensId>(() => parseExecutiveLens(search.lens));
+  const activeLensId = search.lens ?? localLens;
+  const activeLens = EXECUTIVE_LENSES[activeLensId];
+
+  function handleSelectLens(next: ExecutiveLensId) {
+    setLocalLens(next);
+    void navigate({
+      search: (prev) => ({ ...prev, lens: next }),
+      replace: true,
+      resetScroll: false,
+    });
+  }
+
   return (
     <SiteShell>
       <PageIntro
@@ -41,6 +69,59 @@ function PlatformPage() {
         title="From the account to the rail."
         lead="Many institutions still stitch a domestic core, a payments hub, and a card processor. Cush Core is the book, the agents, and the rails, licensable under your name."
       />
+
+      {/* Executive Lens Architecture Strip */}
+      <section className="border-b border-line bg-paper-2/50">
+        <ScrollReveal className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Platform executive lens">
+              {EXECUTIVE_LENS_LIST.map((item) => {
+                const active = item.id === activeLensId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleSelectLens(item.id)}
+                    className={cn(
+                      "min-h-9 border px-3 font-mono text-xs transition-colors",
+                      active
+                        ? "border-night bg-night text-night-fg font-medium"
+                        : "border-line bg-paper text-muted hover:text-ink",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+            <Link
+              to="/briefing"
+              search={{
+                lens: activeLensId,
+                accounts: activeLens.defaultAccounts,
+                delay: activeLens.defaultDelayMonths,
+              }}
+              hash="boardroom-brief"
+              className="font-mono text-xs uppercase tracking-[0.14em] text-signal underline decoration-line underline-offset-4 hover:decoration-signal"
+            >
+              Export {activeLens.label} Boardroom Brief →
+            </Link>
+          </div>
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {activeLens.architectureHighlights.map((item) => (
+              <div key={item.title} className="border border-line bg-paper p-5">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-signal">
+                  {item.tag}
+                </p>
+                <h2 className="mt-2 font-display text-xl font-normal text-ink">{item.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </ScrollReveal>
+      </section>
 
       {/* Visual 4-Layer Architecture Explorer */}
       <section className="border-b border-line bg-paper">

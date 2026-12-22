@@ -1,33 +1,30 @@
-import { site } from "@/lib/site";
+import { site } from "./site";
 
-const OG_IMAGE = "/og.jpg";
 export const SITE_ORIGIN = "https://cush-core.com";
 
-export type ArticleMetaInput = {
-  publishedTime: string;
-  modifiedTime?: string;
-  author: string;
-  section?: string;
-  tags?: string[];
-};
+const OG_IMAGE = `${SITE_ORIGIN}/og-home.jpg`;
 
-export type PageMetaInput = {
+function absolute(path: string) {
+  if (/^https?:\/\//.test(path)) return path;
+  return `${SITE_ORIGIN}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
+export interface PageMetaInput {
   title: string;
   description: string;
-  /** Site relative path, e.g. "/insights/example". Adds canonical and og:url. */
   path?: string;
-  /** Absolute or site relative share image. Defaults to /og.jpg. */
   image?: string;
   imageAlt?: string;
   type?: "website" | "article";
-  article?: ArticleMetaInput;
-};
-
-function absolute(url: string): string {
-  return url.startsWith("http") ? url : `${SITE_ORIGIN}${url}`;
+  article?: {
+    publishedTime: string;
+    modifiedTime?: string;
+    author: string;
+    section?: string;
+    tags?: string[];
+  };
 }
 
-/** Per-route title/description + Open Graph basics for TanStack Router head. */
 export function pageMeta({
   title,
   description,
@@ -48,15 +45,11 @@ export function pageMeta({
     { property: "og:title", content: fullTitle },
     { property: "og:description", content: description },
     { property: "og:image", content: ogImage },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:type", content: "image/jpeg" },
   ];
   if (url) meta.push({ property: "og:url", content: url });
-  if (image) {
-    meta.push(
-      { property: "og:image:width", content: "1200" },
-      { property: "og:image:height", content: "630" },
-      { property: "og:image:type", content: "image/jpeg" },
-    );
-  }
   if (imageAlt) meta.push({ property: "og:image:alt", content: imageAlt });
   if (article) {
     meta.push(
