@@ -7,6 +7,7 @@ import { CopySection } from "@/components/copy-section";
 import { heroOption, oneArchitecture, setsApart } from "@/lib/copy-v2";
 import { pageMeta } from "@/lib/page-meta";
 import { furtherReading, layers, leadership, offRamps, onRamps, site } from "@/lib/site";
+import { biggestSecretInBanking as latestArticle } from "@/lib/articles";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -80,6 +81,36 @@ function Home() {
               </ul>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-paper" aria-labelledby="latest-insight">
+        <div className="mx-auto max-w-6xl px-5 py-6 sm:px-8">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
+            Latest insight
+          </p>
+        </div>
+        <div className="border-t border-line">
+          <Link
+            to={latestArticle.href}
+            className="group mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:py-14"
+          >
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted lg:col-span-3">
+              {latestArticle.byline}
+            </p>
+            <div className="lg:col-span-9 lg:pl-12">
+              <h2
+                id="latest-insight"
+                className="font-display text-3xl font-normal group-hover:text-signal sm:text-4xl"
+              >
+                {latestArticle.title}
+              </h2>
+              <p className="mt-4 max-w-[65ch] text-base leading-relaxed text-muted">
+                {latestArticle.standfirst}
+              </p>
+              <p className="mt-4 text-sm text-signal">Read the article</p>
+            </div>
+          </Link>
         </div>
       </section>
 

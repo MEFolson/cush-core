@@ -422,6 +422,20 @@ export function normalizeHeadContext(ctx = {}) {
   };
 }
 
+/**
+ * A route that declares og:type=article owns its own share tags (per article
+ * title, description, image, Twitter card). Keep them instead of replacing
+ * them with the site wide card. All other pages are unchanged.
+ */
+export function documentDeclaresArticleShareTags(html) {
+  const tags = String(html).match(/<meta\b[^>]*>/gi) ?? [];
+  return tags.some(
+    (tag) =>
+      /\bproperty\s*=\s*["']og:type["']/i.test(tag) &&
+      /\bcontent\s*=\s*["']article["']/i.test(tag),
+  );
+}
+
 export function injectGrokPwaHead(html, ctx = {}) {
   if (typeof html !== "string") return html;
   const { site, projectId, creator, creatorId, host, cwd } = normalizeHeadContext(ctx);
@@ -432,7 +446,8 @@ export function injectGrokPwaHead(html, ctx = {}) {
     host,
     documentTitle,
   );
-  let next = stripShareMetaTags(html);
+  const keepRouteShareTags = documentDeclaresArticleShareTags(html);
+  let next = keepRouteShareTags ? String(html) : stripShareMetaTags(html);
 
   const missing = grokPwaHeadTags(appName)
     .filter(([key]) => {
@@ -442,10 +457,12 @@ export function injectGrokPwaHead(html, ctx = {}) {
     })
     .map(([, tag]) => tag);
 
-  next = insertAfterHeadOpen(
-    next,
-    grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
-  );
+  if (!keepRouteShareTags) {
+    next = insertAfterHeadOpen(
+      next,
+      grokOgHeadTags({ host, appName, site, documentTitle, cwd }).join(""),
+    );
+  }
 
   if (!next.includes("/grok-app-builder/extensions.js")) {
     missing.push(...grokExtensionsHeadTags(projectId));

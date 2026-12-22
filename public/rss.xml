@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Cush Core Insights</title>
+    <link>https://cush-core.com/insights</link>
+    <description>Articles from Cush on the design of Cush Core and the Cush Blockchain.</description>
+    <language>en-gb</language>
+    <atom:link href="https://cush-core.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The biggest secret in banking</title>
+      <link>https://cush-core.com/insights/the-biggest-secret-in-banking</link>
+      <guid isPermaLink="true">https://cush-core.com/insights/the-biggest-secret-in-banking</guid>
+      <pubDate>Tue, 22 Dec 2026 08:17:00 GMT</pubDate>
+      <dc:creator>Matthew Ekow Folson</dc:creator>
+      <description>Every industry has its secrets. What is the biggest secret in banking?</description>
+    </item>
+    <item>
+      <title>The Cush Blockchain: a ledger built for banks, not for public consensus</title>
+      <link>https://cush-core.com/insights/cush-blockchain</link>
+      <guid isPermaLink="true">https://cush-core.com/insights/cush-blockchain</guid>
+      <pubDate>Mon, 30 Nov 2026 08:41:42 GMT</pubDate>
+      <dc:creator>Jose Luis Caldeira</dc:creator>
+      <description>Every customer keeps its own tamper evident chain, commits can be backed by a transaction signature, and no single global chain stands between a bank and its books.</description>
+    </item>
+  </channel>
+</rss>

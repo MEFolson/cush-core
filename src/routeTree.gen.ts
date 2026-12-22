@@ -19,6 +19,7 @@ import { Route as TrustRouteImport } from './routes/trust'
 import { Route as ApiBriefingRouteImport } from './routes/api/briefing'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
 import { Route as InsightsCushBlockchainRouteImport } from './routes/insights.cush-blockchain'
+import { Route as InsightsTheBiggestSecretInBankingRouteImport } from './routes/insights.the-biggest-secret-in-banking'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +71,12 @@ const InsightsCushBlockchainRoute = InsightsCushBlockchainRouteImport.update({
   path: '/insights/cush-blockchain',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InsightsTheBiggestSecretInBankingRoute =
+  InsightsTheBiggestSecretInBankingRouteImport.update({
+    id: '/insights/the-biggest-secret-in-banking',
+    path: '/insights/the-biggest-secret-in-banking',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/trust': typeof TrustRoute
   '/api/briefing': typeof ApiBriefingRoute
   '/insights/cush-blockchain': typeof InsightsCushBlockchainRoute
+  '/insights/the-biggest-secret-in-banking': typeof InsightsTheBiggestSecretInBankingRoute
   '/insights/': typeof InsightsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +101,7 @@ export interface FileRoutesByTo {
   '/trust': typeof TrustRoute
   '/api/briefing': typeof ApiBriefingRoute
   '/insights/cush-blockchain': typeof InsightsCushBlockchainRoute
+  '/insights/the-biggest-secret-in-banking': typeof InsightsTheBiggestSecretInBankingRoute
   '/insights': typeof InsightsIndexRoute
 }
 export interface FileRoutesById {
@@ -106,6 +115,7 @@ export interface FileRoutesById {
   '/trust': typeof TrustRoute
   '/api/briefing': typeof ApiBriefingRoute
   '/insights/cush-blockchain': typeof InsightsCushBlockchainRoute
+  '/insights/the-biggest-secret-in-banking': typeof InsightsTheBiggestSecretInBankingRoute
   '/insights/': typeof InsightsIndexRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/api/briefing'
     | '/insights/cush-blockchain'
+    | '/insights/the-biggest-secret-in-banking'
     | '/insights/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/api/briefing'
     | '/insights/cush-blockchain'
+    | '/insights/the-biggest-secret-in-banking'
     | '/insights'
   id:
     | '__root__'
@@ -144,6 +156,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/api/briefing'
     | '/insights/cush-blockchain'
+    | '/insights/the-biggest-secret-in-banking'
     | '/insights/'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +170,7 @@ export interface RootRouteChildren {
   TrustRoute: typeof TrustRoute
   ApiBriefingRoute: typeof ApiBriefingRoute
   InsightsCushBlockchainRoute: typeof InsightsCushBlockchainRoute
+  InsightsTheBiggestSecretInBankingRoute: typeof InsightsTheBiggestSecretInBankingRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
 }
 
@@ -232,6 +246,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof InsightsCushBlockchainRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/insights/the-biggest-secret-in-banking': {
+      id: '/insights/the-biggest-secret-in-banking'
+      path: '/insights/the-biggest-secret-in-banking'
+      fullPath: '/insights/the-biggest-secret-in-banking'
+      preLoaderRoute: typeof InsightsTheBiggestSecretInBankingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -245,6 +266,8 @@ const rootRouteChildren: RootRouteChildren = {
   TrustRoute: TrustRoute,
   ApiBriefingRoute: ApiBriefingRoute,
   InsightsCushBlockchainRoute: InsightsCushBlockchainRoute,
+  InsightsTheBiggestSecretInBankingRoute:
+    InsightsTheBiggestSecretInBankingRoute,
   InsightsIndexRoute: InsightsIndexRoute,
 }
 export const routeTree = rootRouteImport

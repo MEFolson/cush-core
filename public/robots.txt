@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cush-core.com/sitemap.xml
