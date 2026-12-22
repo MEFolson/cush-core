@@ -62,57 +62,21 @@ function Home() {
 
   return (
     <SiteShell>
-      {/* Hero with Executive Lens Switcher & 30 Second Proof Walkthrough */}
-      <section className="relative overflow-hidden border-b border-line bg-paper text-ink">
-        <div className="mx-auto grid max-w-6xl lg:grid-cols-12">
-          <div className="px-5 py-14 sm:px-8 sm:py-20 lg:col-span-7 lg:py-28 lg:pr-12">
-            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
-              <span className="size-1.5 rounded-full bg-signal" aria-hidden="true" />
+      {/* Single focus editorial hero */}
+      <section className="bg-paper text-ink">
+        <div className="mx-auto max-w-6xl px-5 pb-20 pt-20 sm:px-8 sm:pb-28 sm:pt-28 lg:pb-32 lg:pt-36">
+          <div className="max-w-3xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
               Licensable AI native core banking · Going into production in 2027
             </p>
-
-            {/* 3 Way Executive Lens Toggle */}
-            <div className="mt-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                Choose your executive lens
-              </p>
-              <div
-                className="mt-2 inline-flex flex-wrap gap-1.5"
-                role="tablist"
-                aria-label="Executive lens switcher"
-              >
-                {EXECUTIVE_LENS_LIST.map((item) => {
-                  const active = item.id === activeLensId;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      onClick={() => handleSelectLens(item.id)}
-                      className={cn(
-                        "min-h-9 border-b-2 px-1 pb-1 pt-1 font-mono text-xs transition-colors sm:mr-4",
-                        active
-                          ? "border-night text-ink font-medium"
-                          : "border-transparent text-muted hover:text-ink",
-                      )}
-                    >
-                      {item.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-5 h-px w-12 bg-signal" aria-hidden="true" />
-            <h1 className="mt-5 max-w-[16ch] font-display text-4xl font-normal leading-[1.04] sm:text-6xl">
+            <h1 className="mt-8 max-w-[16ch] font-display text-4xl font-normal leading-[1.04] sm:text-6xl lg:text-7xl">
               The immutable, quantum resistant core for global banks.
             </h1>
-            <p className="mt-5 max-w-[60ch] text-base leading-relaxed text-muted sm:text-lg">
+            <p className="mt-8 max-w-[56ch] text-lg leading-relaxed text-muted sm:text-xl">
               {activeLens.heroFocus}
             </p>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
               <Button asChild size="lg">
                 <Link to="/briefing" search={{ lens: activeLensId }}>
                   Book a principal briefing
@@ -133,35 +97,83 @@ function Home() {
                 </Link>
               </Button>
             </div>
-
-            <p className="mt-6 text-sm text-muted">
-              New essay:{" "}
-              <Link
-                to={latestArticle.href}
-                className="font-medium text-ink underline decoration-signal underline-offset-4 hover:text-signal"
-              >
-                Read &ldquo;{latestArticle.title}&rdquo;
-              </Link>
-            </p>
           </div>
+        </div>
+      </section>
 
-          {/* Right Column: Interactive 30 Second Proof Above the Fold */}
-          <div className="relative flex flex-col justify-center border-t border-line bg-night p-5 sm:p-10 lg:col-span-5 lg:border-l lg:border-t-0 lg:py-16">
+      {/* Quiet executive lens bar, with the latest essay */}
+      <section className="border-y border-line bg-paper text-ink" aria-label="Executive lens">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+              Choose your executive lens
+            </p>
+            <div
+              className="flex flex-wrap gap-x-6 gap-y-1"
+              role="tablist"
+              aria-label="Executive lens switcher"
+            >
+              {EXECUTIVE_LENS_LIST.map((item) => {
+                const active = item.id === activeLensId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleSelectLens(item.id)}
+                    className={cn(
+                      "min-h-9 whitespace-nowrap border-b-2 px-0.5 pb-1 pt-1 font-mono text-xs transition-colors",
+                      active
+                        ? "border-night font-medium text-ink"
+                        : "border-transparent text-muted hover:text-ink",
+                    )}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <p className="text-sm text-muted">
+            New essay:{" "}
+            <Link
+              to={latestArticle.href}
+              className="font-medium text-ink underline decoration-signal underline-offset-4 hover:text-signal"
+            >
+              Read &ldquo;{latestArticle.title}&rdquo;
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* Full width 30 second BLAKE3 proof */}
+      <section className="border-b border-night-line bg-night text-night-fg" aria-label="30 second proof">
+        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
+          <div className="max-w-4xl">
             <QuickProofWalkthrough lens={activeLensId} />
-            <div className="mt-5 border-t border-night-line pt-4 text-night-fg">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-night-fg">
-                  <ShieldCheck className="size-3.5 text-[#86efac]" aria-hidden="true" />
-                  Zero RSA · BLAKE3 hash chains
-                </span>
-                <Link
-                  to="/platform"
-                  search={{ lens: activeLensId }}
-                  className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-signal hover:text-night-fg"
-                >
-                  Platform →
-                </Link>
-              </div>
+          </div>
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-night-line pt-6">
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-night-fg">
+              <ShieldCheck className="size-3.5 text-[#86efac]" aria-hidden="true" />
+              Zero RSA · BLAKE3 hash chains
+            </span>
+            <div className="flex flex-wrap items-center gap-6">
+              <Link
+                to="/briefing"
+                search={{ lens: activeLensId }}
+                hash="boardroom-brief"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-signal hover:text-night-fg"
+              >
+                Boardroom brief
+              </Link>
+              <Link
+                to="/platform"
+                search={{ lens: activeLensId }}
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-signal hover:text-night-fg"
+              >
+                Platform →
+              </Link>
             </div>
           </div>
         </div>
@@ -206,7 +218,9 @@ function Home() {
                   {item.tag}
                 </p>
                 <h2 className="mt-2 font-display text-xl font-normal text-ink">{item.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.detail}</p>
+                <DetailsDrawer className="mt-2">
+                  <p className="max-w-[48ch] text-sm leading-relaxed text-muted">{item.detail}</p>
+                </DetailsDrawer>
               </div>
             ))}
           </div>

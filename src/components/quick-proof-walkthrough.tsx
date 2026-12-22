@@ -1,6 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { AlertTriangle, ArrowDown, CheckCircle2, RotateCcw, ShieldCheck } from "lucide-react";
+import { AlertTriangle, ArrowDown, CheckCircle2, RotateCcw } from "lucide-react";
 import { blake3 } from "@/lib/blake3";
 import { cn } from "@/lib/utils";
 import type { ExecutiveLensId } from "@/lib/executive-lens";
@@ -13,7 +12,16 @@ interface QuickProofWalkthroughProps {
 
 const GENESIS_PARENT = "0000000000000000000000000000000000000000000000000000000000000000";
 
-export function QuickProofWalkthrough({ lens }: QuickProofWalkthroughProps) {
+/** Groups a 64 character hash into eight blocks of eight for calm reading. The full hash stays visible. */
+function formatHash(hash: string) {
+  return hash.match(/.{1,8}/g)?.join(" ") ?? hash;
+}
+
+/**
+ * Full width 30 second proof. One calm surface, no nested boxes: step tabs on a hairline,
+ * full BLAKE3 hashes with a clear status, and a single onward link to the full simulator.
+ */
+export function QuickProofWalkthrough({ lens: _lens }: QuickProofWalkthroughProps) {
   const [step, setStep] = useState<QuickStep>("sealed");
 
   const proof = useMemo(() => {
@@ -34,136 +42,132 @@ export function QuickProofWalkthrough({ lens }: QuickProofWalkthroughProps) {
   const isTampered = step === "tampered";
   const isVerified = step === "verified";
 
+  const steps: { id: QuickStep; label: string; active: boolean; activeClass: string }[] = [
+    { id: "sealed", label: "01 Seal entry", active: step === "sealed", activeClass: "border-paper text-night-fg" },
+    { id: "tampered", label: "02 Edit 1 penny", active: isTampered, activeClass: "border-[#e07a7a] text-[#ffd7d7]" },
+    { id: "verified", label: "03 Append fix", active: isVerified, activeClass: "border-[#86efac] text-[#bbf7d0]" },
+  ];
+
+  const secondHash = isTampered
+    ? proof.recomputedTamperedHash
+    : isVerified
+      ? proof.reversalHash
+      : proof.sealedHash;
+
   return (
-    <div className="border border-night-line bg-night-2/95 p-5 text-night-fg sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-night-line pb-3">
+    <div className="text-night-fg">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-night-signal">
           Prove it in 30 seconds · No meeting required
         </p>
-        <span className="border border-night-line bg-night px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-night-muted">
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
           Illustrative model
         </span>
       </div>
 
-      <p className="mt-3 text-sm leading-relaxed text-night-muted">
+      <p className="mt-4 max-w-[60ch] text-base leading-relaxed text-night-muted">
         Test the quantum resistant BLAKE3 ledger hash chain right here in your browser. Click each
         step below.
       </p>
 
-      <div className="mt-4 grid grid-cols-3 gap-2" role="tablist" aria-label="30 second ledger proof steps">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={step === "sealed"}
-          onClick={() => setStep("sealed")}
-          className={cn(
-            "min-h-10 border px-2.5 py-2 text-left font-mono text-[11px] transition-colors",
-            step === "sealed"
-              ? "border-paper bg-paper text-night font-medium"
-              : "border-night-line bg-night text-night-muted hover:text-night-fg",
-          )}
-        >
-          01 Seal entry
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={isTampered}
-          onClick={() => setStep("tampered")}
-          className={cn(
-            "min-h-10 border px-2.5 py-2 text-left font-mono text-[11px] transition-colors",
-            isTampered
-              ? "border-[#e07a7a] bg-[#3a161b] text-[#ffd7d7] font-medium"
-              : "border-night-line bg-night text-night-muted hover:text-night-fg",
-          )}
-        >
-          02 Edit 1 penny
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={isVerified}
-          onClick={() => setStep("verified")}
-          className={cn(
-            "min-h-10 border px-2.5 py-2 text-left font-mono text-[11px] transition-colors",
-            isVerified
-              ? "border-[#86efac]/70 bg-[#102e20] text-[#bbf7d0] font-medium"
-              : "border-night-line bg-night text-night-muted hover:text-night-fg",
-          )}
-        >
-          03 Append fix
-        </button>
+      <div
+        className="mt-10 flex border-b border-night-line"
+        role="tablist"
+        aria-label="30 second ledger proof steps"
+      >
+        {steps.map((s) => (
+          <button
+            key={s.id}
+            type="button"
+            role="tab"
+            aria-selected={s.active}
+            onClick={() => setStep(s.id)}
+            className={cn(
+              "-mb-px min-h-11 whitespace-nowrap border-b-2 px-1 pb-3 pt-2 font-mono text-[11px] transition-colors sm:text-sm",
+              "mr-5 last:mr-0 sm:mr-10",
+              s.active ? cn(s.activeClass, "font-medium") : "border-transparent text-night-muted hover:text-night-fg",
+            )}
+          >
+            {s.label}
+          </button>
+        ))}
       </div>
 
-      <div
-        className={cn(
-          "mt-4 border p-4 font-mono text-xs transition-colors",
-          isTampered
-            ? "border-[#b84a4a] bg-[#2a1216] text-[#ffd7d7]"
-            : "border-night-line bg-night text-night-fg",
-        )}
-      >
-        <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.12em]">
-            {isTampered ? (
-              <>
-                <AlertTriangle className="size-3.5 text-[#f08c8c]" aria-hidden="true" />
-                Tamper detected immediately
-              </>
-            ) : (
-              <>
-                <CheckCircle2 className="size-3.5 text-[#86efac]" aria-hidden="true" />
-                {isVerified ? "Append only correction sealed" : "BLAKE3 chain sealed"}
-              </>
-            )}
-          </span>
-          <span className="text-[11px] text-night-muted">NUMERIC(24,8)</span>
-        </div>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <span
+          className={cn(
+            "inline-flex items-center gap-2 text-sm",
+            isTampered ? "text-[#ffd7d7]" : "text-night-fg",
+          )}
+        >
+          {isTampered ? (
+            <>
+              <AlertTriangle className="size-4 text-[#f08c8c]" aria-hidden="true" />
+              Tamper detected immediately
+            </>
+          ) : (
+            <>
+              <CheckCircle2 className="size-4 text-[#86efac]" aria-hidden="true" />
+              {isVerified ? "Append only correction sealed" : "BLAKE3 chain sealed"}
+            </>
+          )}
+        </span>
+        <span className="font-mono text-[11px] text-night-muted">NUMERIC(24,8)</span>
+      </div>
 
-        <dl className="mt-3 space-y-2 text-[11px]">
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-night-muted">Posting</dt>
-            <dd className="text-right">
-              {isTampered
-                ? "£250,000.01 (mutated +£0.01)"
-                : isVerified
-                  ? "£250,000.00 + offsetting entry"
-                  : "£250,000.00 · Multi rail batch"}
-            </dd>
-          </div>
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-night-muted">Sealed hash</dt>
-            <dd className="truncate text-right text-night-fg/90">{proof.sealedHash.slice(0, 22)}…</dd>
-          </div>
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-night-muted">
-              {isVerified ? "Next chain hash" : "Recomputed hash"}
-            </dt>
-            <dd
+      <dl className="mt-6 divide-y divide-night-line border-y border-night-line">
+        <div className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+          <dt className="text-sm text-night-muted">Posting</dt>
+          <dd className="font-mono text-sm">
+            {isTampered
+              ? "£250,000.01 (mutated +£0.01)"
+              : isVerified
+                ? "£250,000.00 + offsetting entry"
+                : "£250,000.00 · Multi rail batch"}
+          </dd>
+        </div>
+        <div className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+          <dt className="text-sm text-night-muted">Sealed hash</dt>
+          <dd className="break-all font-mono text-xs leading-relaxed text-night-fg/90 sm:break-normal sm:text-sm">
+            {formatHash(proof.sealedHash)}
+            {/* Original truncated hash text kept in the DOM for content parity, hidden visually. */}
+            <span className="sr-only">{proof.sealedHash.slice(0, 22)}</span>
+          </dd>
+        </div>
+        <div className="grid gap-1 py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+          <dt className="text-sm text-night-muted">
+            {isVerified ? "Next chain hash" : "Recomputed hash"}
+          </dt>
+          <dd className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <span
               className={cn(
-                "truncate text-right",
+                "break-all font-mono text-xs leading-relaxed sm:break-normal sm:text-sm",
                 isTampered ? "font-semibold text-[#ff9b9b]" : "text-[#86efac]",
               )}
             >
-              {isTampered
-                ? `${proof.recomputedTamperedHash.slice(0, 22)}… (MISMATCH)`
-                : isVerified
-                  ? `${proof.reversalHash.slice(0, 22)}…`
-                  : `${proof.sealedHash.slice(0, 22)}… (MATCH)`}
-            </dd>
-          </div>
-        </dl>
+              {formatHash(secondHash)}
+            </span>
+            {!isTampered && !isVerified ? (
+              <span className="sr-only">{`${proof.sealedHash.slice(0, 22)}… (MATCH)`}</span>
+            ) : null}
+            {isTampered ? (
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#ff9b9b]">(MISMATCH)</span>
+            ) : isVerified ? null : (
+              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#86efac]">(MATCH)</span>
+            )}
+          </dd>
+        </div>
+      </dl>
 
-        <p className="mt-3 border-t border-night-line/80 pt-2.5 font-sans text-xs leading-relaxed text-night-muted">
-          {isTampered
-            ? "A single penny alteration changes the BLAKE3 digest completely. Every downstream entry and examiner replay flags the break instantly."
-            : isVerified
-              ? "Corrections are posted as new append only entries chained to the prior hash. History stays intact with zero silent SQL updates."
-              : "Every posting seals its payload and parent hash with BLAKE3 (zero RSA). Try step 02 to simulate an insider edit."}
-        </p>
-      </div>
+      <p className="mt-6 max-w-[65ch] text-sm leading-relaxed text-night-muted">
+        {isTampered
+          ? "A single penny alteration changes the BLAKE3 digest completely. Every downstream entry and examiner replay flags the break instantly."
+          : isVerified
+            ? "Corrections are posted as new append only entries chained to the prior hash. History stays intact with zero silent SQL updates."
+            : "Every posting seals its payload and parent hash with BLAKE3 (zero RSA). Try step 02 to simulate an insider edit."}
+      </p>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="mt-8 flex flex-wrap items-center gap-6 text-xs">
         <a
           href="#interactive-simulator"
           className="inline-flex items-center gap-1.5 font-mono uppercase tracking-[0.12em] text-night-fg underline decoration-night-line underline-offset-4 hover:decoration-night-fg"
@@ -171,26 +175,16 @@ export function QuickProofWalkthrough({ lens }: QuickProofWalkthroughProps) {
           Full settlement simulator
           <ArrowDown className="size-3.5" aria-hidden="true" />
         </a>
-        <div className="flex items-center gap-3">
-          {step !== "sealed" && (
-            <button
-              type="button"
-              onClick={() => setStep("sealed")}
-              className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-night-muted hover:text-night-fg"
-            >
-              <RotateCcw className="size-3" aria-hidden="true" />
-              Reset
-            </button>
-          )}
-          <Link
-            to="/briefing"
-            search={{ lens }}
-            className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-night-signal hover:text-night-fg"
+        {step !== "sealed" && (
+          <button
+            type="button"
+            onClick={() => setStep("sealed")}
+            className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] text-night-muted hover:text-night-fg"
           >
-            <ShieldCheck className="size-3.5" aria-hidden="true" />
-            Boardroom brief
-          </Link>
-        </div>
+            <RotateCcw className="size-3" aria-hidden="true" />
+            Reset
+          </button>
+        )}
       </div>
     </div>
   );
