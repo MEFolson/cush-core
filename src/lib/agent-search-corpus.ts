@@ -130,7 +130,7 @@ const pageCopy = {
   homeComparisonTitle: "Vertical apps added dependencies.",
   homeComparisonQuote: "They added an architecture of dependencies.",
   homeComparisonBody: [
-    "Institutions spent a decade assembling best-of-breed stacks. Each purchase was rational. Together they produced dependency debt: reconciliations, vendor models, and a change programme for every product. Generative AI has made that estate more expensive, because coordination, not code, is now the bottleneck.",
+    "Institutions spent a decade assembling best of breed stacks. Each purchase was rational. Together they produced dependency debt: reconciliations, vendor models, and a change programme for every product. Generative AI has made that estate more expensive, because coordination, not code, is now the bottleneck.",
     "Cush Core is the opposite move. A vertically integrated system of record: product, orchestration, ledger, and rails under one examination. Policy stays with the institution. Customers see your brand. Supervisors see your books.",
     "After Jose Luis Caldeira, “The Vertically Integrated Bank”, 2026.",
   ],
@@ -142,7 +142,7 @@ const pageCopy = {
     "Inbound schemes post to the ledger. Outbound schemes leave from it. There is no second payments hub reconciling after the fact.",
   homePrincipalsTitle: "The people who will sit the examination.",
   homePrincipalsLead:
-    "80+ years in payments belongs with these careers. It is not an operating metric of the platform. Direct CHAPS membership lineage sits with the founder: the first non-bank PSP onboarded by the Bank of England as a Direct CHAPS member.",
+    "80+ years in payments belongs with these careers. It is not an operating metric of the platform. Direct CHAPS membership lineage sits with the founder: the first non bank PSP onboarded by the Bank of England as a Direct CHAPS member.",
   homeBriefingTitle: "Walk the control plane with a principal.",
   homeBriefingLead:
     "Brief us on the mandate. We will walk ledger, agents, rails, and the evidence a supervisor will require. A principal replies. This is not a public waitlist.",
@@ -150,21 +150,21 @@ const pageCopy = {
   platformLead:
     "Many institutions still stitch a domestic core, a payments hub, and a card processor. Cush Core is the book, the agents, and the rails, licensable under your name.",
   platformDescription:
-    "Four layers under one examination: product catalogue, orchestration, immutable ledger, and multi-rail connectivity.",
+    "Four layers under one examination: product catalogue, orchestration, immutable ledger, and multi rail connectivity.",
   platformCatalogueTitle: "What the institution can issue.",
   platformCatalogueLead:
     "Each product is a governed blueprint on the same ledger. Customers see the institution. The examination sees one book.",
   platformAdoptionTitle: "Sidecar, replatform, or greenfield.",
   platformAdoptionLead:
     "The same licensable core. Three ways in, so the board does not have to bet the house on a weekend.",
-  platformRailsTitle: "On-ramp in. Off-ramp out.",
+  platformRailsTitle: "On ramp in. Off ramp out.",
   platformRailsLead:
     "Faster Payments, SEPA, Fedwire, cards, and SWIFT inbound. CHAPS, TARGET2, FAST, PIX, and SWIFT outbound. Routing follows rules you set. The ledger is the book.",
   platformCommercial:
-    "Commercial terms, including the per-customer model, are set in the briefing and recorded under Governance.",
+    "Commercial terms, including the per customer model, are set in the briefing and recorded under Governance.",
   intelligenceTitle: "Agents, under your mandate.",
   intelligenceLead:
-    "Cush Core is AI-native. Risk, routing, reconciliation, and first-line operations run as agents inside policy you write. Nothing material happens that cannot be replayed.",
+    "Cush Core is AI native. Risk, routing, reconciliation, and first line operations run as agents inside policy you write. Nothing material happens that cannot be replayed.",
   intelligenceDescription:
     "Risk, routing, reconciliation, and operations agents under your institutional mandate, with full replay.",
   intelligenceProcedureTitle: "One instruction, six stations.",
@@ -174,8 +174,8 @@ const pageCopy = {
   ],
   intelligenceAgentsTitle: "Policy stays with the bank.",
   intelligenceProcedure: [
-    { index: "01", name: "On-ramp", line: "The instruction arrives on a named scheme." },
-    { index: "06", name: "Off-ramp", line: "Settlement leaves only after the trace exists." },
+    { index: "01", name: "On ramp", line: "The instruction arrives on a named scheme." },
+    { index: "06", name: "Off ramp", line: "Settlement leaves only after the trace exists." },
   ],
   institutionsTitle: "For the house that must still explain the books.",
   institutionsLead:
@@ -184,24 +184,24 @@ const pageCopy = {
     "Cush Core for global banks, Tier 1 institutions, digital brands, correspondents, and central banks. Sidecar, replatform, or greenfield under your licence.",
   institutionsMeeting: "The core has to survive the supervisor, the correspondent, and the board.",
   institutionsBody:
-    "A payments overlay can demo a journey. It cannot answer for the books. Cush Core is specified for the institution that already has a licence, a brand, and a duty to explain postings. Cush Payments, the remittance business, runs on this platform. It is a separate site.",
+    "A payments overlay can demo a journey. It cannot answer for the books. Cush Core is specified for the institution that already has a licence, a brand, and a duty to explain postings. Cush Payments, the remittance business, is designed to run on this platform. It is a separate site.",
   trustTitle: "Built to be examined.",
   trustLead:
     "Every payment is recorded. Every decision can be replayed. The ledger is the evidence a supervisor, an auditor, and a correspondent bank can sit with.",
   trustDescription:
     "Immutable BLAKE3 ledger, agents under mandate, and principals with decades in payments. Built to be examined.",
   trustLedgerLead:
-    "The design writes every posting to the Cush Blockchain, an append only ledger hash linked with BLAKE3, which is quantum resistant. No RSA anywhere in the stack. Multi-entity books across companies, countries, and currencies. Agents follow rules the institution writes.",
+    "The design writes every posting to the Cush Blockchain, an append only ledger hash linked with BLAKE3, which is quantum resistant. No RSA anywhere in the stack. Multi entity books across companies, countries, and currencies. Agents follow rules the institution writes.",
   insightsDescription: "Articles from Cush on the design of Cush Core and the Cush Blockchain.",
   insightsLead:
     "Notes from the Cush team on how Cush Core and the Cush Blockchain are designed for banks, payment companies and central banks.",
-  briefingTitle: "A private walk-through of the control plane.",
+  briefingTitle: "Sit down with the principals.",
   briefingLead:
     "For CIOs, heads of correspondent banking, international, and core modernisation. Not a waitlist. A principal replies.",
   briefingDescription:
-    "Private walk-through of the Cush Core control plane for CIOs, correspondent banking, and core modernisation.",
+    "Private walk through of the Cush Core control plane for CIOs, correspondent banking, and core modernisation.",
   briefingCover: [
-    { index: "01", line: "The four-layer stack against your mandate." },
+    { index: "01", line: "The four layer stack against your mandate." },
     { index: "02", line: "Product blueprints for the licences you already hold." },
     { index: "03", line: "A replayed instruction from Faster Payments to the last mile." },
     { index: "04", line: "Books, isolation, and what a sandbox will ask to see." },
@@ -225,7 +225,7 @@ function comparisonText(): string {
   const header = comparison.columns.join(" | ");
   const rows = comparison.rows.map(
     (row) =>
-      `${row.label}: ${row.cells.map((cell, i) => `${comparison.columns[i]} — ${cell}`).join("; ")}`,
+      `${row.label}: ${row.cells.map((cell, i) => `${comparison.columns[i]}: ${cell}`).join("; ")}`,
   );
   return [header, ...rows].join("\n");
 }

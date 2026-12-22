@@ -30,7 +30,7 @@ export const layers = [
     points: [
       "Current accounts, savings, cards, credit, and SME lending",
       "Cross border payments and payroll as first class products",
-      "Product blueprints issued in hours, not a change programme",
+      "Governed product blueprints, not a multi year change programme",
       "White label under the institution’s licence",
     ],
   },
@@ -112,14 +112,14 @@ export const outboundRails = [
     name: "CHAPS",
     region: "United Kingdom",
     blurb:
-      "Sterling RTGS. Same-day, high-value settlement under standing mandate, not a second payments hub.",
+      "Sterling RTGS. Same day, high value settlement under standing mandate, not a second payments hub.",
   },
   {
-    code: "TGT",
+    code: "TARGET2",
     name: "TARGET2",
     region: "Euro area",
     blurb:
-      "Euro RTGS beside SEPA. One control plane for high-value and retail, not two vendor models.",
+      "Euro RTGS beside SEPA. One control plane for high value and retail, not two vendor models.",
   },
   {
     code: "FAST",
@@ -187,18 +187,19 @@ export const offRamps = [
     region: "United Kingdom",
     kind: "Sterling RTGS",
     blurb:
-      "Off ramp. Same-day high-value settlement under standing mandate, not a second payments hub.",
+      "Off ramp. Same day high value settlement under standing mandate, not a second payments hub.",
   },
   {
-    code: "TGT",
+    code: "TARGET2",
     name: "TARGET2",
     region: "Euro area",
     kind: "Euro RTGS",
     blurb:
-      "Off ramp. High-value euro beside SEPA. One control plane for wholesale and retail.",
+      "Off ramp. High value euro beside SEPA. One control plane for wholesale and retail.",
   },
   {
-    code: "SWOUT",
+    code: "SWIFT",
+    id: "SWOUT",
     name: "SWIFT outbound",
     region: "International",
     kind: "Correspondent out",
@@ -329,7 +330,7 @@ export const trustPoints = [
   },
   {
     title: "Supervisory readiness",
-    body: "Architecture prepared for PRA, MAS, and peer sandbox programmes, and for multi-jurisdiction licensing. Prepared is not the same as granted.",
+    body: "Architecture prepared for PRA, MAS, and peer sandbox programmes, and for multi jurisdiction licensing. Prepared is not the same as granted.",
   },
 ] as const;
 

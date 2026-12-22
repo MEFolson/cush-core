@@ -26,9 +26,9 @@ export const Route = createFileRoute("/")({
 
 const PROOF_STATS = [
   {
-    value: "30 years",
-    label: "Institutional lineage",
-    detail: "IBM, HSBC, Barclays and the first Bank of England Direct CHAPS non bank PSP",
+    value: "One book",
+    label: "Single ledger",
+    detail: "Accounts, cards, treasury and global payment rails settled on a single double entry ledger.",
   },
   {
     value: "BLAKE3",
@@ -61,7 +61,7 @@ const CONTRAST_ROWS = [
   {
     dimension: "Speed to launch",
     oldWorld: "Multi year change programmes and weekend cutover risk every time a bank launches a new product or corridor.",
-    cushCore: "Versioned product blueprints configured in hours, running sidecar beside incumbent cores from day one.",
+    cushCore: "Versioned product blueprints configured rapidly, running sidecar beside incumbent cores from day one.",
   },
 ] as const;
 

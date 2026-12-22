@@ -115,7 +115,7 @@ export function LedgerField({ className }: { className?: string }) {
       ctx.fillStyle = "#d96b6b";
       ctx.font = "400 9px 'IBM Plex Mono', ui-monospace, monospace";
       ctx.textAlign = "center";
-      ctx.fillText("BLAKE3", cx, cy + (compact ? 42 : 52));
+      ctx.fillText("BLAKE3", cx, cy + (compact ? 58 : 68));
 
       ctx.textAlign = "start";
       ctx.fillStyle = "#d96b6b";

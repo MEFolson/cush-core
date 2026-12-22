@@ -147,7 +147,7 @@ export function BlueprintStudio() {
             </div>
             <span className="inline-flex items-center gap-1.5 border border-night-line bg-night-2 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-night-muted">
               <ShieldCheck className="size-3.5 text-emerald-400" aria-hidden="true" />
-              Licensed book · Single ledger
+              Your licence · Single ledger
             </span>
           </div>
 

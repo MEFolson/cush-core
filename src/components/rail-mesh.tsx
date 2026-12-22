@@ -175,7 +175,7 @@ export function RailMesh() {
           <div className="mt-5 flex flex-wrap gap-1.5">
             {ramps.map((r, idx) => (
               <button
-                key={r.code}
+                key={`${r.dir}-${r.code}`}
                 type="button"
                 onClick={() => setActive(idx)}
                 className={cn(
