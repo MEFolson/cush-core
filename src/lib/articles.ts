@@ -1,4 +1,5 @@
 import cushBlockchainSource from "@/content/cush-blockchain.md?raw";
+import biggestSecretSource from "@/content/the-biggest-secret-in-banking.md?raw";
 
 export type ArticleBlock = { kind: "h2" | "p"; text: string };
 export type Article = {
@@ -27,4 +28,6 @@ function parse(slug: string, source: string): Article {
 }
 
 export const cushBlockchain = parse("cush-blockchain", cushBlockchainSource);
-export const articles: Article[] = [cushBlockchain];
+export const biggestSecretInBanking = parse("the-biggest-secret-in-banking", biggestSecretSource);
+/** Newest first. */
+export const articles: Article[] = [biggestSecretInBanking, cushBlockchain];

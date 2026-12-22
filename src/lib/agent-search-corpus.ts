@@ -1,5 +1,6 @@
 import companyMarkdown from "../../public/company.md?raw";
 import cushBlockchainSource from "../content/cush-blockchain.md?raw";
+import biggestSecretSource from "../content/the-biggest-secret-in-banking.md?raw";
 import {
   accessControl,
   authentication,
@@ -67,6 +68,7 @@ function articleMeta(source: string): { title: string; standfirst: string; bylin
 }
 
 const cushBlockchainMeta = articleMeta(cushBlockchainSource);
+const biggestSecretMeta = articleMeta(biggestSecretSource);
 
 function slugify(value: string): string {
   return value
@@ -389,11 +391,19 @@ export function buildSearchCorpus(): SearchDocument[] {
       [
         pageCopy.insightsDescription,
         pageCopy.insightsLead,
+        `${biggestSecretMeta.title}. ${biggestSecretMeta.byline}. ${biggestSecretMeta.standfirst}`,
         `${cushBlockchainMeta.title}. ${cushBlockchainMeta.byline}. ${cushBlockchainMeta.standfirst}`,
       ],
       true,
     ),
   );
+
+  const latestSections = splitMarkdownSections(
+    "/insights/the-biggest-secret-in-banking",
+    biggestSecretSource,
+  );
+  if (latestSections[0]) latestSections[0].listed = true;
+  docs.push(...latestSections);
 
   const articleSections = splitMarkdownSections("/insights/cush-blockchain", cushBlockchainSource);
   if (articleSections[0]) articleSections[0].listed = true;
