@@ -1,21 +1,23 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { ShieldCheck } from "lucide-react";
 import { LedgerReplay } from "@/components/ledger-replay";
 import { PageIntro } from "@/components/page-intro";
 import { SiteShell } from "@/components/site-shell";
-import { Button } from "@/components/ui/button";
+import { ClosingCtaBand } from "@/components/closing-cta-band";
+import { CopySection } from "@/components/copy-section";
 import { agents } from "@/lib/site";
 import { pageMeta } from "@/lib/page-meta";
-import { CopySection } from "@/components/copy-section";
 import { governedAgents, intentAndExecution } from "@/lib/copy-v2";
 
 const procedure = [
-  { index: "01", name: "On-ramp", line: "The instruction arrives on a named scheme." },
+  { index: "01", name: "On ramp", role: "Deterministic intake", line: "The instruction arrives on a named scheme." },
   ...agents.map((agent, i) => ({
     index: String(i + 2).padStart(2, "0"),
     name: agent.name,
+    role: "Advisory AI · Zero ledger write access",
     line: agent.title,
   })),
-  { index: "06", name: "Off-ramp", line: "Settlement leaves only after the trace exists." },
+  { index: "06", name: "Off ramp", role: "BLAKE3 sealed settlement", line: "Settlement leaves only after the trace exists." },
 ];
 
 export const Route = createFileRoute("/intelligence")({
@@ -23,7 +25,7 @@ export const Route = createFileRoute("/intelligence")({
     pageMeta({
       title: "Control plane",
       description:
-        "Risk, routing, reconciliation, and operations agents under your institutional mandate, with full replay.",
+        "Risk, routing, reconciliation, and operations agents under your institutional mandate, with real BLAKE3 replay.",
     }),
   component: IntelligencePage,
 });
@@ -35,33 +37,61 @@ function IntelligencePage() {
         folio="03"
         kicker="Control plane"
         title="Agents, under your mandate."
-        lead="Cush Core is AI-native. Risk, routing, reconciliation, and first-line operations run as agents inside policy you write. Nothing material happens that cannot be replayed."
+        lead="Cush Core is AI native. Risk, routing, reconciliation, and first line operations run as advisory agents inside policy you write. Nothing material happens that cannot be replayed."
       />
+
+      {/* Hard Architectural Boundary Callout */}
+      <section className="border-b border-night-line bg-night text-night-fg">
+        <div className="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:px-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-8">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-night-signal">
+              <ShieldCheck className="size-4 text-emerald-400" aria-hidden="true" />
+              Hard architectural boundary · AI is advisory only
+            </p>
+            <h2 className="mt-3 font-display text-2xl font-normal sm:text-3xl">
+              AI reads the intent. The deterministic ledger keeps the promise.
+            </h2>
+          </div>
+          <p className="text-sm leading-relaxed text-night-muted lg:col-span-4">
+            Advisory agents propose risk scores, routes, and exception resolutions. They never
+            hold write credentials to the append only BLAKE3 ledger.
+          </p>
+        </div>
+      </section>
 
       <CopySection block={intentAndExecution} />
 
+      {/* Visual 6-Station Instruction Pipeline */}
       <section className="border-b border-line bg-paper">
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:py-20">
           <div className="lg:col-span-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Procedure</p>
             <h2 className="mt-4 font-display text-3xl font-normal">One instruction, six stations.</h2>
             <p className="mt-4 max-w-[48ch] text-sm leading-relaxed text-muted">
-              A static reading of the control plane. Generic models are widely
-              available. The advantage here is the institution’s data, its policy,
-              and a loop that can pay, flag, or resolve, then show its work.
+              Generic models are widely available. The advantage here is the institution&apos;s data,
+              its policy, and a governed loop that can score, route, flag, or resolve, then show
+              its work.
             </p>
             <p className="mt-4 max-w-[48ch] text-sm leading-relaxed text-muted">
-              Not a chatbot on yesterday's ledger. Governed agents that weigh trade offs
-              inside consent and regulatory boundaries, with every decision replayable
-              for the supervisor the same afternoon.
+              Not a chatbot on yesterday&apos;s ledger. Governed agents that weigh trade offs inside
+              consent and regulatory boundaries, with every decision replayable for the supervisor
+              the same afternoon.
             </p>
           </div>
-          <ol className="border-t border-line lg:col-span-7">
+          <ol className="space-y-3 lg:col-span-7">
             {procedure.map((step) => (
-              <li key={step.index} className="grid grid-cols-[3rem_1fr] gap-4 border-b border-line py-4">
+              <li
+                key={step.index}
+                className="grid grid-cols-[3rem_1fr] gap-4 border border-line bg-paper-2/40 px-5 py-4"
+              >
                 <span className="font-mono text-xs text-signal">{step.index}</span>
                 <div>
-                  <p className="font-display text-xl">{step.name}</p>
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <p className="font-display text-xl text-ink">{step.name}</p>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                      {step.role}
+                    </span>
+                  </div>
                   <p className="mt-1 text-sm text-muted">{step.line}</p>
                 </div>
               </li>
@@ -70,6 +100,26 @@ function IntelligencePage() {
         </div>
       </section>
 
+      {/* Dark Navy Band: Live Real-BLAKE3 Six Station Replay */}
+      <section className="border-b border-night-line bg-night py-16 text-night-fg lg:py-20">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="mb-8 max-w-[62ch]">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-night-signal">
+              Live cryptographic replay
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-normal sm:text-4xl">
+              Step through a six station BLAKE3 trace.
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-night-muted">
+              Every station below computes a genuine 64 character BLAKE3 hash chained to its
+              parent block directly in your browser.
+            </p>
+          </div>
+          <LedgerReplay />
+        </div>
+      </section>
+
+      {/* Agent specifications */}
       <section className="border-b border-line bg-paper">
         <div className="mx-auto max-w-6xl px-5 pt-16 sm:px-8">
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Agents</p>
@@ -92,34 +142,13 @@ function IntelligencePage() {
 
       <CopySection block={governedAgents} />
 
-      <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-          <div className="mb-10 grid gap-4 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Replay</p>
-              <h2 className="mt-3 font-display text-3xl font-normal">An illustrative posting.</h2>
-            </div>
-            <p className="max-w-[65ch] text-sm leading-relaxed text-muted lg:col-span-7 lg:pt-8">
-              The bank owns thresholds, typologies, escalations, and the permission
-              an agent has to act. The walk-through below is illustrative. The Cush Blockchain
-              uses BLAKE3.
-            </p>
-          </div>
-          <LedgerReplay />
-        </div>
-      </section>
-
-      <section className="bg-paper">
-        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-14 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="max-w-[52ch] text-sm leading-relaxed text-muted">
-            Walk an instruction from Faster Payments to the customer’s account,
-            with the agent traces a supervisor will one day request.
-          </p>
-          <Button asChild>
-            <Link to="/briefing">Request a briefing</Link>
-          </Button>
-        </div>
-      </section>
+      <ClosingCtaBand
+        eyebrow="Control plane session"
+        title="Inspect the advisory AI boundary live."
+        body="See how risk, routing, reconciliation and operations agents run inside your bank’s own policy boundaries without ever touching ledger write keys."
+        secondaryHref="/sandbox"
+        secondaryLabel="Open interactive sandbox"
+      />
     </SiteShell>
   );
 }

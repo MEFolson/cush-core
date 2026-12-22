@@ -65,7 +65,7 @@ export function RailMesh() {
       ctx.fillRect(0, 0, width, height);
 
       const glow = ctx.createRadialGradient(cx, cy, 8, cx, cy, 140);
-      glow.addColorStop(0, hexAlpha(tok.signal, 0.16));
+      glow.addColorStop(0, hexAlpha("#d96b6b", 0.16));
       glow.addColorStop(1, hexAlpha(tok.night, 0));
       ctx.fillStyle = glow;
       ctx.beginPath();
@@ -96,9 +96,9 @@ export function RailMesh() {
         const c2 = { x: mid, y: p3.y };
 
         ctx.strokeStyle = selected
-          ? tok.signal
+          ? "#d96b6b"
           : inbound
-            ? hexAlpha(tok.signal, 0.32)
+            ? hexAlpha("#d96b6b", 0.32)
             : hexAlpha(tok.nightFg, 0.16);
         ctx.lineWidth = selected ? 1.75 : 1.1;
         ctx.beginPath();
@@ -109,38 +109,38 @@ export function RailMesh() {
         if (!reduce) {
           const p = (t * 0.28 + n * 0.09) % 1;
           const pt = bezier(p, p0, c1, c2, p3);
-          ctx.fillStyle = inbound || selected ? tok.signal : tok.nightFg;
+          ctx.fillStyle = inbound || selected ? "#d96b6b" : tok.nightFg;
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, selected ? 4 : 2.8, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        ctx.fillStyle = selected ? tok.signal : inbound ? hexAlpha(tok.signal, 0.14) : tok.night2;
-        ctx.strokeStyle = selected || inbound ? tok.signal : hexAlpha(tok.nightFg, 0.3);
+        ctx.fillStyle = selected ? "#d96b6b" : inbound ? hexAlpha("#d96b6b", 0.14) : tok.night2;
+        ctx.strokeStyle = selected || inbound ? "#d96b6b" : hexAlpha(tok.nightFg, 0.3);
         ctx.lineWidth = 1.2;
         roundRectPath(ctx, node.x - 34, node.y - 15, 68, 30, 4);
         ctx.fill();
         ctx.stroke();
-        ctx.fillStyle = selected ? tok.paper : inbound ? tok.signal : tok.nightFg;
+        ctx.fillStyle = selected ? tok.paper : inbound ? "#d96b6b" : tok.nightFg;
         ctx.font = "500 11px 'IBM Plex Mono', monospace";
         ctx.textAlign = "center";
         ctx.fillText(node.code, node.x, node.y + 4);
         hits.current.push({ i: node.i, x: node.x, y: node.y, r: 32 });
       });
 
-      drawCoreMark(ctx, cx, cy, 58, tok.nightFg, tok.signal);
-      ctx.fillStyle = tok.signal;
+      drawCoreMark(ctx, cx, cy, 58, tok.nightFg, "#d96b6b");
+      ctx.fillStyle = "#d96b6b";
       ctx.font = "400 9px 'IBM Plex Mono', monospace";
       ctx.textAlign = "center";
       ctx.fillText("one book", cx, cy + 46);
 
       ctx.textAlign = "start";
-      ctx.fillStyle = tok.signal;
+      ctx.fillStyle = "#d96b6b";
       ctx.font = "500 10px 'IBM Plex Mono', monospace";
-      ctx.fillText("ON-RAMP →", 16, 24);
+      ctx.fillText("ON RAMP →", 16, 24);
       ctx.fillStyle = tok.nightMuted;
       ctx.textAlign = "end";
-      ctx.fillText("← OFF-RAMP", width - 16, 24);
+      ctx.fillText("← OFF RAMP", width - 16, 24);
       ctx.textAlign = "start";
     });
 
@@ -154,27 +154,44 @@ export function RailMesh() {
   const inbound = selected.dir === "on";
 
   return (
-    <div className="border-2 border-line bg-paper text-ink">
+    <div className="border border-line bg-paper text-ink">
       <div className="grid gap-0 lg:grid-cols-12">
         <div ref={wrapRef} className={cn("relative h-[340px] sm:h-[420px] lg:col-span-8")}>
           <canvas
             ref={canvasRef}
             className="absolute inset-0 size-full cursor-pointer"
-            aria-label="On-ramp and off-ramp connectivity"
+            aria-label="On ramp and off ramp connectivity"
           />
         </div>
         <div className="border-t border-line px-6 py-8 lg:col-span-4 lg:border-l lg:border-t-0">
           <p className="font-mono text-xs tracking-[0.16em] text-signal">
-            {inbound ? "On-ramp" : "Off-ramp"} · {selected.code}
+            {inbound ? "On ramp" : "Off ramp"} · {selected.code}
           </p>
           <h3 className="mt-2 text-2xl tracking-[-0.02em]">{selected.name}</h3>
           <p className="mt-1 text-sm text-muted">
             {selected.kind} · {selected.region}
           </p>
           <p className="mt-5 text-sm leading-relaxed text-muted">{selected.blurb}</p>
-          <p className="mt-5 text-xs leading-relaxed text-muted">
-            Click a rail. Inbound credits post before they are available. Outbound
-            leaves only after the ledger and the agent trace.
+          <div className="mt-5 flex flex-wrap gap-1.5">
+            {ramps.map((r, idx) => (
+              <button
+                key={`${r.dir}-${r.code}`}
+                type="button"
+                onClick={() => setActive(idx)}
+                className={cn(
+                  "border px-2 py-1 font-mono text-[11px] transition-colors",
+                  idx === active
+                    ? "border-night bg-night text-night-fg"
+                    : "border-line bg-paper text-muted hover:border-ink hover:text-ink",
+                )}
+              >
+                {r.code}
+              </button>
+            ))}
+          </div>
+          <p className="mt-4 text-xs leading-relaxed text-muted">
+            Select any rail on the canvas or above. Inbound credits post before they are available.
+            Outbound leaves only after the ledger and the agent trace.
           </p>
         </div>
       </div>

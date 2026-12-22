@@ -2,7 +2,7 @@ export const site = {
   name: "Cush Core",
   house: "Cush Core",
   tagline: "The books, under one examination.",
-  dek: "A licensable system of record for global banks, Tier 1 institutions, and central banks. Product, orchestration, an immutable ledger, and multi-rail clearing sit under one control plane. The institution keeps its brand, its mandate, and its books.",
+  dek: "A licensable system of record for global banks, Tier 1 institutions, and central banks. Product, orchestration, an immutable ledger, and multi rail clearing sit under one control plane. The institution keeps its brand, its mandate, and its books.",
   email: "matthew@cush-core.com",
 } as const;
 
@@ -17,9 +17,7 @@ export const nav = [
 export const sandbox = {
   href: "/sandbox",
   label: "Sandbox",
-  title: "Cush Core Portal",
-  portalHref: "https://cushpayments.co.uk:8443/",
-  portalLabel: "Cush Core Portal",
+  title: "Interactive BLAKE3 Ledger and Control Plane Demo",
 } as const;
 
 export const layers = [
@@ -31,9 +29,9 @@ export const layers = [
     body: "Accounts, cards, lending, payments, and payroll are configured as governed blueprints and issued in your name. Customers see your brand. Supervisors see your books.",
     points: [
       "Current accounts, savings, cards, credit, and SME lending",
-      "Cross-border payments and payroll as first-class products",
-      "Product blueprints issued in hours, not a change programme",
-      "White-label under the institution’s licence",
+      "Cross border payments and payroll as first class products",
+      "Governed product blueprints, not a multi year change programme",
+      "White label under the institution’s licence",
     ],
   },
   {
@@ -41,10 +39,10 @@ export const layers = [
     index: "02",
     name: "Orchestration",
     title: "Intelligence under institutional mandate.",
-    body: "Risk, routing, reconciliation, and first-line operations run as agents inside policy you authorise. Nothing material moves without an explainable, replayable trace.",
+    body: "Risk, routing, reconciliation, and first line operations run as agents inside policy you authorise. Nothing material moves without an explainable, replayable trace.",
     points: [
-      "Multi-rail routing against cost and success rate",
-      "In-flight risk scoring and AML orchestration",
+      "Multi rail routing against cost and success rate",
+      "In flight risk scoring and AML orchestration",
       "Automated reconciliation and exception handling",
       "Explainable traces for supervisors and internal audit",
     ],
@@ -54,10 +52,10 @@ export const layers = [
     index: "03",
     name: "Immutable ledger",
     title: "The book is the evidence.",
-    body: "A cryptographically verifiable ledger is the system of record, not a log beside it. Multi-entity, multi-currency books are designed for examination, not reconstruction after the fact.",
+    body: "A cryptographically verifiable ledger is the system of record, not a log beside it. Multi entity, multi currency books are designed for examination, not reconstruction after the fact.",
     points: [
       "Cryptographically verifiable history",
-      "Multi-entity, multi-currency books",
+      "Multi entity, multi currency books",
       "Replay of every posting and every decision",
       "Prepared for a regulator sandbox",
     ],
@@ -65,9 +63,9 @@ export const layers = [
   {
     id: "rails",
     index: "04",
-    name: "Multi-rail connectivity",
+    name: "Multi rail connectivity",
     title: "Clearing and settlement on one control plane.",
-    body: "Faster Payments, SEPA, Fedwire, SWIFT, CHAPS, TARGET2, and local instant schemes post to the same ledger they settle from, under your routing, risk, and dual-control rules.",
+    body: "Faster Payments, SEPA, Fedwire, SWIFT, CHAPS, TARGET2, and local instant schemes post to the same ledger they settle from, under your routing, risk, and dual control rules.",
     points: [
       "Faster Payments, SEPA, Fedwire / ACH, SWIFT",
       "CHAPS, TARGET2, and local RTGS",
@@ -97,7 +95,7 @@ export const inboundRails = [
     name: "Fedwire / ACH",
     region: "United States",
     blurb:
-      "Dollar clearing on the US entity. Dual-control and velocity rules stay in the mandate you write.",
+      "Dollar clearing on the US entity. Dual control and velocity rules stay in the mandate you write.",
   },
   {
     code: "SWIFT",
@@ -114,14 +112,14 @@ export const outboundRails = [
     name: "CHAPS",
     region: "United Kingdom",
     blurb:
-      "Sterling RTGS. Same-day, high-value settlement under standing mandate, not a second payments hub.",
+      "Sterling RTGS. Same day, high value settlement under standing mandate, not a second payments hub.",
   },
   {
-    code: "TGT",
+    code: "TARGET2",
     name: "TARGET2",
     region: "Euro area",
     blurb:
-      "Euro RTGS beside SEPA. One control plane for high-value and retail, not two vendor models.",
+      "Euro RTGS beside SEPA. One control plane for high value and retail, not two vendor models.",
   },
   {
     code: "FAST",
@@ -146,7 +144,7 @@ export const onRamps = [
     region: "United Kingdom",
     kind: "Instant inbound",
     blurb:
-      "On-ramp. Sterling credits post to the customer’s account on the same ledger that holds the rest of the book.",
+      "On ramp. Sterling credits post to the customer’s account on the same ledger that holds the rest of the book.",
   },
   {
     code: "SEPA",
@@ -154,7 +152,7 @@ export const onRamps = [
     region: "Europe",
     kind: "Euro inbound",
     blurb:
-      "On-ramp. SEPA credit transfer on the euro book. Same policy, same replay, same entity isolation.",
+      "On ramp. SEPA credit transfer on the euro book. Same policy, same replay, same entity isolation.",
   },
   {
     code: "ACH",
@@ -162,7 +160,7 @@ export const onRamps = [
     region: "United States",
     kind: "Dollar inbound",
     blurb:
-      "On-ramp. Dollar clearing on the US entity. Dual-control and velocity rules stay in the mandate you write.",
+      "On ramp. Dollar clearing on the US entity. Dual control and velocity rules stay in the mandate you write.",
   },
   {
     code: "CARD",
@@ -170,7 +168,7 @@ export const onRamps = [
     region: "Global",
     kind: "Scheme inbound",
     blurb:
-      "On-ramp. Card present and not-present credits land on the ledger as first-class postings, not a sidecar processor.",
+      "On ramp. Card present and not-present credits land on the ledger as first class postings, not a sidecar processor.",
   },
   {
     code: "SWIN",
@@ -178,7 +176,7 @@ export const onRamps = [
     region: "International",
     kind: "Correspondent in",
     blurb:
-      "On-ramp. MT and ISO 20022 credits scored and posted before the nostro is touched.",
+      "On ramp. MT and ISO 20022 credits scored and posted before the nostro is touched.",
   },
 ] as const;
 
@@ -189,23 +187,24 @@ export const offRamps = [
     region: "United Kingdom",
     kind: "Sterling RTGS",
     blurb:
-      "Off-ramp. Same-day high-value settlement under standing mandate, not a second payments hub.",
+      "Off ramp. Same day high value settlement under standing mandate, not a second payments hub.",
   },
   {
-    code: "TGT",
+    code: "TARGET2",
     name: "TARGET2",
     region: "Euro area",
     kind: "Euro RTGS",
     blurb:
-      "Off-ramp. High-value euro beside SEPA. One control plane for wholesale and retail.",
+      "Off ramp. High value euro beside SEPA. One control plane for wholesale and retail.",
   },
   {
-    code: "SWOUT",
+    code: "SWIFT",
+    id: "SWOUT",
     name: "SWIFT outbound",
     region: "International",
     kind: "Correspondent out",
     blurb:
-      "Off-ramp. Correspondent instructions leave only after the ledger post and the agent trace.",
+      "Off ramp. Correspondent instructions leave only after the ledger post and the agent trace.",
   },
   {
     code: "FAST",
@@ -213,7 +212,7 @@ export const offRamps = [
     region: "Singapore",
     kind: "Instant outbound",
     blurb:
-      "Off-ramp. Instant Singapore dollar with name enquiry before confirmation. The customer sees your brand.",
+      "Off ramp. Instant Singapore dollar with name enquiry before confirmation. The customer sees your brand.",
   },
   {
     code: "PIX",
@@ -221,7 +220,7 @@ export const offRamps = [
     region: "Brazil",
     kind: "Instant outbound",
     blurb:
-      "Off-ramp. Instant Brazilian real, routed on cost, success rate, and policy with the rest of the book.",
+      "Off ramp. Instant Brazilian real, routed on cost, success rate, and policy with the rest of the book.",
   },
 ] as const;
 
@@ -278,13 +277,13 @@ export const institutions = [
     index: "03",
     name: "Digital banks and PSPs",
     title: "A sidecar for a digital brand, on a ledger a supervisor can read.",
-    body: "Sit beside the incumbent core when the house will not rip and replace. Governed product blueprints, multi-entity isolation, and agentic compliance under your licence.",
+    body: "Sit beside the incumbent core when the house will not rip and replace. Governed product blueprints, multi entity isolation, and agentic compliance under your licence.",
   },
   {
     id: "sovereign",
     index: "04",
     name: "Central banks and development banks",
-    title: "National-scale rails with an examination trail.",
+    title: "National scale rails with an examination trail.",
     body: "Capacity is scarce in core platforms and supervisory expertise, not in another SaaS overlay. Agents on an immutable ledger scale that expertise without a second IT estate.",
   },
 ] as const;
@@ -327,11 +326,11 @@ export const trustPoints = [
   },
   {
     title: "Books across companies",
-    body: "Multi-entity isolation across the UK, Singapore, the United States, and holding structures. One control plane.",
+    body: "Multi entity isolation across the UK, Singapore, the United States, and holding structures. One control plane.",
   },
   {
     title: "Supervisory readiness",
-    body: "Architecture prepared for PRA, MAS, and peer sandbox programmes, and for multi-jurisdiction licensing. Prepared is not the same as granted.",
+    body: "Architecture prepared for PRA, MAS, and peer sandbox programmes, and for multi jurisdiction licensing. Prepared is not the same as granted.",
   },
 ] as const;
 
@@ -339,12 +338,12 @@ export const leadership = [
   {
     name: "Matthew Ekow Folson",
     role: "Founder and Group CEO",
-    line: "Sole founder. Thirty years across IBM, HSBC and Barclays. Former HSBC (EFOSS Board Chair), Metro Bank (PSD2), and Orwell Group. Led the first non-bank PSP onboarded by the Bank of England as a Direct CHAPS member.",
+    line: "Sole founder. Thirty years across IBM, HSBC and Barclays. Former HSBC (EFOSS Board Chair), Metro Bank (PSD2), and Orwell Group. Led the first non bank PSP onboarded by the Bank of England as a Direct CHAPS member.",
   },
   {
     name: "Jose Luis Caldeira",
     role: "Chief Technology Officer",
-    line: "More than twenty years building banking platforms in London. Former CTO of QOrbital and head of architecture at Metro Bank and TSB. At Orwell Group he delivered the first Faster Payments and CHAPS certification in the UK for a non-bank, and at Lloyds Banking Group he built the UK's first enterprise Kafka streaming platform. Author of the house thesis on the vertically integrated bank.",
+    line: "More than twenty years building banking platforms in London. Former CTO of QOrbital and head of architecture at Metro Bank and TSB. At Orwell Group he delivered the first Faster Payments and CHAPS certification in the UK for a non bank, and at Lloyds Banking Group he built the UK's first enterprise Kafka streaming platform. Author of the house thesis on the vertically integrated bank.",
   },
   {
     name: "Paul Singh",
@@ -357,12 +356,12 @@ export const outcomes = [
   {
     index: "01",
     title: "Time to market without a change programme.",
-    body: "Governed product blueprints issue under your brand. A current account need not wait on a twelve-month board cycle.",
+    body: "Governed product blueprints issue under your brand. A current account need not wait on a twelve month board cycle.",
   },
   {
     index: "02",
     title: "Operational intelligence you can defend.",
-    body: "Risk, routing, reconciliation, and first-line operations run as agents inside your mandate, with full replay for audit and supervisors.",
+    body: "Risk, routing, reconciliation, and first line operations run as agents inside your mandate, with full replay for audit and supervisors.",
   },
   {
     index: "03",
@@ -371,7 +370,7 @@ export const outcomes = [
   },
   {
     index: "04",
-    title: "One walk-through for the board and the supervisor.",
+    title: "One walkthrough for the board and the supervisor.",
     body: "Product, orchestration, ledger, and rails in a single examination, for internal audit, correspondents, and the regulatory desk.",
   },
 ] as const;
@@ -389,7 +388,7 @@ export const adoptionPaths = [
     index: "02",
     name: "Replatform",
     title: "Migrate a line of business without a franchise freeze.",
-    body: "Move one book onto Cush Core while the rest of the house continues. Dual-run, then cut. No weekend cutover of the entire estate.",
+    body: "Move one book onto Cush Core while the rest of the house continues. Dual run, then cut. No weekend cutover of the entire estate.",
   },
   {
     id: "greenfield",
@@ -401,11 +400,11 @@ export const adoptionPaths = [
 ] as const;
 
 export const comparison = {
-  columns: ["Stitched estate", "Multi-tenant SaaS", "Cush Core"] as const,
+  columns: ["Stitched estate", "Multi tenant SaaS", "Cush Core"] as const,
   rows: [
     {
       label: "Licence and brand",
-      cells: ["Vendor journeys, logo last", "Their product, white-labelled", "Your licence. Your brand."],
+      cells: ["Vendor journeys, logo last", "Their product, white labelled", "Your licence. Your brand."],
     },
     {
       label: "System of record",
@@ -437,7 +436,7 @@ export const examinationFaqs = [
   },
   {
     q: "Who holds the system of record?",
-    a: "The institution. The design writes postings to an append only ledger the institution holds, under its licence. Cush Core is not a multi-tenant SaaS interposed between you and the books.",
+    a: "The institution. The design writes postings to an append only ledger the institution holds, under its licence. Cush Core is not a multi tenant SaaS interposed between you and the books.",
   },
   {
     q: "How do agents remain inside mandate?",
@@ -453,7 +452,7 @@ export const examinationFaqs = [
   },
   {
     q: "How is the platform commercialised?",
-    a: "Licence economics on a per-customer basis, approximately one dollar per month, instead of a stack of vendor licences for ledger, hub, cards, and overlay. That figure is a commercial model, not reported revenue. Exact terms are set in the briefing.",
+    a: "Licence economics on a per customer basis, approximately one dollar per month, instead of a stack of vendor licences for ledger, hub, cards, and overlay. That figure is a commercial model, not reported revenue. Exact terms are set in the briefing.",
   },
 ] as const;
 
@@ -478,7 +477,9 @@ export const roles = [
   "Core modernisation",
   "Payments and settlement",
   "Risk and compliance",
+  "Chief Information Security Officer",
   "Central bank / supervisory",
+  "Institutional / Seed investor",
   "Other",
 ] as const;
 

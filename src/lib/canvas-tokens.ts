@@ -9,13 +9,13 @@ export type CanvasTokens = {
 };
 
 const fallback: CanvasTokens = {
-  night: "#f4f1ea",
-  night2: "#ebe6dc",
-  nightFg: "#1c2430",
-  nightMuted: "#5c6573",
-  nightLine: "#e7e2d6",
-  signal: "#7a2e2e",
-  paper: "#f4f1ea",
+  night: "#0b1628",
+  night2: "#0f1e36",
+  nightFg: "#f5f2eb",
+  nightMuted: "#9fb0c9",
+  nightLine: "#233754",
+  signal: "#d96b6b",
+  paper: "#f5f2eb",
 };
 
 function read(el: Element, name: string, alt: string) {
@@ -24,14 +24,14 @@ function read(el: Element, name: string, alt: string) {
 }
 
 export function readCanvasTokens(el: Element): CanvasTokens {
-  // Light-surface mapping: canvases paint on paper with ink strokes.
+  // Deep navy surface mapping matching og.jpg and brand navy.
   return {
-    night: read(el, "--color-paper", fallback.night),
-    night2: read(el, "--color-paper-2", fallback.night2),
-    nightFg: read(el, "--color-ink", fallback.nightFg),
-    nightMuted: read(el, "--color-muted", fallback.nightMuted),
-    nightLine: read(el, "--color-line", fallback.nightLine),
-    signal: read(el, "--color-signal", fallback.signal),
+    night: read(el, "--color-night", fallback.night),
+    night2: read(el, "--color-night-2", fallback.night2),
+    nightFg: read(el, "--color-night-fg", fallback.nightFg),
+    nightMuted: read(el, "--color-night-muted", fallback.nightMuted),
+    nightLine: read(el, "--color-night-line", fallback.nightLine),
+    signal: read(el, "--color-night-signal", fallback.signal),
     paper: read(el, "--color-paper", fallback.paper),
   };
 }

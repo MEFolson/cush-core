@@ -74,7 +74,7 @@ export function AgentField({ className }: { className?: string }) {
 
       ctx.fillStyle = tok.signal;
       ctx.font = "500 10px 'IBM Plex Mono', monospace";
-      ctx.fillText("Instruction · on-ramp → agents → off-ramp", 20, 28);
+      ctx.fillText("Instruction · on ramp → agents → off ramp", 20, 28);
     });
   }, []);
 

@@ -1,9 +1,41 @@
 import { useState } from "react";
-import { roles, site } from "@/lib/site";
+import { roles } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
+
+const TRACKS = [
+  {
+    id: "banks",
+    label: "Banks & Central Banks",
+    sub: "Control plane walkthrough, sidecar coexistence and licensing brief",
+    defaultRole: "Chief Information Officer",
+    placeholder: "Core modernisation, multi entity books, correspondent product, sidecar deployment",
+  },
+  {
+    id: "regulators",
+    label: "Regulators & Supervisors",
+    sub: "Examiner view, real time BLAKE3 replay and auditability briefing",
+    defaultRole: "Central bank / supervisory",
+    placeholder: "Supervisory sandbox review, deterministic ledger replay, audit trail examination",
+  },
+  {
+    id: "ciso",
+    label: "CISO & Risk",
+    sub: "Quantum resistant BLAKE3 architecture, zero RSA stack and advisory AI bounds",
+    defaultRole: "Chief Information Security Officer",
+    placeholder: "BLAKE3 hash chain verification, zero RSA posture, advisory AI security boundary",
+  },
+  {
+    id: "investors",
+    label: "Institutional & Seed Investors",
+    sub: "Seed briefing, architectural review and commercial operating model",
+    defaultRole: "Institutional / Seed investor",
+    placeholder: "Seed round briefing, 2027 production roadmap, institutional licensing economics",
+  },
+] as const;
 
 type Fields = {
   name: string;
@@ -14,7 +46,7 @@ type Fields = {
   brief: string;
 };
 
-const empty: Fields = {
+const initial: Fields = {
   name: "",
   institution: "",
   role: roles[0],
@@ -23,139 +55,145 @@ const empty: Fields = {
   brief: "",
 };
 
-function referenceId() {
-  const n = Math.floor(1000 + Math.random() * 9000);
-  return `CC-${new Date().getFullYear()}-${n}`;
-}
-
-const RELAY_URL = "https://formsubmit.co/ajax/mfolson@cushpayments.com";
-
-async function deliverFromBrowser(fields: Fields, reference: string): Promise<boolean> {
-  try {
-    const res = await fetch(RELAY_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        _subject: `Cush Core briefing · ${fields.institution.trim()} · ${reference}`,
-        _replyto: fields.email.trim(),
-        _template: "table",
-        _captcha: "false",
-        Reference: reference,
-        "Full name": fields.name.trim(),
-        Institution: fields.institution.trim(),
-        Role: fields.role,
-        "Work email": fields.email.trim(),
-        "Markets of interest": fields.corridor.trim() || "(not given)",
-        "What they wish to examine": fields.brief.trim() || "(not given)",
-        "Submitted from": window.location.href,
-      }),
-    });
-    const data = (await res.json().catch(() => ({}))) as { success?: unknown };
-    return res.ok && (data.success === true || data.success === "true");
-  } catch {
-    return false;
-  }
-}
+const FORM_SUBMIT_ENDPOINT = "https://formsubmit.co/ajax/matthew@cush-core.com";
 
 export function BriefingForm() {
-  const [fields, setFields] = useState<Fields>(empty);
-  const [error, setError] = useState<string | null>(null);
-  const [receipt, setReceipt] = useState<{ id: string; at: string } | null>(null);
+  const [trackId, setTrackId] = useState<(typeof TRACKS)[number]["id"]>("banks");
+  const [fields, setFields] = useState<Fields>(initial);
   const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function update<K extends keyof Fields>(key: K, value: Fields[K]) {
-    setFields((f) => ({ ...f, [key]: value }));
-  }
+  const activeTrack = TRACKS.find((t) => t.id === trackId) ?? TRACKS[0];
 
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
+  const update = <K extends keyof Fields>(key: K, value: Fields[K]) => {
+    setFields((prev) => ({ ...prev, [key]: value }));
+  };
+
+  const selectTrack = (id: (typeof TRACKS)[number]["id"]) => {
+    setTrackId(id);
+    const found = TRACKS.find((t) => t.id === id);
+    if (found) {
+      update("role", found.defaultRole);
+    }
+  };
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (sending) return;
     setError(null);
+
+    const form = e.currentTarget;
+    const honeypot = (form.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+    if (honeypot.trim()) {
+      setSent(true);
+      return;
+    }
+
     if (!fields.name.trim() || !fields.institution.trim() || !fields.email.trim()) {
-      setError("Name, institution and work email are required.");
+      setError("Please fill in your name, institution, and work email.");
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
-      setError("Enter a valid work email.");
-      return;
-    }
-    const id = referenceId();
-    const at = new Date().toISOString();
-    const website = (
-      e.currentTarget.elements.namedItem("website") as HTMLInputElement | null
-    )?.value;
+
     setSending(true);
+    const taggedBrief = `[Track: ${activeTrack.label}] ${fields.brief.trim() || activeTrack.sub}`;
+
     try {
       const res = await fetch("/api/briefing", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...fields, reference: id, website }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, brief: taggedBrief }),
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (res.status === 422 && data.error) {
-        setError(data.error);
+      if (res.ok) {
+        setSent(true);
         return;
       }
-      // The relay refuses requests from the server, so when the server route
-      // cannot deliver, the browser sends the same request to the relay directly.
-      if (!res.ok || !data.ok) {
-        const delivered = await deliverFromBrowser(fields, id);
-        if (!delivered) {
-          setError(
-            `Your request could not be sent. Please try again in a moment, or write to ${site.email}.`,
-          );
-          return;
-        }
-      }
-      setReceipt({ id, at });
+      throw new Error("Primary endpoint unavailable");
     } catch {
-      setError(
-        `Your request could not be sent. Please check your connection and try again, or write to ${site.email}.`,
-      );
+      try {
+        const res2 = await fetch(FORM_SUBMIT_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            _subject: `Cush Core briefing (${activeTrack.label}) · ${fields.institution}`,
+            name: fields.name,
+            institution: fields.institution,
+            role: fields.role,
+            email: fields.email,
+            markets: fields.corridor,
+            brief: taggedBrief,
+          }),
+        });
+        if (!res2.ok) throw new Error("Fallback delivery failed");
+        setSent(true);
+      } catch {
+        setError(
+          "Could not deliver automatically right now. Please write directly to matthew@cush-core.com.",
+        );
+      }
     } finally {
       setSending(false);
     }
   }
 
-  if (receipt) {
+  if (sent) {
     return (
-      <div className="border-y border-line bg-paper px-0 py-10 sm:px-2">
-        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Contact</p>
-        <div className="mt-4 h-px w-10 bg-signal" aria-hidden="true" />
-        <h3 className="mt-4 font-display text-3xl font-normal">
-          Your request has reached the house.
-        </h3>
-        <p className="mt-4 max-w-lg text-sm leading-relaxed text-muted">
-          A principal will reply to {fields.email}. Keep the reference for your file.
+      <div className="border border-line bg-paper-2 p-8">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
+          Request received · {activeTrack.label}
         </p>
-        <dl className="mt-8 grid gap-4 sm:grid-cols-2">
-          <div className="border-t border-line pt-3">
-            <dt className="font-mono text-xs tracking-[0.14em] text-muted">Reference</dt>
-            <dd className="mt-1 font-mono text-sm">{receipt.id}</dd>
-          </div>
-          <div className="border-t border-line pt-3">
-            <dt className="font-mono text-xs tracking-[0.14em] text-muted">Institution</dt>
-            <dd className="mt-1 text-sm">{fields.institution}</dd>
-          </div>
-        </dl>
-        <Button
-          type="button"
-          variant="outline"
-          className="mt-8"
-          onClick={() => {
-            setReceipt(null);
-            setFields(empty);
-          }}
-        >
-          Prepare another request
-        </Button>
+        <h3 className="mt-3 font-display text-2xl font-normal">
+          Delivered to a principal.
+        </h3>
+        <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-muted">
+          Thank you, {fields.name}. A principal will reply directly to {fields.email} with
+          proposed times for your private walkthrough.
+        </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} className="relative border-y border-line bg-paper px-0 py-8 sm:px-2" noValidate>
-      <div className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="relative" noValidate>
+      {/* Self-selecting audience track pills */}
+      <div className="mb-8">
+        <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
+          Select briefing track
+        </p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          {TRACKS.map((track) => {
+            const on = track.id === trackId;
+            return (
+              <button
+                key={track.id}
+                type="button"
+                onClick={() => selectTrack(track.id)}
+                aria-pressed={on}
+                className={cn(
+                  "border p-4 text-left transition-colors",
+                  on
+                    ? "border-night bg-night text-night-fg"
+                    : "border-line bg-paper text-ink hover:border-ink-soft hover:bg-paper-2/60",
+                )}
+              >
+                <p className="font-display text-lg leading-snug">{track.label}</p>
+                <p
+                  className={cn(
+                    "mt-1 text-xs leading-relaxed",
+                    on ? "text-night-muted" : "text-muted",
+                  )}
+                >
+                  {track.sub}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="grid gap-6 sm:grid-cols-2">
         <Field label="Full name" htmlFor="name">
           <Input
             id="name"
@@ -165,9 +203,10 @@ export function BriefingForm() {
             required
           />
         </Field>
-        <Field label="Institution" htmlFor="institution">
+        <Field label="Institution or fund" htmlFor="institution">
           <Input
             id="institution"
+            autoComplete="organization"
             value={fields.institution}
             onChange={(e) => update("institution", e.target.value)}
             required
@@ -178,11 +217,11 @@ export function BriefingForm() {
             id="role"
             value={fields.role}
             onChange={(e) => update("role", e.target.value)}
-            className="flex h-11 w-full border border-line bg-paper px-3.5 text-sm text-ink focus-visible:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+            className="flex h-11 w-full border border-line bg-paper px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
           >
-            {roles.map((role) => (
-              <option key={role} value={role}>
-                {role}
+            {roles.map((r) => (
+              <option key={r} value={r}>
+                {r}
               </option>
             ))}
           </select>
@@ -198,7 +237,7 @@ export function BriefingForm() {
           />
         </Field>
         <div className="sm:col-span-2">
-          <Field label="Markets of interest" htmlFor="corridor">
+          <Field label="Markets or jurisdictions of interest" htmlFor="corridor">
             <Input
               id="corridor"
               placeholder="UK, SEPA, USD correspondent, Singapore FAST"
@@ -211,26 +250,29 @@ export function BriefingForm() {
           <Field label="What you wish to examine" htmlFor="brief">
             <Textarea
               id="brief"
-              placeholder="Core replacement, multi-entity books, correspondent product, sandbox"
+              placeholder={activeTrack.placeholder}
               value={fields.brief}
               onChange={(e) => update("brief", e.target.value)}
             />
           </Field>
         </div>
       </div>
+
       {error ? (
-        <p className="mt-4 text-sm text-ink" role="alert" aria-live="assertive">
+        <p className="mt-4 text-sm text-signal" role="alert" aria-live="assertive">
           {error}
         </p>
       ) : null}
+
       <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted">
-          Private. Not a public waitlist.
+          Not a waitlist. A principal replies directly.
         </p>
-        <Button type="submit" disabled={sending} aria-busy={sending}>
-          {sending ? "Sending" : "Send"}
+        <Button type="submit" size="lg" disabled={sending} aria-busy={sending}>
+          {sending ? "Sending" : "Book a principal briefing"}
         </Button>
       </div>
+
       {/* Honeypot for bots. Hidden from people and assistive technology. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="website">Website</label>
@@ -250,9 +292,11 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={htmlFor}>{label}</Label>
-      {children}
+    <div>
+      <Label htmlFor={htmlFor} className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+        {label}
+      </Label>
+      <div className="mt-2">{children}</div>
     </div>
   );
 }

@@ -6,6 +6,7 @@ type Rail = {
   region: string;
   kind: string;
   blurb: string;
+  id?: string;
 };
 
 function RailColumn({
@@ -25,7 +26,7 @@ function RailColumn({
       </div>
       <ul>
         {rails.map((rail) => (
-          <li key={rail.code} className="border-b border-line px-5 py-5 last:border-b-0 sm:px-8">
+          <li key={rail.id ?? rail.code} className="border-b border-line px-5 py-5 last:border-b-0 sm:px-8">
             <div className="grid grid-cols-[4.5rem_1fr] gap-4">
               <p className="font-mono text-xs leading-6 text-ink">{rail.code}</p>
               <div>
@@ -49,12 +50,12 @@ export function RailIndex() {
   return (
     <div className="grid border-y border-line lg:grid-cols-2">
       <RailColumn
-        label="On-ramp"
+        label="On ramp"
         note="Credits post to the customer account on the same ledger as the rest of the book."
         rails={onRamps}
       />
       <RailColumn
-        label="Off-ramp"
+        label="Off ramp"
         note="Instructions leave only after the ledger post and the agent trace."
         rails={offRamps}
       />

@@ -123,7 +123,7 @@ export const cushBlockchain: CopyBlock = {
 };
 
 export const objectLedger: CopyBlock = {
-  id: "object-centric-ledger",
+  id: "object centric-ledger",
   eyebrow: "Object centric ledger",
   headline: "Every customer, account and contract keeps its own chain.",
   body: [
@@ -218,7 +218,7 @@ export const observability: CopyBlock = {
 };
 
 export const openBanking: CopyBlock = {
-  id: "open-banking",
+  id: "open banking",
   eyebrow: "Open banking",
   headline: "Open banking, with consent on the record.",
   body: [

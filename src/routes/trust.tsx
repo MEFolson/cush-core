@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ShieldCheck } from "lucide-react";
 import { PageIntro } from "@/components/page-intro";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
 import { ExamFaq } from "@/components/exam-faq";
-import { pageMeta } from "@/lib/page-meta";
+import { ClosingCtaBand } from "@/components/closing-cta-band";
 import { CopyAddition, CopySection } from "@/components/copy-section";
+import { pageMeta } from "@/lib/page-meta";
 import {
   accessControl,
   authentication,
@@ -21,9 +23,9 @@ import { leadership, trustPoints } from "@/lib/site";
 export const Route = createFileRoute("/trust")({
   head: () =>
     pageMeta({
-      title: "Governance",
+      title: "Governance & Trust",
       description:
-        "Immutable BLAKE3 ledger, agents under mandate, and principals with decades in payments. Built to be examined.",
+        "Quantum resistant BLAKE3 ledger with zero RSA anywhere in the stack, governed agents, and principals with decades in banking. Built to be examined.",
     }),
   component: TrustPage,
 });
@@ -38,18 +40,61 @@ function TrustPage() {
         lead="Every payment is recorded. Every decision can be replayed. The ledger is the evidence a supervisor, an auditor, and a correspondent bank can sit with."
       />
 
-      <section className="border-b border-line bg-paper">
-        <div className="mx-auto grid max-w-6xl lg:grid-cols-12">
-          <div className="border-b border-line px-5 py-12 sm:px-8 lg:col-span-4 lg:border-b-0 lg:border-r lg:py-16">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Ledger</p>
-            <h2 className="mt-4 font-display text-3xl font-normal">The book is the evidence.</h2>
-            <p className="mt-5 max-w-[40ch] text-sm leading-relaxed text-muted">
-              The design writes every posting to the Cush Blockchain, an append only ledger hash linked with BLAKE3, which is quantum resistant. No RSA anywhere in the stack. Multi-entity books
-              across companies, countries, and currencies. Agents follow rules the
-              institution writes.
+      {/* Top-of-page Deep Navy Authority Callout: Zero RSA / Quantum Resistant */}
+      <section className="border-b border-night-line bg-night text-night-fg">
+        <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:items-center lg:py-16">
+          <div className="lg:col-span-8">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-night-signal">
+              <ShieldCheck className="size-4 text-emerald-400" aria-hidden="true" />
+              Cryptographic posture · Zero RSA
+            </p>
+            <h2 className="mt-4 max-w-[22ch] font-display text-3xl font-normal leading-tight sm:text-4xl">
+              Quantum resistant from day one. No RSA anywhere in the stack.
+            </h2>
+            <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-night-muted">
+              Against the 2026 wave of AI driven cyber attacks and &ldquo;harvest now, decrypt later&rdquo;
+              exposure, Cush Core links every posting in the Cush Blockchain using BLAKE3 hash chains,
+              which are quantum resistant. Integrity is cryptographic and continuous, not reconstructed
+              from mutable database tables.
             </p>
           </div>
-          <dl className="lg:col-span-8">
+          <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
+            <Button asChild variant="invert" size="lg">
+              <Link to="/sandbox">Test BLAKE3 tamper detection</Link>
+            </Button>
+            <Button asChild variant="nightOutline">
+              <Link to="/briefing">Book a supervisory session</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Evidence & Ledger section with ledger-paper.webp */}
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto grid max-w-6xl lg:grid-cols-12">
+          <div className="border-b border-line px-5 py-12 sm:px-8 lg:col-span-5 lg:border-b-0 lg:border-r lg:py-16">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Ledger</p>
+            <h2 className="mt-4 font-display text-3xl font-normal">The book is the evidence.</h2>
+            <p className="mt-5 max-w-[44ch] text-sm leading-relaxed text-muted">
+              The design writes every posting to the Cush Blockchain, a permissioned, immutable
+              ledger hash linked with BLAKE3, which is quantum resistant. Multi entity books across
+              companies, countries, and currencies sit under rules the institution writes.
+            </p>
+            <figure className="mt-8 overflow-hidden border border-line bg-paper-2">
+              <img
+                src="/images/ledger-paper.webp"
+                alt="Bound institutional ledger representing permanent, auditable record keeping"
+                width={1400}
+                height={933}
+                loading="lazy"
+                className="aspect-[3/2] w-full object-cover"
+              />
+              <figcaption className="border-t border-line px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Plate · Permanent book of record
+              </figcaption>
+            </figure>
+          </div>
+          <dl className="lg:col-span-7">
             {trustPoints.map((item) => (
               <div key={item.title} className="grid gap-2 border-b border-line px-5 py-7 last:border-b-0 sm:px-10 lg:grid-cols-12 lg:gap-6">
                 <dt className="font-display text-xl lg:col-span-5">{item.title}</dt>
@@ -61,14 +106,11 @@ function TrustPage() {
       </section>
 
       <CopySection block={examinerNode} />
-
       <CopySection block={oneRecord} />
-
       <CopySection block={objectLedger} />
-
       <CopySection block={cushBlockchain} />
 
-      <section className="border-b border-line bg-paper">
+      <section className="border-b border-line bg-paper-2/40">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:py-20">
           <div className="lg:col-span-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Lineage</p>
@@ -76,67 +118,71 @@ function TrustPage() {
           </div>
           <div className="max-w-[65ch] space-y-5 text-base leading-relaxed text-muted lg:col-span-8">
             <p>
-              Designed for KYC, AML, PSD2, and DORA-aligned controls. Architecture
+              Designed for KYC, AML, PSD2, and DORA aligned controls. Architecture
               prepared for PRA, MAS, and other sandbox programmes, and for licences
               in more than one country. Preparation is a design claim. It is not a
               licence already granted.
             </p>
             <p>
-              Direct CHAPS lineage: the founder led the first non-bank PSP onboarded
+              Direct CHAPS lineage: the founder led the first non bank PSP onboarded
               by the Bank of England as a Direct CHAPS member.
             </p>
             <p>
-              Multi-jurisdiction books: UK Ltd, Singapore Pte, and US Inc. Isolation
+              Multi jurisdiction books: UK Ltd, Singapore Pte, and US Inc. Isolation
               on one control plane, not three vendor estates.
             </p>
-            <p>
-              Replay for the officer: risk scores, rail choice, and postings are a
-              single trace. Internal audit does not reconstruct the payment from
-              three systems.
-            </p>
-            <CopyAddition block={complianceByDesign} className="mt-10" />
+            <div className="grid gap-8 pt-4 sm:grid-cols-2">
+              <CopyAddition block={complianceByDesign} />
+              <CopyAddition block={securityLayers} />
+              <CopyAddition block={authentication} />
+              <CopyAddition block={accessControl} />
+              <CopyAddition block={observability} />
+            </div>
           </div>
         </div>
       </section>
 
-      <CopySection block={authentication} />
-
-      <CopySection block={securityLayers} />
-
-      <CopySection block={accessControl} />
-
-      <CopySection block={observability} />
-
+      {/* Principals */}
       <section className="border-b border-line bg-paper">
-        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Examination</p>
-          <h2 className="mt-4 max-w-[20ch] font-display text-3xl font-normal">What a CIO will ask.</h2>
-          <div className="mt-10">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Principals</p>
+          <h2 className="mt-3 font-display text-3xl font-normal">Who sits at the table.</h2>
+          <ul className="mt-8 grid gap-6 md:grid-cols-3">
+            {leadership.map((person) => (
+              <li key={person.name} className="border border-line bg-paper-2/40 p-6">
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal">
+                  {person.role}
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-normal">{person.name}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{person.line}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Examination FAQ */}
+      <section className="border-b border-line bg-paper">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
+            Examination questions
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-normal">
+            Questions a CIO, CISO or supervisor will ask first.
+          </h2>
+          <div className="mt-8">
             <ExamFaq />
           </div>
         </div>
       </section>
 
-      <section className="bg-paper">
-        <div className="mx-auto grid max-w-6xl lg:grid-cols-12">
-          <div className="border-b border-line px-5 py-12 sm:px-8 lg:col-span-4 lg:border-b-0 lg:border-r lg:py-16">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">Principals</p>
-            <h2 className="mt-4 font-display text-3xl font-normal">Names on the memorandum.</h2>
-            <Button asChild className="mt-8">
-              <Link to="/briefing">Request a briefing</Link>
-            </Button>
-          </div>
-          <div className="lg:col-span-8">
-            {leadership.map((person) => (
-              <article key={person.name} className="border-b border-line px-5 py-8 last:border-b-0 sm:px-10">
-                <h3 className="font-display text-2xl font-normal">{person.name}</h3>
-                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-signal">{person.role}</p>
-                <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-muted">{person.line}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ClosingCtaBand
+        eyebrow="Supervisory & CISO review"
+        title="Book a supervisory session with the principals."
+        body="Walk through the BLAKE3 examiner view, zero RSA cryptography, multi jurisdiction isolation and DORA aligned audit replay."
+        secondaryHref="/sandbox"
+        secondaryLabel="Try the tamper demo"
+      />
     </SiteShell>
   );
 }
