@@ -121,9 +121,11 @@ export function CoreCategoryVisual() {
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter architectural layer">
           <button
             type="button"
+            aria-label="Show all architectural layers"
+            aria-pressed={selectedLayer === "all"}
             onClick={() => setSelectedLayer("all")}
             className={cn(
-              "min-h-8 border px-2.5 font-mono text-[11px] transition-colors",
+              "min-h-11 border px-3 font-mono text-[11px] transition-colors sm:min-h-9 sm:px-2.5",
               selectedLayer === "all"
                 ? "border-night bg-night text-night-fg"
                 : "border-line bg-paper text-muted hover:text-ink",
@@ -135,9 +137,11 @@ export function CoreCategoryVisual() {
             <button
               key={row.id}
               type="button"
+              aria-label={`Filter by ${row.layer}`}
+              aria-pressed={selectedLayer === row.id}
               onClick={() => setSelectedLayer(row.id)}
               className={cn(
-                "min-h-8 border px-2.5 font-mono text-[11px] transition-colors",
+                "min-h-11 border px-3 font-mono text-[11px] transition-colors sm:min-h-9 sm:px-2.5",
                 selectedLayer === row.id
                   ? "border-night bg-night text-night-fg"
                   : "border-line bg-paper text-muted hover:text-ink",

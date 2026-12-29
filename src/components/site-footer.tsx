@@ -18,7 +18,7 @@ export function SiteFooter() {
           </div>
           <Link
             to="/briefing"
-            className="font-mono text-[11px] uppercase tracking-[0.14em] text-signal underline underline-offset-4 hover:text-ink"
+            className="inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.14em] text-signal underline underline-offset-4 hover:text-ink sm:min-h-0"
           >
             Book a principal briefing
           </Link>

@@ -123,7 +123,7 @@ function Home() {
                     aria-selected={active}
                     onClick={() => handleSelectLens(item.id)}
                     className={cn(
-                      "min-h-9 whitespace-nowrap border-b-2 px-0.5 pb-1 pt-1 font-mono text-xs transition-colors",
+                      "min-h-11 whitespace-nowrap border-b-2 px-1 pb-1 pt-1 font-mono text-xs transition-colors sm:min-h-9 sm:px-0.5",
                       active
                         ? "border-night font-medium text-ink"
                         : "border-transparent text-muted hover:text-ink",

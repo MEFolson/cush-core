@@ -100,7 +100,7 @@ export function BoardroomBrief({
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex min-h-10 items-center gap-2 border border-night bg-night px-4 font-mono text-xs text-night-fg hover:bg-night-2"
+            className="inline-flex min-h-11 items-center gap-2 border border-night bg-night px-4 font-mono text-xs text-night-fg hover:bg-night-2 sm:min-h-10"
           >
             <Printer className="size-3.5" aria-hidden="true" />
             Print / Save PDF
@@ -108,7 +108,7 @@ export function BoardroomBrief({
           <button
             type="button"
             onClick={handleDownloadMarkdown}
-            className="inline-flex min-h-10 items-center gap-2 border border-line bg-paper px-3.5 font-mono text-xs text-ink hover:border-ink"
+            className="inline-flex min-h-11 items-center gap-2 border border-line bg-paper px-3.5 font-mono text-xs text-ink hover:border-ink sm:min-h-10"
           >
             <Download className="size-3.5" aria-hidden="true" />
             Download Markdown
@@ -129,7 +129,7 @@ export function BoardroomBrief({
                 type="button"
                 onClick={() => selectLens(item.id)}
                 className={cn(
-                  "min-h-9 border px-3 font-mono text-xs transition-colors",
+                  "min-h-11 border px-3 font-mono text-xs transition-colors sm:min-h-9",
                   lens === item.id
                     ? "border-night bg-night text-night-fg"
                     : "border-line bg-paper text-muted hover:text-ink",
