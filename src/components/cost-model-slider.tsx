@@ -21,9 +21,11 @@ const PRESETS = [
 
 interface CostModelSliderProps {
   lens?: ExecutiveLensId;
+  headingLevel?: "h2" | "h3";
 }
 
-export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
+export function CostModelSlider({ lens = "cto", headingLevel = "h3" }: CostModelSliderProps) {
+  const Heading = headingLevel;
   const lensConfig = EXECUTIVE_LENSES[lens];
   const [accounts, setAccounts] = useState(lensConfig.defaultAccounts);
   const [delayMonths, setDelayMonths] = useState(lensConfig.defaultDelayMonths);
@@ -42,9 +44,9 @@ export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-night-signal">
             Operating cost and Cost of Delay model · {lensConfig.label} defaults
           </p>
-          <h3 className="mt-1 font-display text-2xl font-normal text-night-fg">
+          <Heading className="mt-1 font-display text-2xl font-normal text-night-fg">
             Legacy core estate vs Cush Core illustrative model
-          </h3>
+          </Heading>
         </div>
         <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
           Illustrative model · Going into production in 2027
@@ -71,7 +73,7 @@ export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
               step={100_000}
               value={accounts}
               onChange={(e) => setAccounts(Number(e.target.value))}
-              className="mt-4 h-2 w-full cursor-pointer appearance-none bg-night-3 accent-[#f5f2eb]"
+              className="mt-2 h-11 w-full cursor-pointer appearance-none bg-transparent py-4 accent-[#f5f2eb] [&::-moz-range-track]:h-2 [&::-moz-range-track]:bg-night-3 [&::-webkit-slider-runnable-track]:h-2 [&::-webkit-slider-runnable-track]:bg-night-3 [&::-webkit-slider-thumb]:-mt-1"
               aria-label="Institution active accounts"
             />
 
@@ -84,7 +86,7 @@ export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
                     type="button"
                     onClick={() => setAccounts(preset.accounts)}
                     className={cn(
-                      "min-h-9 border px-3 font-mono text-xs transition-colors",
+                      "min-h-11 border px-3 font-mono text-xs transition-colors sm:min-h-9",
                       on
                         ? "border-paper bg-paper text-night font-medium"
                         : "border-night-line bg-night-2 text-night-muted hover:text-night-fg",
@@ -115,7 +117,7 @@ export function CostModelSlider({ lens = "cto" }: CostModelSliderProps) {
               step={3}
               value={delayMonths}
               onChange={(e) => setDelayMonths(Number(e.target.value))}
-              className="mt-4 h-2 w-full cursor-pointer appearance-none bg-night-3 accent-[#d96b6b]"
+              className="mt-2 h-11 w-full cursor-pointer appearance-none bg-transparent py-4 accent-[#d96b6b] [&::-moz-range-track]:h-2 [&::-moz-range-track]:bg-night-3 [&::-webkit-slider-runnable-track]:h-2 [&::-webkit-slider-runnable-track]:bg-night-3 [&::-webkit-slider-thumb]:-mt-1"
               aria-label="Illustrative modernisation delay window in months"
             />
 

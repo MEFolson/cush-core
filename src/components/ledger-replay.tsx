@@ -136,7 +136,7 @@ export function LedgerReplay() {
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal">
             {step.label} · {cursor + 1} / {STEPS.length}
           </p>
-          <h4 className="mt-3 font-display text-2xl tracking-[-0.02em]">{step.title}</h4>
+          <h3 className="mt-3 font-display text-2xl tracking-[-0.02em]">{step.title}</h3>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">{step.detail}</p>
           <dl className="mt-8 grid gap-4">
             <div className="border-t border-line pt-3">

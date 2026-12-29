@@ -581,7 +581,7 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
               type="button"
               onClick={handleRunBatch}
               disabled={anyBroken}
-              className="inline-flex min-h-10 items-center gap-2 border border-paper bg-paper px-3.5 py-2 font-mono text-xs font-medium text-night transition-colors hover:bg-paper-2 disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex min-h-11 items-center gap-2 border border-paper bg-paper px-3.5 py-2 font-mono text-xs font-medium text-night transition-colors hover:bg-paper-2 disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-10"
             >
               <Plus className="size-3.5" aria-hidden="true" />
               Run settlement batch
@@ -591,7 +591,7 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
               type="button"
               onClick={handleInsiderTamper}
               disabled={anyBroken}
-              className="inline-flex min-h-10 items-center gap-2 border border-[#b84a4a] bg-[#3a161b] px-3.5 py-2 font-mono text-xs text-[#ffd7d7] transition-colors hover:bg-[#4d1d24] disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex min-h-11 items-center gap-2 border border-[#b84a4a] bg-[#3a161b] px-3.5 py-2 font-mono text-xs text-[#ffd7d7] transition-colors hover:bg-[#4d1d24] disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-10"
             >
               <AlertTriangle className="size-3.5" aria-hidden="true" />
               Simulate insider edit (+0.01)
@@ -600,7 +600,7 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
             <button
               type="button"
               onClick={handleCutoverFailure}
-              className="inline-flex min-h-10 items-center gap-2 border border-night-line bg-night-2 px-3.5 py-2 font-mono text-xs text-night-fg transition-colors hover:border-night-signal"
+              className="inline-flex min-h-11 items-center gap-2 border border-night-line bg-night-2 px-3.5 py-2 font-mono text-xs text-night-fg transition-colors hover:border-night-signal sm:min-h-10"
             >
               <Zap className="size-3.5 text-night-signal" aria-hidden="true" />
               Simulate weekend cutover failure
@@ -610,7 +610,7 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
               type="button"
               onClick={handleAppendReversal}
               disabled={anyBroken}
-              className="inline-flex min-h-10 items-center gap-2 border border-night-line bg-night-2 px-3.5 py-2 font-mono text-xs text-night-fg transition-colors hover:border-paper disabled:cursor-not-allowed disabled:opacity-45"
+              className="inline-flex min-h-11 items-center gap-2 border border-night-line bg-night-2 px-3.5 py-2 font-mono text-xs text-night-fg transition-colors hover:border-paper disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-10"
             >
               Post offsetting reversal
             </button>
@@ -618,7 +618,7 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex min-h-10 items-center gap-2 border border-night-line bg-night px-3 py-2 font-mono text-xs text-night-muted transition-colors hover:text-night-fg"
+              className="inline-flex min-h-11 items-center gap-2 border border-night-line bg-night px-3 py-2 font-mono text-xs text-night-muted transition-colors hover:text-night-fg sm:min-h-10"
             >
               <RotateCcw className="size-3.5" aria-hidden="true" />
               Reset
@@ -721,7 +721,7 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
               type="button"
               onClick={() => setShowReceiptJson((v) => !v)}
               aria-expanded={showReceiptJson}
-              className="inline-flex min-h-9 items-center gap-1.5 border border-night-line bg-night px-3 font-mono text-[11px] text-night-fg hover:border-paper"
+              className="inline-flex min-h-11 items-center gap-1.5 border border-night-line bg-night px-3 font-mono text-[11px] text-night-fg hover:border-paper sm:min-h-9"
             >
               <FileJson className="size-3.5" aria-hidden="true" />
               {showReceiptJson ? "Hide JSON receipt" : "Inspect JSON receipt"}
@@ -729,7 +729,7 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
             <button
               type="button"
               onClick={handleDownloadReceipt}
-              className="inline-flex min-h-9 items-center gap-1.5 border border-paper bg-paper px-3.5 font-mono text-[11px] font-medium text-night hover:bg-paper-2"
+              className="inline-flex min-h-11 items-center gap-1.5 border border-paper bg-paper px-3.5 font-mono text-[11px] font-medium text-night hover:bg-paper-2 sm:min-h-9"
             >
               <Download className="size-3.5" aria-hidden="true" />
               Download JSON verification receipt
@@ -757,9 +757,9 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-signal">
                 Five step control plane walkthrough
               </p>
-              <h3 className="mt-1 font-display text-2xl font-normal text-ink">
+              <h2 className="mt-1 font-display text-2xl font-normal text-ink">
                 How an instruction moves from intake to BLAKE3 seal
-              </h3>
+              </h2>
             </div>
             <Button asChild variant="outline" size="sm">
               <Link to="/platform">Explore full architecture</Link>
@@ -808,7 +808,7 @@ export function TamperDemo({ compact = false }: TamperDemoProps) {
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-signal">
                 Step {currentStep.step} · {currentStep.badge}
               </p>
-              <h4 className="mt-2 font-display text-2xl text-ink">{currentStep.headline}</h4>
+              <h3 className="mt-2 font-display text-2xl text-ink">{currentStep.headline}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted">{currentStep.detail}</p>
 
               <dl className="mt-6 grid gap-3 border border-line bg-paper-2/50 p-4 sm:grid-cols-2">

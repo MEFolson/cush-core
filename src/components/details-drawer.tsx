@@ -26,7 +26,7 @@ export function DetailsDrawer({
     <details id={id} className={cn("group/drawer details-drawer", className)}>
       <summary
         className={cn(
-          "inline-flex min-h-10 cursor-pointer list-none items-center gap-2 py-1 font-mono text-xs uppercase tracking-[0.14em] underline decoration-1 underline-offset-[6px] transition-colors [&::-webkit-details-marker]:hidden",
+          "inline-flex min-h-11 cursor-pointer list-none items-center gap-2 py-1 font-mono text-xs uppercase tracking-[0.14em] underline decoration-1 underline-offset-[6px] transition-colors sm:min-h-10 [&::-webkit-details-marker]:hidden",
           night
             ? "text-night-signal decoration-night-line hover:text-night-fg hover:decoration-night-fg"
             : "text-signal decoration-line hover:text-ink hover:decoration-signal",

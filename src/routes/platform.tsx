@@ -86,7 +86,7 @@ function PlatformPage() {
                     aria-selected={active}
                     onClick={() => handleSelectLens(item.id)}
                     className={cn(
-                      "min-h-9 border-b-2 px-1 pb-1 pt-1 font-mono text-xs transition-colors sm:mr-4",
+                      "min-h-11 border-b-2 px-1 pb-1 pt-1 font-mono text-xs transition-colors sm:mr-4 sm:min-h-9",
                       active
                         ? "border-night text-ink font-medium"
                         : "border-transparent text-muted hover:text-ink",

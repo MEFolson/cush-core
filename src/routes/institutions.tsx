@@ -80,7 +80,7 @@ function InstitutionsPage() {
                 <summary className="grid min-h-14 cursor-pointer list-none gap-3 px-5 py-8 sm:px-8 lg:grid-cols-12 lg:gap-8 [&::-webkit-details-marker]:hidden">
                   <p className="font-mono text-xs text-signal lg:col-span-1">{item.index}</p>
                   <div className="lg:col-span-4">
-                    <h3 className="font-display text-2xl font-normal">{item.name}</h3>
+                    <h2 className="font-display text-2xl font-normal">{item.name}</h2>
                     <p className="mt-2 text-sm italic text-ink-soft">{item.title}</p>
                   </div>
                   <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-signal lg:col-span-7 lg:justify-end">
@@ -109,7 +109,7 @@ function InstitutionsPage() {
       {/* Interactive Operating Cost Model Slider */}
       <section className="border-b border-line bg-paper-2/50 py-20 lg:py-28">
         <div className="mx-auto max-w-6xl px-5 sm:px-8">
-          <CostModelSlider />
+          <CostModelSlider headingLevel="h2" />
         </div>
       </section>
 
