@@ -1,22 +1,32 @@
 /**
- * Browser fallback for the briefing form.
+ * Last resort browser failure path for the briefing form.
  *
- * Used only when POST /api/briefing does not succeed. The relay address matches
- * the server default recipient (ENQUIRY_TO, default mfolson@cushpayments.com).
- *
- * FormSubmit can answer HTTP 200 while refusing the send (for example when the
- * address is not activated). A response counts as delivered only when the JSON
- * body says success is true or "true", the same rule the server relay uses.
+ * When automatic storage or email delivery is unavailable, the visitor is
+ * offered a prefilled mailto link to mfolson@cushpayments.com.
  */
 
-export const FORM_SUBMIT_FALLBACK_TO = "mfolson@cushpayments.com";
-export const FORM_SUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${FORM_SUBMIT_FALLBACK_TO}`;
+export const DIRECT_ENQUIRY_EMAIL = "mfolson@cushpayments.com";
 
 export const FALLBACK_FAILURE_MESSAGE =
   "Could not deliver automatically right now. Please write directly to mfolson@cushpayments.com.";
 
-export function formSubmitAccepted(httpOk: boolean, body: unknown): boolean {
-  if (!httpOk || typeof body !== "object" || body === null) return false;
-  const success = (body as { success?: unknown }).success;
-  return success === true || success === "true";
+export function briefingMailto(fields: {
+  name: string;
+  institution: string;
+  role: string;
+  email: string;
+  corridor: string;
+  brief: string;
+}): string {
+  const subject = `Cush Core briefing · ${fields.institution || "website"}`;
+  const body = [
+    `Name: ${fields.name}`,
+    `Institution: ${fields.institution}`,
+    `Role: ${fields.role}`,
+    `Work email: ${fields.email}`,
+    `Markets: ${fields.corridor}`,
+    "",
+    fields.brief,
+  ].join("\n");
+  return `mailto:${DIRECT_ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

@@ -63,29 +63,14 @@ afterEach(() => {
 });
 
 describe("deliverEnquiry", () => {
-  it("delivers through FormSubmit to the default cushpayments inbox when Resend is not configured", async () => {
-    const calls = mockFetch(() => Response.json({ success: "true" }));
+  it("returns unconfigured and does not call fetch when Resend is not configured", async () => {
+    const calls = mockFetch(() => Response.json({ id: "msg_0" }));
     const result = await deliverEnquiry(enquiry());
-    assert.equal(result.ok, true);
-    assert.equal(result.transport, "formsubmit");
-    assert.equal(calls.length, 1);
-    assert.equal(calls[0]?.url, "https://formsubmit.co/ajax/mfolson%40cushpayments.com");
+    assert.equal(result.ok, false);
+    assert.equal(result.transport, "unconfigured");
+    assert.equal(calls.length, 0);
+    assert.match(result.ok ? "" : result.reason, /Resend is not configured/);
     assert.equal(DEFAULT_ENQUIRY_TO, "mfolson@cushpayments.com");
-  });
-
-  it("treats a FormSubmit HTTP 200 with success false as a failure", async () => {
-    mockFetch(() => Response.json({ success: "false", message: "not activated" }));
-    const result = await deliverEnquiry(enquiry());
-    assert.equal(result.ok, false);
-    assert.equal(result.transport, "formsubmit");
-  });
-
-  it("treats a FormSubmit network error as a failure", async () => {
-    mockFetch(() => {
-      throw new Error("network down");
-    });
-    const result = await deliverEnquiry(enquiry());
-    assert.equal(result.ok, false);
   });
 
   it("delivers through Resend when the key and sender are set", async () => {

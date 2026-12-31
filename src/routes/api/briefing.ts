@@ -11,13 +11,15 @@ import {
   requestOrigin,
   sendSubmitterConfirmation,
 } from "@/lib/enquiry-delivery.server";
+import { markBriefingDelivered, persistBriefing } from "@/lib/briefing-store.server";
 
 /**
  * POST /api/briefing
- * Emails a "Request a briefing" submission to the house inbox with reply-to
- * set to the visitor. Answers { ok: true } only when the mail relay accepted it.
- * When Resend is configured, also sends the submitter a plain confirmation.
- * Logs the outcome with a request id and the email domain only.
+ * 1. Validate the payload.
+ * 2. Save the record durably in briefing_enquiries.
+ * 3. Email the enquiry to ENQUIRY_TO (default mfolson@cushpayments.com) via Resend.
+ * 4. Return { ok: true } only when BOTH the durable save and internal email succeed.
+ * 5. Send a short visitor confirmation (failure is logged and never fails the request).
  */
 export const Route = createFileRoute("/api/briefing")({
   server: {
@@ -60,6 +62,26 @@ export const Route = createFileRoute("/api/briefing")({
           return json(422, { ok: false, error: "Enter a valid work email." });
         }
 
+        const saved = await persistBriefing({
+          id: requestId,
+          name,
+          institution,
+          role,
+          email,
+          corridor,
+          brief,
+          reference,
+        });
+        if (saved.stored) {
+          console.info(
+            `[briefing] persisted request=${requestId} durable=${saved.durable} domain=${domain}`,
+          );
+        } else {
+          console.error(
+            `[briefing] persist failed request=${requestId} domain=${domain} reason=${redactEmails(saved.reason)}`,
+          );
+        }
+
         const result = await deliverEnquiry({
           form: "Cush Core briefing",
           subject: `Cush Core briefing · ${institution} · ${reference}`,
@@ -80,13 +102,34 @@ export const Route = createFileRoute("/api/briefing")({
 
         if (!result.ok) {
           console.error(
-            `[briefing] delivery failed request=${requestId} transport=${result.transport} domain=${domain} reason=${redactEmails(result.reason)}`,
+            `[briefing] delivery failed request=${requestId} transport=${result.transport} domain=${domain} stored=${saved.stored} durable=${saved.durable} reason=${redactEmails(result.reason)}`,
           );
-          return json(502, { ok: false, error: "delivery_failed" });
+          return json(502, {
+            ok: false,
+            error: "delivery_failed",
+            stored: saved.stored,
+            durable: saved.durable,
+            delivered: false,
+          });
+        }
+
+        if (saved.stored) await markBriefingDelivered(requestId);
+
+        if (!saved.stored || !saved.durable) {
+          console.error(
+            `[briefing] durable storage unavailable request=${requestId} stored=${saved.stored} durable=${saved.durable} domain=${domain}`,
+          );
+          return json(502, {
+            ok: false,
+            error: "storage_failed",
+            stored: saved.stored,
+            durable: saved.durable,
+            delivered: true,
+          });
         }
 
         console.info(
-          `[briefing] delivered request=${requestId} transport=${result.transport} domain=${domain}`,
+          `[briefing] delivered request=${requestId} transport=${result.transport} durable=true domain=${domain}`,
         );
 
         try {

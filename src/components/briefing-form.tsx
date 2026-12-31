@@ -5,11 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
-import {
-  FALLBACK_FAILURE_MESSAGE,
-  FORM_SUBMIT_ENDPOINT,
-  formSubmitAccepted,
-} from "@/lib/briefing-fallback";
+import { FALLBACK_FAILURE_MESSAGE, briefingMailto } from "@/lib/briefing-fallback";
 
 const TRACKS = [
   {
@@ -110,33 +106,14 @@ export function BriefingForm() {
         setSent(true);
         return;
       }
-      throw new Error("Primary endpoint unavailable");
-    } catch {
-      try {
-        const res2 = await fetch(FORM_SUBMIT_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            _subject: `Cush Core briefing (${activeTrack.label}) · ${fields.institution}`,
-            name: fields.name,
-            institution: fields.institution,
-            role: fields.role,
-            email: fields.email,
-            markets: fields.corridor,
-            brief: taggedBrief,
-          }),
-        });
-        const data2 = await res2.json().catch(() => null);
-        if (!formSubmitAccepted(res2.ok, data2)) throw new Error("Fallback delivery failed");
-        setSent(true);
-      } catch {
-        setError(
-          FALLBACK_FAILURE_MESSAGE,
-        );
+      if (res.status === 422) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        setError(data?.error || "Please check your details and try again.");
+        return;
       }
+      setError(FALLBACK_FAILURE_MESSAGE);
+    } catch {
+      setError(FALLBACK_FAILURE_MESSAGE);
     } finally {
       setSending(false);
     }
@@ -264,7 +241,22 @@ export function BriefingForm() {
 
       {error ? (
         <p className="mt-4 text-sm text-signal" role="alert" aria-live="assertive">
-          {error}
+          {error}{" "}
+          {error === FALLBACK_FAILURE_MESSAGE ? (
+            <a
+              className="underline underline-offset-4"
+              href={briefingMailto({
+                name: fields.name,
+                institution: fields.institution,
+                role: fields.role,
+                email: fields.email,
+                corridor: fields.corridor,
+                brief: fields.brief,
+              })}
+            >
+              Email mfolson@cushpayments.com
+            </a>
+          ) : null}
         </p>
       ) : null}
 
