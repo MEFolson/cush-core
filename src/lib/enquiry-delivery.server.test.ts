@@ -7,6 +7,7 @@ import {
   redactEmails,
   sendSubmitterConfirmation,
   submitterConfirmationEnabled,
+  submitterConfirmationSubject,
   submitterConfirmationText,
 } from "./enquiry-delivery.server.ts";
 
@@ -163,5 +164,35 @@ describe("log helpers", () => {
 
   it("redacts email addresses in a reason", () => {
     assert.equal(redactEmails("failed for ada@bank.example"), "failed for [email]");
+  });
+});
+
+describe("briefing reference in the confirmation email", () => {
+  it("puts the reference in the confirmation subject and body", async () => {
+    process.env.RESEND_API_KEY = "re_test";
+    process.env.ENQUIRY_FROM = "Cush Core <enquiries@cush-core.com>";
+    const calls = mockFetch(() => Response.json({ id: "msg_3" }));
+    const result = await sendSubmitterConfirmation({
+      name: "Ada Example",
+      email: "ada@bank.example",
+      reference: "CC-20261231-7K4Q",
+    });
+    assert.equal(result.status, "sent");
+    assert.equal(calls[0]?.body.subject, "Your Cush Core briefing request CC-20261231-7K4Q");
+    const text = String(calls[0]?.body.text);
+    assert.match(text, /Reference: CC-20261231-7K4Q/);
+    assert.doesNotMatch(text, /unreferenced/);
+    assert.doesNotMatch(
+      text.replaceAll("cush-core.com", "").replaceAll("CC-20261231-7K4Q", ""),
+      /[\u2010-\u2015-]/,
+    );
+  });
+
+  it("keeps the original subject when no reference is given", () => {
+    assert.equal(submitterConfirmationSubject(), "Your Cush Core briefing request");
+    assert.equal(
+      submitterConfirmationSubject("CC-20261231-7K4Q"),
+      "Your Cush Core briefing request CC-20261231-7K4Q",
+    );
   });
 });

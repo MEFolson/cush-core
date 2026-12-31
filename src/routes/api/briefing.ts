@@ -11,7 +11,7 @@ import {
   requestOrigin,
   sendSubmitterConfirmation,
 } from "@/lib/enquiry-delivery.server";
-import { markBriefingDelivered, persistBriefing } from "@/lib/briefing-store.server";
+import { markBriefingDelivered, newBriefingReference, persistBriefing } from "@/lib/briefing-store.server";
 
 /**
  * POST /api/briefing
@@ -46,7 +46,8 @@ export const Route = createFileRoute("/api/briefing")({
         const email = oneLine(clean(body.email, 200));
         const corridor = oneLine(clean(body.corridor, 300));
         const brief = clean(body.brief, 4000);
-        const reference = oneLine(clean(body.reference, 40)) || "CC-unreferenced";
+        // Generated on the server. Any client supplied reference is ignored.
+        let reference = newBriefingReference();
         const domain = emailDomain(email);
 
         if (!name || !institution || !email) {
@@ -72,6 +73,7 @@ export const Route = createFileRoute("/api/briefing")({
           brief,
           reference,
         });
+        if (saved.stored) reference = saved.reference;
         if (saved.stored) {
           console.info(
             `[briefing] persisted request=${requestId} durable=${saved.durable} domain=${domain}`,
@@ -133,7 +135,7 @@ export const Route = createFileRoute("/api/briefing")({
         );
 
         try {
-          const confirmation = await sendSubmitterConfirmation({ name, email });
+          const confirmation = await sendSubmitterConfirmation({ name, email, reference });
           if (confirmation.status === "sent") {
             console.info(`[briefing] confirmation sent request=${requestId} domain=${domain}`);
           } else if (confirmation.status === "failed") {
@@ -148,7 +150,7 @@ export const Route = createFileRoute("/api/briefing")({
           );
         }
 
-        return json(200, { ok: true });
+        return json(200, { ok: true, reference });
       },
     },
   },

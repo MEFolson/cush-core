@@ -115,15 +115,24 @@ export function submitterConfirmationEnabled(): boolean {
   return !CONFIRM_OFF.has(flag.toLowerCase());
 }
 
-export function submitterConfirmationText(name: string): string {
+export function submitterConfirmationText(name: string, reference?: string): string {
   const greeting = name ? `Hello ${name},` : "Hello,";
-  return [
+  const lines = [
     greeting,
     "",
     "Thank you for your briefing request. We have received it, and a principal will reply to you directly.",
-    "",
-    "cush-core.com",
-  ].join("\n");
+  ];
+  if (reference) {
+    lines.push("", `Reference: ${reference}`);
+  }
+  lines.push("", "cush-core.com");
+  return lines.join("\n");
+}
+
+export function submitterConfirmationSubject(reference?: string): string {
+  return reference
+    ? `Your Cush Core briefing request ${reference}`
+    : "Your Cush Core briefing request";
 }
 
 export type ConfirmationResult =
@@ -138,6 +147,7 @@ export type ConfirmationResult =
 export async function sendSubmitterConfirmation(input: {
   name: string;
   email: string;
+  reference?: string;
 }): Promise<ConfirmationResult> {
   if (!submitterConfirmationEnabled()) return { status: "skipped" };
   const key = env("RESEND_API_KEY");
@@ -152,8 +162,8 @@ export async function sendSubmitterConfirmation(input: {
         from,
         to: [input.email],
         reply_to: replyTo,
-        subject: "Your Cush Core briefing request",
-        text: submitterConfirmationText(input.name),
+        subject: submitterConfirmationSubject(input.reference),
+        text: submitterConfirmationText(input.name, input.reference),
       }),
       signal: AbortSignal.timeout(10_000),
     });
