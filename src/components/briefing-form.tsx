@@ -5,6 +5,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
+import {
+  FALLBACK_FAILURE_MESSAGE,
+  FORM_SUBMIT_ENDPOINT,
+  formSubmitAccepted,
+} from "@/lib/briefing-fallback";
 
 const TRACKS = [
   {
@@ -54,8 +59,6 @@ const initial: Fields = {
   corridor: "",
   brief: "",
 };
-
-const FORM_SUBMIT_ENDPOINT = "https://formsubmit.co/ajax/matthew@cush-core.com";
 
 export function BriefingForm() {
   const [trackId, setTrackId] = useState<(typeof TRACKS)[number]["id"]>("banks");
@@ -126,11 +129,12 @@ export function BriefingForm() {
             brief: taggedBrief,
           }),
         });
-        if (!res2.ok) throw new Error("Fallback delivery failed");
+        const data2 = await res2.json().catch(() => null);
+        if (!formSubmitAccepted(res2.ok, data2)) throw new Error("Fallback delivery failed");
         setSent(true);
       } catch {
         setError(
-          "Could not deliver automatically right now. Please write directly to matthew@cush-core.com.",
+          FALLBACK_FAILURE_MESSAGE,
         );
       }
     } finally {

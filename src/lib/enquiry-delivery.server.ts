@@ -14,6 +14,12 @@
  * ENQUIRY_TO overrides the recipient (default below). ENQUIRY_SITE_ORIGIN
  * overrides the canonical site origin passed to the relay. No secrets live in
  * code.
+ *
+ * Submitter confirmation: when Resend is configured, a short plain confirmation
+ * is also sent to the person who submitted. ENQUIRY_CONFIRM_SUBMITTER turns
+ * this off when set to false, 0, no or off. It is on by default whenever
+ * Resend is configured, and it is never sent through FormSubmit. A confirmation
+ * failure is logged and never changes the result of the main delivery.
  */
 
 export const DEFAULT_ENQUIRY_TO = "mfolson@cushpayments.com";
@@ -34,7 +40,11 @@ export type Enquiry = {
   origin: string;
 };
 
-export type DeliveryResult = { ok: true } | { ok: false; reason: string };
+export type DeliveryTransport = "resend" | "formsubmit";
+
+export type DeliveryResult =
+  | { ok: true; transport: DeliveryTransport }
+  | { ok: false; reason: string; transport: DeliveryTransport };
 
 function env(name: string): string | undefined {
   const v = typeof process !== "undefined" ? process.env?.[name] : undefined;
@@ -69,8 +79,12 @@ async function viaResend(
     }),
     signal: AbortSignal.timeout(10_000),
   });
-  if (res.ok) return { ok: true };
-  return { ok: false, reason: `resend ${res.status}: ${(await res.text()).slice(0, 300)}` };
+  if (res.ok) return { ok: true, transport: "resend" };
+  return {
+    ok: false,
+    transport: "resend",
+    reason: `resend ${res.status}: ${(await res.text()).slice(0, 300)}`,
+  };
 }
 
 async function viaFormSubmit(e: Enquiry, to: string): Promise<DeliveryResult> {
@@ -100,9 +114,12 @@ async function viaFormSubmit(e: Enquiry, to: string): Promise<DeliveryResult> {
   } catch {
     /* non-JSON answer is treated as failure below */
   }
-  if (res.ok && (data.success === true || data.success === "true")) return { ok: true };
+  if (res.ok && (data.success === true || data.success === "true")) {
+    return { ok: true, transport: "formsubmit" };
+  }
   return {
     ok: false,
+    transport: "formsubmit",
     reason: `formsubmit ${res.status}: ${String(data.message ?? raw).slice(0, 300)}`,
   };
 }
@@ -112,12 +129,98 @@ export async function deliverEnquiry(input: Enquiry): Promise<DeliveryResult> {
   const to = env("ENQUIRY_TO") ?? DEFAULT_ENQUIRY_TO;
   const key = env("RESEND_API_KEY");
   const from = env("ENQUIRY_FROM");
+  const transport: DeliveryTransport = key && from ? "resend" : "formsubmit";
   try {
     if (key && from) return await viaResend(e, to, key, from);
     return await viaFormSubmit(e, to);
   } catch (err) {
-    return { ok: false, reason: err instanceof Error ? err.message : String(err) };
+    return {
+      ok: false,
+      transport,
+      reason: err instanceof Error ? err.message : String(err),
+    };
   }
+}
+
+const CONFIRM_OFF = new Set(["0", "false", "no", "off"]);
+
+/** True only when Resend is configured and ENQUIRY_CONFIRM_SUBMITTER is not off. */
+export function submitterConfirmationEnabled(): boolean {
+  const key = env("RESEND_API_KEY");
+  const from = env("ENQUIRY_FROM");
+  if (!key || !from) return false;
+  const flag = env("ENQUIRY_CONFIRM_SUBMITTER");
+  if (!flag) return true;
+  return !CONFIRM_OFF.has(flag.toLowerCase());
+}
+
+export function submitterConfirmationText(name: string): string {
+  const greeting = name ? `Hello ${name},` : "Hello,";
+  return [
+    greeting,
+    "",
+    "Thank you for your briefing request. We have received it, and a principal will reply to you directly.",
+    "",
+    "cush-core.com",
+  ].join("\n");
+}
+
+export type ConfirmationResult =
+  { status: "skipped" } | { status: "sent" } | { status: "failed"; reason: string };
+
+/**
+ * Send the submitter a plain confirmation through Resend.
+ * Never throws. Callers must not treat a failure here as a failed delivery.
+ */
+export async function sendSubmitterConfirmation(input: {
+  name: string;
+  email: string;
+}): Promise<ConfirmationResult> {
+  if (!submitterConfirmationEnabled()) return { status: "skipped" };
+  const key = env("RESEND_API_KEY");
+  const from = env("ENQUIRY_FROM");
+  if (!key || !from) return { status: "skipped" };
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from,
+        to: [input.email],
+        reply_to: DEFAULT_ENQUIRY_TO,
+        subject: "Your Cush Core briefing request",
+        text: submitterConfirmationText(input.name),
+      }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (res.ok) return { status: "sent" };
+    return {
+      status: "failed",
+      reason: `resend ${res.status}: ${(await res.text()).slice(0, 300)}`,
+    };
+  } catch (err) {
+    return { status: "failed", reason: err instanceof Error ? err.message : String(err) };
+  }
+}
+
+/** Domain of an email address, for logs. Never returns the local part. */
+export function emailDomain(email: string): string {
+  const at = email.lastIndexOf("@");
+  if (at < 0) return "unknown";
+  const domain = email
+    .slice(at + 1)
+    .toLowerCase()
+    .replace(/[^a-z0-9.-]/g, "");
+  return domain || "unknown";
+}
+
+/** Replace email addresses in a log reason so logs do not keep personal data. */
+export function redactEmails(value: string): string {
+  return value.replace(/[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+/g, "[email]");
+}
+
+export function newRequestId(): string {
+  return crypto.randomUUID();
 }
 
 /* ---------- shared validation helpers ---------- */
