@@ -87,43 +87,6 @@ async function viaResend(
   };
 }
 
-async function viaFormSubmit(e: Enquiry, to: string): Promise<DeliveryResult> {
-  const payload: Record<string, string> = {
-    _subject: e.subject,
-    _replyto: e.email,
-    _template: "table",
-    _captcha: "false",
-  };
-  for (const [k, v] of e.fields) payload[k] = v || "(not given)";
-
-  const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(to)}`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-      Origin: e.origin,
-      Referer: `${e.origin}/`,
-    },
-    body: JSON.stringify(payload),
-    signal: AbortSignal.timeout(15_000),
-  });
-  const raw = await res.text();
-  let data: { success?: unknown; message?: unknown } = {};
-  try {
-    data = JSON.parse(raw);
-  } catch {
-    /* non-JSON answer is treated as failure below */
-  }
-  if (res.ok && (data.success === true || data.success === "true")) {
-    return { ok: true, transport: "formsubmit" };
-  }
-  return {
-    ok: false,
-    transport: "formsubmit",
-    reason: `formsubmit ${res.status}: ${String(data.message ?? raw).slice(0, 300)}`,
-  };
-}
-
 export async function deliverEnquiry(input: Enquiry): Promise<DeliveryResult> {
   const e = { ...input, origin: env("ENQUIRY_SITE_ORIGIN") ?? input.origin };
   const to = env("ENQUIRY_TO") ?? DEFAULT_ENQUIRY_TO;
@@ -132,12 +95,21 @@ export async function deliverEnquiry(input: Enquiry): Promise<DeliveryResult> {
   const transport: DeliveryTransport = key && from ? "resend" : "formsubmit";
   try {
     if (key && from) return await viaResend(e, to, key, from);
-    return await viaFormSubmit(e, to);
+    // formsubmit.co is NXDOMAIN (checked 31 Dec 2026). Do not call it.
+    return {
+      ok: false,
+      transport: "formsubmit",
+      reason: "formsubmit.co does not resolve, so the relay cannot deliver",
+    };
   } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    const cause = err instanceof Error && err.cause instanceof Error ? err.cause : null;
+    const code = cause && "code" in cause ? String((cause as { code?: unknown }).code ?? "") : "";
+    const causeText = [code, cause?.message].filter(Boolean).join(" ");
     return {
       ok: false,
       transport,
-      reason: err instanceof Error ? err.message : String(err),
+      reason: causeText ? message + ": " + causeText : message,
     };
   }
 }

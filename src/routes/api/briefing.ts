@@ -11,13 +11,14 @@ import {
   requestOrigin,
   sendSubmitterConfirmation,
 } from "@/lib/enquiry-delivery.server";
+import { markBriefingDelivered, persistBriefing } from "@/lib/briefing-store.server";
 
 /**
  * POST /api/briefing
- * Emails a "Request a briefing" submission to the house inbox with reply-to
- * set to the visitor. Answers { ok: true } only when the mail relay accepted it.
- * When Resend is configured, also sends the submitter a plain confirmation.
- * Logs the outcome with a request id and the email domain only.
+ * Saves the submission first, then tries to email it.
+ * Answers { ok: true } only when the mail relay accepted it.
+ * If email fails, the saved row is kept and the response stays a failure so
+ * the page can show the direct email address.
  */
 export const Route = createFileRoute("/api/briefing")({
   server: {
@@ -60,6 +61,26 @@ export const Route = createFileRoute("/api/briefing")({
           return json(422, { ok: false, error: "Enter a valid work email." });
         }
 
+        const saved = await persistBriefing({
+          id: requestId,
+          name,
+          institution,
+          role,
+          email,
+          corridor,
+          brief,
+          reference,
+        });
+        if (saved.stored) {
+          console.info(
+            `[briefing] persisted request=${requestId} durable=${saved.durable} domain=${domain}`,
+          );
+        } else {
+          console.error(
+            `[briefing] persist failed request=${requestId} domain=${domain} reason=${redactEmails(saved.reason)}`,
+          );
+        }
+
         const result = await deliverEnquiry({
           form: "Cush Core briefing",
           subject: `Cush Core briefing · ${institution} · ${reference}`,
@@ -80,10 +101,17 @@ export const Route = createFileRoute("/api/briefing")({
 
         if (!result.ok) {
           console.error(
-            `[briefing] delivery failed request=${requestId} transport=${result.transport} domain=${domain} reason=${redactEmails(result.reason)}`,
+            `[briefing] delivery failed request=${requestId} transport=${result.transport} domain=${domain} stored=${saved.stored} durable=${saved.durable} reason=${redactEmails(result.reason)}`,
           );
-          return json(502, { ok: false, error: "delivery_failed" });
+          return json(502, {
+            ok: false,
+            error: "delivery_failed",
+            stored: saved.stored,
+            durable: saved.durable,
+          });
         }
+
+        if (saved.stored) await markBriefingDelivered(requestId);
 
         console.info(
           `[briefing] delivered request=${requestId} transport=${result.transport} domain=${domain}`,
