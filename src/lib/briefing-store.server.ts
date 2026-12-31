@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import type { Sql } from "./db.ts";
 
 export type BriefingRecord = {
@@ -15,26 +16,32 @@ export type PersistResult =
   | { stored: true; durable: boolean; reference: string }
   | { stored: false; durable: false; reason: string };
 
-const REFERENCE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-const REFERENCE_SUFFIX_LENGTH = 4;
+// Unambiguous uppercase letters and digits: no 0, O, 1, I or L.
+export const BRIEFING_REFERENCE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const REFERENCE_LENGTH = 8;
 const MAX_REFERENCE_ATTEMPTS = 8;
 
 /**
- * Human friendly briefing reference, e.g. CC-20261231-7K4Q.
- * Date is UTC. Suffix is 4 random uppercase letters or digits.
+ * Unguessable briefing reference, e.g. CC-7K4Q9XM2.
+ * 8 characters drawn with crypto randomness (randomInt uses rejection sampling,
+ * so there is no modulo bias). No date, counter, row id or time.
  */
-export function newBriefingReference(now: Date = new Date()): string {
-  const y = now.getUTCFullYear().toString().padStart(4, "0");
-  const m = (now.getUTCMonth() + 1).toString().padStart(2, "0");
-  const d = now.getUTCDate().toString().padStart(2, "0");
-  const bytes = new Uint8Array(REFERENCE_SUFFIX_LENGTH);
-  crypto.getRandomValues(bytes);
-  let suffix = "";
-  for (const b of bytes) suffix += REFERENCE_ALPHABET[b % REFERENCE_ALPHABET.length];
-  return `CC-${y}${m}${d}-${suffix}`;
+export function newBriefingReference(): string {
+  let body = "";
+  for (let i = 0; i < REFERENCE_LENGTH; i += 1) {
+    body += BRIEFING_REFERENCE_ALPHABET[randomInt(BRIEFING_REFERENCE_ALPHABET.length)];
+  }
+  return `CC-${body}`;
 }
 
-export const BRIEFING_REFERENCE_RE = /^CC-[0-9]{8}-[A-Z0-9]{4}$/;
+export const BRIEFING_REFERENCE_RE = /^CC-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$/;
+
+// Earlier references, CC-YYYYMMDD-XXXX, stay valid where a row is already stored.
+const LEGACY_BRIEFING_REFERENCE_RE = /^CC-[0-9]{8}-[A-Z0-9]{4}$/;
+
+function isStoredBriefingReference(value: string): boolean {
+  return BRIEFING_REFERENCE_RE.test(value) || LEGACY_BRIEFING_REFERENCE_RE.test(value);
+}
 
 const CREATE_TABLE = `create table if not exists briefing_enquiries (
   id text primary key,
@@ -56,9 +63,16 @@ const ADD_REFERENCE_COLUMN =
 
 // Unique only for server generated references, so older placeholder values
 // such as CC-unreferenced can repeat without blocking the index.
+// This earlier index keeps CC-YYYYMMDD-XXXX references unique.
 const UNIQUE_REFERENCE_INDEX = `create unique index if not exists briefing_enquiries_reference_uidx
   on briefing_enquiries (reference)
   where reference ~ '^CC-[0-9]{8}-[A-Z0-9]{4}$'`;
+
+// The earlier index cannot be redefined in place (create ... if not exists keeps
+// it as it is), so a second partial unique index covers the CC-XXXXXXXX format.
+const UNIQUE_RANDOM_REFERENCE_INDEX = `create unique index if not exists briefing_enquiries_reference_random_uidx
+  on briefing_enquiries (reference)
+  where reference ~ '^CC-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{8}$'`;
 
 function isUniqueViolation(err: unknown): boolean {
   if (!err || typeof err !== "object") return false;
@@ -86,6 +100,7 @@ export async function persistBriefing(
     await sql.query(CREATE_TABLE);
     await sql.query(ADD_REFERENCE_COLUMN);
     await sql.query(UNIQUE_REFERENCE_INDEX);
+    await sql.query(UNIQUE_RANDOM_REFERENCE_INDEX);
 
     let reference = BRIEFING_REFERENCE_RE.test(record.reference)
       ? record.reference
@@ -118,7 +133,7 @@ export async function persistBriefing(
           stored: true,
           durable,
           reference:
-            storedReference && BRIEFING_REFERENCE_RE.test(storedReference)
+            storedReference && isStoredBriefingReference(storedReference)
               ? storedReference
               : reference,
         };

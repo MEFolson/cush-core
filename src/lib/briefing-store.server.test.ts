@@ -2,7 +2,12 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { PGlite } from "@electric-sql/pglite";
 import type { Sql } from "./db.ts";
-import { BRIEFING_REFERENCE_RE, newBriefingReference, persistBriefing } from "./briefing-store.server.ts";
+import {
+  BRIEFING_REFERENCE_ALPHABET,
+  BRIEFING_REFERENCE_RE,
+  newBriefingReference,
+  persistBriefing,
+} from "./briefing-store.server.ts";
 
 function asSql(pg: PGlite): Sql {
   const sql = (async () => {
@@ -70,12 +75,33 @@ describe("persistBriefing", () => {
 });
 
 describe("briefing reference", () => {
-  it("formats CC-YYYYMMDD-XXXX with the UTC date and 4 uppercase alphanumerics", () => {
-    const ref = newBriefingReference(new Date("2026-12-31T23:30:00Z"));
-    assert.match(ref, BRIEFING_REFERENCE_RE);
-    assert.equal(ref.slice(0, 12), "CC-20261231-");
-    const nextDay = newBriefingReference(new Date("2027-01-01T00:10:00Z"));
-    assert.equal(nextDay.slice(0, 12), "CC-20270101-");
+  it("formats CC- followed by 8 characters and carries no date", () => {
+    for (let i = 0; i < 200; i += 1) {
+      const ref = newBriefingReference();
+      assert.match(ref, BRIEFING_REFERENCE_RE);
+      assert.equal(ref.length, 11);
+      assert.equal(ref.indexOf("-", 3), -1);
+      assert.doesNotMatch(ref, /^CC-[0-9]{8}-/);
+    }
+    assert.equal(BRIEFING_REFERENCE_RE.test("CC-20261231-7K4Q"), false);
+    assert.equal(BRIEFING_REFERENCE_RE.test("CC-unreferenced"), false);
+  });
+
+  it("uses only the unambiguous alphabet, with no 0, O, 1, I or L", () => {
+    assert.equal(BRIEFING_REFERENCE_ALPHABET, "ABCDEFGHJKMNPQRSTUVWXYZ23456789");
+    assert.equal(BRIEFING_REFERENCE_ALPHABET.length, 31);
+    for (const banned of ["0", "O", "1", "I", "L"]) {
+      assert.equal(BRIEFING_REFERENCE_ALPHABET.includes(banned), false);
+      assert.equal(BRIEFING_REFERENCE_RE.test(`CC-7K4Q9XM${banned}`), false);
+    }
+    const seen = new Set<string>();
+    for (let i = 0; i < 500; i += 1) {
+      for (const ch of newBriefingReference().slice(3)) {
+        assert.equal(BRIEFING_REFERENCE_ALPHABET.includes(ch), true);
+        seen.add(ch);
+      }
+    }
+    assert.equal(seen.size > 20, true);
   });
 
   it("stores a server generated reference and ignores the CC-unreferenced placeholder", async () => {
@@ -145,16 +171,16 @@ describe("briefing reference", () => {
       email: "ada@bank.example",
       corridor: "",
       brief: "",
-      reference: "CC-20261231-7K4Q",
+      reference: "CC-7K4Q9XM2",
     };
     const first = await persistBriefing({ ...base, id: "dup-1" }, sql);
     assert.equal(first.stored, true);
-    if (first.stored) assert.equal(first.reference, "CC-20261231-7K4Q");
+    if (first.stored) assert.equal(first.reference, "CC-7K4Q9XM2");
     const second = await persistBriefing({ ...base, id: "dup-2" }, sql);
     assert.equal(second.stored, true);
     if (second.stored) {
       assert.match(second.reference, BRIEFING_REFERENCE_RE);
-      assert.notEqual(second.reference, "CC-20261231-7K4Q");
+      assert.notEqual(second.reference, "CC-7K4Q9XM2");
     }
     const rows = await sql.query<{ id: string; reference: string }>(
       "select id, reference from briefing_enquiries order by id",
@@ -218,6 +244,71 @@ describe("briefing reference", () => {
     );
     assert.equal(result.stored, true);
     if (result.stored) assert.match(result.reference, BRIEFING_REFERENCE_RE);
+    await pg.close();
+  });
+
+  it("retries a collision even when the earlier dated unique index already exists", async () => {
+    const pg = new PGlite();
+    await pg.waitReady;
+    const sql = asSql(pg);
+    await sql.query(
+      "create table briefing_enquiries (id text primary key, created_at timestamptz not null default now(), name text not null, institution text not null, role text not null default '', email text not null, corridor text not null default '', brief text not null default '', reference text not null default '', delivered boolean not null default false)",
+    );
+    await sql.query(
+      "create unique index if not exists briefing_enquiries_reference_uidx on briefing_enquiries (reference) where reference ~ '^CC-[0-9]{8}-[A-Z0-9]{4}$'",
+    );
+    await sql.query(
+      "insert into briefing_enquiries (id, name, institution, email, reference) values ('dated-1','A','Bank','a@bank.example','CC-20261231-A3TH'), ('dated-2','B','Bank','b@bank.example','CC-20261230-7K4Q'), ('old-1','C','Bank','c@bank.example','CC-unreferenced'), ('old-2','D','Bank','d@bank.example','CC-unreferenced')",
+    );
+    const base = {
+      name: "Ada Example",
+      institution: "Example Bank",
+      role: "",
+      email: "ada@bank.example",
+      corridor: "",
+      brief: "",
+      reference: "CC-7K4Q9XM2",
+    };
+    const first = await persistBriefing({ ...base, id: "new-a" }, sql);
+    assert.equal(first.stored, true);
+    if (first.stored) assert.equal(first.reference, "CC-7K4Q9XM2");
+    const second = await persistBriefing({ ...base, id: "new-b" }, sql);
+    assert.equal(second.stored, true);
+    if (second.stored) {
+      assert.match(second.reference, BRIEFING_REFERENCE_RE);
+      assert.notEqual(second.reference, "CC-7K4Q9XM2");
+    }
+    const rows = await sql.query<{ id: string; reference: string }>(
+      "select id, reference from briefing_enquiries order by id",
+    );
+    const byId = Object.fromEntries(rows.map((row) => [row.id, row.reference]));
+    assert.equal(byId["dated-1"], "CC-20261231-A3TH");
+    assert.equal(byId["dated-2"], "CC-20261230-7K4Q");
+    assert.equal(byId["old-1"], "CC-unreferenced");
+    assert.equal(byId["old-2"], "CC-unreferenced");
+    assert.equal(byId["new-a"], "CC-7K4Q9XM2");
+    assert.match(byId["new-b"] ?? "", BRIEFING_REFERENCE_RE);
+    await pg.close();
+  });
+
+  it("returns an earlier CC-YYYYMMDD-XXXX reference already stored for the same request", async () => {
+    const pg = new PGlite();
+    await pg.waitReady;
+    const sql = asSql(pg);
+    const base = {
+      name: "Ada Example",
+      institution: "Example Bank",
+      role: "",
+      email: "ada@bank.example",
+      corridor: "",
+      brief: "",
+    };
+    const created = await persistBriefing({ ...base, id: "same-1", reference: "" }, sql);
+    assert.equal(created.stored, true);
+    await sql.query("update briefing_enquiries set reference = 'CC-20261231-A3TH' where id = 'same-1'");
+    const again = await persistBriefing({ ...base, id: "same-1", reference: "CC-7K4Q9XM2" }, sql);
+    assert.equal(again.stored, true);
+    if (again.stored) assert.equal(again.reference, "CC-20261231-A3TH");
     await pg.close();
   });
 });
