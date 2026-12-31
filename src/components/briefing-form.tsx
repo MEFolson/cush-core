@@ -62,6 +62,7 @@ export function BriefingForm() {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [reference, setReference] = useState<string | null>(null);
 
   const activeTrack = TRACKS.find((t) => t.id === trackId) ?? TRACKS[0];
 
@@ -103,6 +104,10 @@ export function BriefingForm() {
         body: JSON.stringify({ ...fields, brief: taggedBrief }),
       });
       if (res.ok) {
+        const data = (await res.json().catch(() => null)) as { reference?: string } | null;
+        if (data?.reference && /^CC-[0-9]{8}-[A-Z0-9]{4}$/.test(data.reference)) {
+          setReference(data.reference);
+        }
         setSent(true);
         return;
       }
@@ -132,6 +137,9 @@ export function BriefingForm() {
           Thank you, {fields.name}. A principal will reply directly to {fields.email} with
           proposed times for your private walkthrough.
         </p>
+        {reference ? (
+          <p className="mt-3 font-mono text-sm text-ink">Reference: {reference}</p>
+        ) : null}
       </div>
     );
   }
