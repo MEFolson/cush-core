@@ -1,12 +1,11 @@
 /**
- * Browser failure path for the briefing form.
+ * Last resort browser failure path for the briefing form.
  *
- * formsubmit.co does not resolve (NXDOMAIN, checked 31 Dec 2026), so the page
- * does not post there. The visitor is offered a mailto link to
- * mfolson@cushpayments.com with the form contents filled in.
+ * When automatic storage or email delivery is unavailable, the visitor is
+ * offered a prefilled mailto link to mfolson@cushpayments.com.
  */
 
-export const FORM_SUBMIT_FALLBACK_TO = "mfolson@cushpayments.com";
+export const DIRECT_ENQUIRY_EMAIL = "mfolson@cushpayments.com";
 
 export const FALLBACK_FAILURE_MESSAGE =
   "Could not deliver automatically right now. Please write directly to mfolson@cushpayments.com.";
@@ -29,5 +28,5 @@ export function briefingMailto(fields: {
     "",
     fields.brief,
   ].join("\n");
-  return `mailto:${FORM_SUBMIT_FALLBACK_TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:${DIRECT_ENQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

@@ -1,25 +1,18 @@
 /**
- * Server-only delivery of website enquiries to a real inbox.
+ * Server-only delivery of website enquiries to a real inbox via Resend.
  *
- * Two transports, chosen at runtime from environment variables:
+ * Configure RESEND_API_KEY and ENQUIRY_FROM (a sender on a domain verified in
+ * Resend, e.g. "Cush Core <briefings@cush-core.com>").
  *
- * 1. Resend (preferred once configured). Set RESEND_API_KEY and ENQUIRY_FROM
- *    (a sender on a domain verified in Resend, e.g.
- *    "Cush Core <enquiries@cush-core.com>").
- * 2. FormSubmit.co relay (default, no account or key). The recipient must
- *    click the one-time activation email FormSubmit sends on first use.
- *    Until that click, FormSubmit refuses delivery and the form shows an
- *    error rather than a false "sent" message.
- *
- * ENQUIRY_TO overrides the recipient (default below). ENQUIRY_SITE_ORIGIN
- * overrides the canonical site origin passed to the relay. No secrets live in
- * code.
+ * ENQUIRY_TO overrides the recipient (default mfolson@cushpayments.com).
+ * ENQUIRY_SITE_ORIGIN overrides the canonical site origin included in the body.
+ * No secrets live in code.
  *
  * Submitter confirmation: when Resend is configured, a short plain confirmation
- * is also sent to the person who submitted. ENQUIRY_CONFIRM_SUBMITTER turns
- * this off when set to false, 0, no or off. It is on by default whenever
- * Resend is configured, and it is never sent through FormSubmit. A confirmation
- * failure is logged and never changes the result of the main delivery.
+ * is also sent to the person who submitted, with reply_to set to ENQUIRY_TO.
+ * ENQUIRY_CONFIRM_SUBMITTER turns this off when set to false, 0, no or off.
+ * A confirmation failure is logged and never changes the result of the main
+ * delivery.
  */
 
 export const DEFAULT_ENQUIRY_TO = "mfolson@cushpayments.com";
@@ -32,18 +25,14 @@ export type Enquiry = {
   email: string;
   /** Ordered label/value pairs rendered in the email body. */
   fields: Array<[string, string]>;
-  /**
-   * Canonical public origin of the site, sent to the relay as Origin/Referer.
-   * Kept fixed (not the preview host) so FormSubmit's one-time activation,
-   * which is tied to the sending site, carries over from preview to production.
-   */
+  /** Canonical public origin of the site. */
   origin: string;
 };
 
-export type DeliveryTransport = "resend" | "formsubmit";
+export type DeliveryTransport = "resend" | "unconfigured";
 
 export type DeliveryResult =
-  | { ok: true; transport: DeliveryTransport }
+  | { ok: true; transport: "resend" }
   | { ok: false; reason: string; transport: DeliveryTransport };
 
 function env(name: string): string | undefined {
@@ -92,15 +81,15 @@ export async function deliverEnquiry(input: Enquiry): Promise<DeliveryResult> {
   const to = env("ENQUIRY_TO") ?? DEFAULT_ENQUIRY_TO;
   const key = env("RESEND_API_KEY");
   const from = env("ENQUIRY_FROM");
-  const transport: DeliveryTransport = key && from ? "resend" : "formsubmit";
-  try {
-    if (key && from) return await viaResend(e, to, key, from);
-    // formsubmit.co is NXDOMAIN (checked 31 Dec 2026). Do not call it.
+  if (!key || !from) {
     return {
       ok: false,
-      transport: "formsubmit",
-      reason: "formsubmit.co does not resolve, so the relay cannot deliver",
+      transport: "unconfigured",
+      reason: "Resend is not configured (RESEND_API_KEY and ENQUIRY_FROM are required)",
     };
+  }
+  try {
+    return await viaResend(e, to, key, from);
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     const cause = err instanceof Error && err.cause instanceof Error ? err.cause : null;
@@ -108,7 +97,7 @@ export async function deliverEnquiry(input: Enquiry): Promise<DeliveryResult> {
     const causeText = [code, cause?.message].filter(Boolean).join(" ");
     return {
       ok: false,
-      transport,
+      transport: "resend",
       reason: causeText ? message + ": " + causeText : message,
     };
   }
@@ -138,7 +127,9 @@ export function submitterConfirmationText(name: string): string {
 }
 
 export type ConfirmationResult =
-  { status: "skipped" } | { status: "sent" } | { status: "failed"; reason: string };
+  | { status: "skipped" }
+  | { status: "sent" }
+  | { status: "failed"; reason: string };
 
 /**
  * Send the submitter a plain confirmation through Resend.
@@ -152,6 +143,7 @@ export async function sendSubmitterConfirmation(input: {
   const key = env("RESEND_API_KEY");
   const from = env("ENQUIRY_FROM");
   if (!key || !from) return { status: "skipped" };
+  const replyTo = env("ENQUIRY_TO") ?? DEFAULT_ENQUIRY_TO;
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -159,7 +151,7 @@ export async function sendSubmitterConfirmation(input: {
       body: JSON.stringify({
         from,
         to: [input.email],
-        reply_to: DEFAULT_ENQUIRY_TO,
+        reply_to: replyTo,
         subject: "Your Cush Core briefing request",
         text: submitterConfirmationText(input.name),
       }),

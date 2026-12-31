@@ -63,13 +63,13 @@ afterEach(() => {
 });
 
 describe("deliverEnquiry", () => {
-  it("does not call FormSubmit when Resend is not configured", async () => {
-    const calls = mockFetch(() => Response.json({ success: "true" }));
+  it("returns unconfigured and does not call fetch when Resend is not configured", async () => {
+    const calls = mockFetch(() => Response.json({ id: "msg_0" }));
     const result = await deliverEnquiry(enquiry());
     assert.equal(result.ok, false);
-    assert.equal(result.transport, "formsubmit");
+    assert.equal(result.transport, "unconfigured");
     assert.equal(calls.length, 0);
-    assert.match(result.ok ? "" : result.reason, /formsubmit\.co does not resolve/);
+    assert.match(result.ok ? "" : result.reason, /Resend is not configured/);
     assert.equal(DEFAULT_ENQUIRY_TO, "mfolson@cushpayments.com");
   });
 

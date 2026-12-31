@@ -50,16 +50,17 @@ Matthew Ekow Folson, Founder and Group CEO (sole founder)
 Jose Luis Caldeira, Chief Technology Officer (part-time since October 2025, not a founder)  
 Paul Singh, MLRO and Chief Compliance Officer
 
-## Briefing form email
+## Briefing form delivery and storage
 
-The briefing form posts to /api/briefing. The server emails the request to ENQUIRY_TO, which defaults to mfolson@cushpayments.com.
+The briefing form posts to /api/briefing. The server validates the request, saves it durably to the briefing_enquiries Postgres table (DATABASE_URL), emails the enquiry to ENQUIRY_TO (default mfolson@cushpayments.com) via Resend, and sends the visitor a short plain confirmation.
 
 Environment variable names. Values are set in Vercel and are not stored in this repository:
 
+- DATABASE_URL (durable Postgres connection string, e.g. Neon)
 - RESEND_API_KEY
-- ENQUIRY_FROM (sender on a domain verified in Resend)
-- ENQUIRY_TO (optional recipient override)
+- ENQUIRY_FROM (sender on a domain verified in Resend, e.g. "Cush Core <briefings@cush-core.com>")
+- ENQUIRY_TO (recipient inbox, default mfolson@cushpayments.com)
 - ENQUIRY_SITE_ORIGIN (optional)
 - ENQUIRY_CONFIRM_SUBMITTER (optional; confirmation to the submitter is on by default when Resend is configured, and off when set to false, 0, no or off)
 
-When RESEND_API_KEY and ENQUIRY_FROM are both set, delivery uses Resend. Otherwise it uses the FormSubmit relay. If the server route cannot deliver, the browser falls back to FormSubmit for mfolson@cushpayments.com, and treats the send as delivered only when the FormSubmit JSON says success is true.
+The form shows on screen success only when both the durable save and internal email succeed. If automatic delivery or storage is unavailable, the page offers a prefilled mailto link to mfolson@cushpayments.com as a last resort.

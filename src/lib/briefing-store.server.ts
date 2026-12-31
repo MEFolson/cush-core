@@ -37,11 +37,12 @@ const CREATE_TABLE = `create table if not exists briefing_enquiries (
 export async function persistBriefing(
   record: BriefingRecord,
   sqlClient?: Sql,
+  options?: { durable?: boolean },
 ): Promise<PersistResult> {
   let durable = false;
   try {
     const db = sqlClient ? null : await import("./db.ts");
-    durable = db ? db.dbSource === "neon" : false;
+    durable = options?.durable ?? (db ? db.dbSource === "neon" : false);
     const sql = sqlClient ?? (await db!.getSql());
     await sql.query(CREATE_TABLE);
     await sql.query(

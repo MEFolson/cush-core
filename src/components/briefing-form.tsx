@@ -106,9 +106,13 @@ export function BriefingForm() {
         setSent(true);
         return;
       }
-      throw new Error("Primary endpoint unavailable");
+      if (res.status === 422) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        setError(data?.error || "Please check your details and try again.");
+        return;
+      }
+      setError(FALLBACK_FAILURE_MESSAGE);
     } catch {
-      // formsubmit.co does not resolve, so there is no browser relay to try.
       setError(FALLBACK_FAILURE_MESSAGE);
     } finally {
       setSending(false);

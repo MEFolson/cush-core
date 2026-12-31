@@ -15,10 +15,11 @@ import { markBriefingDelivered, persistBriefing } from "@/lib/briefing-store.ser
 
 /**
  * POST /api/briefing
- * Saves the submission first, then tries to email it.
- * Answers { ok: true } only when the mail relay accepted it.
- * If email fails, the saved row is kept and the response stays a failure so
- * the page can show the direct email address.
+ * 1. Validate the payload.
+ * 2. Save the record durably in briefing_enquiries.
+ * 3. Email the enquiry to ENQUIRY_TO (default mfolson@cushpayments.com) via Resend.
+ * 4. Return { ok: true } only when BOTH the durable save and internal email succeed.
+ * 5. Send a short visitor confirmation (failure is logged and never fails the request).
  */
 export const Route = createFileRoute("/api/briefing")({
   server: {
@@ -108,13 +109,27 @@ export const Route = createFileRoute("/api/briefing")({
             error: "delivery_failed",
             stored: saved.stored,
             durable: saved.durable,
+            delivered: false,
           });
         }
 
         if (saved.stored) await markBriefingDelivered(requestId);
 
+        if (!saved.stored || !saved.durable) {
+          console.error(
+            `[briefing] durable storage unavailable request=${requestId} stored=${saved.stored} durable=${saved.durable} domain=${domain}`,
+          );
+          return json(502, {
+            ok: false,
+            error: "storage_failed",
+            stored: saved.stored,
+            durable: saved.durable,
+            delivered: true,
+          });
+        }
+
         console.info(
-          `[briefing] delivered request=${requestId} transport=${result.transport} domain=${domain}`,
+          `[briefing] delivered request=${requestId} transport=${result.transport} durable=true domain=${domain}`,
         );
 
         try {
