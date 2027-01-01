@@ -134,7 +134,7 @@ export function CostModelSlider({ lens = "cto", headingLevel = "h3" }: CostModel
         <div className="mt-10 grid gap-x-8 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
           <div className="border-t border-night-line pt-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
-              Legacy retail core benchmark
+              Your bank's running cost today
             </p>
             <p className="mt-3 font-display text-3xl text-night-fg">
               {formatUsdCompact(econ.legacyAnnual)}
@@ -147,14 +147,14 @@ export function CostModelSlider({ lens = "cto", headingLevel = "h3" }: CostModel
 
           <div className="border-t border-night-line pt-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-night-muted">
-              Cush Core illustrative target
+              Your bank's running cost on Cush Core
             </p>
             <p className="mt-3 font-display text-3xl text-[#86efac]">
               {formatUsdCompact(econ.cushAnnual)}
               <span className="font-sans text-sm text-night-muted"> / yr</span>
             </p>
             <p className="mt-2 text-xs text-night-muted">
-              Illustrative $1 per active account per month target architecture benchmark.
+              What your bank would spend each year to run its core on Cush Core, at about $1 per active account per month. It includes the Cush Core licence. It is not Cush's price.
             </p>
           </div>
 

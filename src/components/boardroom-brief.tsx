@@ -59,8 +59,8 @@ export function BoardroomBrief({
       "",
       "## Illustrative Operating Economics Model",
       `* Active accounts modelled: ${formatAccountsCompact(econ.accounts)}`,
-      `* Legacy retail core benchmark ($25 / account / month): ${formatUsdCompact(econ.legacyAnnual)} per year`,
-      `* Cush Core illustrative target ($1 / account / month): ${formatUsdCompact(econ.cushAnnual)} per year`,
+      `* Your bank's running cost today ($25 / account / month): ${formatUsdCompact(econ.legacyAnnual)} per year`,
+      `* Your bank's running cost on Cush Core ($1 / account / month): ${formatUsdCompact(econ.cushAnnual)} per year`,
       `* Illustrative annual delta: ${formatUsdCompact(econ.annualDelta)} per year`,
       `* Illustrative Cost of Delay (${econ.delayMonths} months): ${formatUsdCompact(econ.costOfDelay)}`,
       "",
@@ -230,13 +230,13 @@ export function BoardroomBrief({
               </p>
               <dl className="mt-4 divide-y divide-line text-sm">
                 <div className="flex items-baseline justify-between py-2.5">
-                  <dt className="text-muted">Legacy core benchmark</dt>
+                  <dt className="text-muted">Your bank's running cost today</dt>
                   <dd className="font-mono font-medium text-ink">
                     {formatUsdCompact(econ.legacyAnnual)} / yr
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between py-2.5">
-                  <dt className="text-muted">Cush Core illustrative target</dt>
+                  <dt className="text-muted">Your bank's running cost on Cush Core</dt>
                   <dd className="font-mono font-medium text-ink">
                     {formatUsdCompact(econ.cushAnnual)} / yr
                   </dd>
