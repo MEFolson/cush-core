@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { nav, sandbox, site } from "@/lib/site";
+import { nav, sandbox } from "@/lib/site";
 import { Mark } from "@/components/mark";
 
 export function SiteFooter() {
