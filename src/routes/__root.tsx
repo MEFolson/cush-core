@@ -18,6 +18,7 @@ export const Route = createRootRoute({
           "Cush Core is licensable core banking for global banks, Tier 1 institutions and central banks. Immutable ledger. Institutional mandate. Clearing and settlement on one system of record.",
       },
       { name: "theme-color", content: "#f4f1ea" },
+      { name: "apple-mobile-web-app-title", content: "Cush Core" },
       ...agentDiscoveryMeta(),
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Cush Core" },
@@ -56,6 +57,10 @@ export const Route = createRootRoute({
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: "{\"@context\":\"https://schema.org\",\"@type\":\"Organization\",\"name\":\"Cush Core\",\"url\":\"https://cush-core.com\",\"logo\":\"https://cush-core.com/brand/mark.png\",\"description\":\"Licensable, AI native core banking platform for global banks, payment companies and central banks. Post quantum by design to NIST FIPS 203 and FIPS 204, with BLAKE3 hash chains and zero RSA.\",\"founder\":{\"@type\":\"Person\",\"name\":\"Matthew Ekow Folson\"},\"sameAs\":[\"https://cushpayments.com\",\"https://github.com/MEFolson/cush-core\"]}" }}
+        />
       </head>
       <body className="min-h-dvh bg-paper font-sans text-ink">
         <PreviewHostBridge />
