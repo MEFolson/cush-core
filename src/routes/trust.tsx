@@ -26,10 +26,10 @@ export const Route = createFileRoute("/trust")({
     pageMeta({
       title: "Governance & Trust",
       description:
-        "Quantum resistant BLAKE3 ledger with zero RSA anywhere in the stack, governed agents, and principals with decades in banking. Built to be examined.",
+        "Post quantum by design to NIST FIPS 203 and FIPS 204, with BLAKE3 ledger hash chains and no RSA anywhere in our stack. Built to be examined.",
       path: "/trust",
       image: "/og-trust.jpg",
-      imageAlt: "Cush Core Cryptography and Trust: Quantum resistant BLAKE3 hash chains with zero RSA",
+      imageAlt: "Cush Core Cryptography and Trust: NIST FIPS 203 and FIPS 204 post quantum cryptography, BLAKE3 hash chains, and no RSA",
     }),
   component: TrustPage,
 });
@@ -50,16 +50,18 @@ function TrustPage() {
           <div className="lg:col-span-8">
             <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-night-signal">
               <ShieldCheck className="size-4 text-emerald-400" aria-hidden="true" />
-              Cryptographic posture · Zero RSA
+              Cryptographic posture · FIPS 203 · FIPS 204 · Zero RSA
             </p>
             <h2 className="mt-4 max-w-[22ch] font-display text-3xl font-normal leading-tight sm:text-4xl">
-              Quantum resistant from day one. No RSA anywhere in the stack.
+              Post quantum by design. No RSA anywhere in our stack.
             </h2>
             <p className="mt-4 max-w-[62ch] text-base leading-relaxed text-night-muted">
-              Against the 2026 wave of AI driven cyber attacks and &ldquo;harvest now, decrypt later&rdquo;
-              exposure, Cush Core links every posting in the Cush Blockchain using BLAKE3 hash chains,
-              which are quantum resistant. Integrity is cryptographic and continuous, not reconstructed
-              from mutable database tables.
+              Cush Core is post quantum by design. Our CTO, Jose Luis Caldeira, built it as such, to the
+              NIST post quantum standards FIPS 203 and FIPS 204. There is no RSA anywhere in our stack.
+              ML-KEM (FIPS 203) protects confidentiality against &ldquo;harvest now, decrypt later&rdquo;
+              exposure, ML-DSA (FIPS 204) provides post quantum digital signatures, and BLAKE3 hash
+              chains provide continuous, tamper evident integrity across every posting in the Cush
+              Blockchain.
             </p>
           </div>
           <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
