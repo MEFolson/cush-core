@@ -9,6 +9,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "1fOcn69bdmRvZYtdpF7VB_L7HxIUOPn2yBZbFmXCnRM" },
       {
         title: "Cush Core · Licensable core banking for global banks, Tier 1 and central banks",
       },
