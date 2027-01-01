@@ -105,9 +105,22 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
-          <p>Licensable core banking · No RSA anywhere in the stack</p>
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p>
+            © {new Date().getFullYear()} Matthew Folson trading as Cush (United Kingdom). Incorporation in progress.
+          </p>
+          <nav aria-label="Legal" className="flex flex-wrap items-center gap-4">
+            <Link to="/privacy" className="underline decoration-line underline-offset-4 hover:text-ink">
+              Privacy
+            </Link>
+            <Link to="/terms" className="underline decoration-line underline-offset-4 hover:text-ink">
+              Terms
+            </Link>
+            <Link to="/legal" className="underline decoration-line underline-offset-4 hover:text-ink">
+              Legal
+            </Link>
+            <span>No RSA anywhere in our stack</span>
+          </nav>
         </div>
       </div>
     </footer>

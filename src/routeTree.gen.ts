@@ -13,8 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BriefingRouteImport } from './routes/briefing'
 import { Route as InstitutionsRouteImport } from './routes/institutions'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
+import { Route as LegalRouteImport } from './routes/legal'
 import { Route as PlatformRouteImport } from './routes/platform'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as SandboxRouteImport } from './routes/sandbox'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TrustRouteImport } from './routes/trust'
 import { Route as ApiBriefingRouteImport } from './routes/api/briefing'
 import { Route as InsightsIndexRouteImport } from './routes/insights.index'
@@ -41,14 +44,29 @@ const IntelligenceRoute = IntelligenceRouteImport.update({
   path: '/intelligence',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LegalRoute = LegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlatformRoute = PlatformRouteImport.update({
   id: '/platform',
   path: '/platform',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SandboxRoute = SandboxRouteImport.update({
   id: '/sandbox',
   path: '/sandbox',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TrustRoute = TrustRouteImport.update({
@@ -83,8 +101,11 @@ export interface FileRoutesByFullPath {
   '/briefing': typeof BriefingRoute
   '/institutions': typeof InstitutionsRoute
   '/intelligence': typeof IntelligenceRoute
+  '/legal': typeof LegalRoute
   '/platform': typeof PlatformRoute
+  '/privacy': typeof PrivacyRoute
   '/sandbox': typeof SandboxRoute
+  '/terms': typeof TermsRoute
   '/trust': typeof TrustRoute
   '/api/briefing': typeof ApiBriefingRoute
   '/insights/cush-blockchain': typeof InsightsCushBlockchainRoute
@@ -96,8 +117,11 @@ export interface FileRoutesByTo {
   '/briefing': typeof BriefingRoute
   '/institutions': typeof InstitutionsRoute
   '/intelligence': typeof IntelligenceRoute
+  '/legal': typeof LegalRoute
   '/platform': typeof PlatformRoute
+  '/privacy': typeof PrivacyRoute
   '/sandbox': typeof SandboxRoute
+  '/terms': typeof TermsRoute
   '/trust': typeof TrustRoute
   '/api/briefing': typeof ApiBriefingRoute
   '/insights/cush-blockchain': typeof InsightsCushBlockchainRoute
@@ -110,8 +134,11 @@ export interface FileRoutesById {
   '/briefing': typeof BriefingRoute
   '/institutions': typeof InstitutionsRoute
   '/intelligence': typeof IntelligenceRoute
+  '/legal': typeof LegalRoute
   '/platform': typeof PlatformRoute
+  '/privacy': typeof PrivacyRoute
   '/sandbox': typeof SandboxRoute
+  '/terms': typeof TermsRoute
   '/trust': typeof TrustRoute
   '/api/briefing': typeof ApiBriefingRoute
   '/insights/cush-blockchain': typeof InsightsCushBlockchainRoute
@@ -125,8 +152,11 @@ export interface FileRouteTypes {
     | '/briefing'
     | '/institutions'
     | '/intelligence'
+    | '/legal'
     | '/platform'
+    | '/privacy'
     | '/sandbox'
+    | '/terms'
     | '/trust'
     | '/api/briefing'
     | '/insights/cush-blockchain'
@@ -138,8 +168,11 @@ export interface FileRouteTypes {
     | '/briefing'
     | '/institutions'
     | '/intelligence'
+    | '/legal'
     | '/platform'
+    | '/privacy'
     | '/sandbox'
+    | '/terms'
     | '/trust'
     | '/api/briefing'
     | '/insights/cush-blockchain'
@@ -151,8 +184,11 @@ export interface FileRouteTypes {
     | '/briefing'
     | '/institutions'
     | '/intelligence'
+    | '/legal'
     | '/platform'
+    | '/privacy'
     | '/sandbox'
+    | '/terms'
     | '/trust'
     | '/api/briefing'
     | '/insights/cush-blockchain'
@@ -165,8 +201,11 @@ export interface RootRouteChildren {
   BriefingRoute: typeof BriefingRoute
   InstitutionsRoute: typeof InstitutionsRoute
   IntelligenceRoute: typeof IntelligenceRoute
+  LegalRoute: typeof LegalRoute
   PlatformRoute: typeof PlatformRoute
+  PrivacyRoute: typeof PrivacyRoute
   SandboxRoute: typeof SandboxRoute
+  TermsRoute: typeof TermsRoute
   TrustRoute: typeof TrustRoute
   ApiBriefingRoute: typeof ApiBriefingRoute
   InsightsCushBlockchainRoute: typeof InsightsCushBlockchainRoute
@@ -204,6 +243,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntelligenceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/legal': {
+      id: '/legal'
+      path: '/legal'
+      fullPath: '/legal'
+      preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/platform': {
       id: '/platform'
       path: '/platform'
@@ -211,11 +257,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlatformRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sandbox': {
       id: '/sandbox'
       path: '/sandbox'
       fullPath: '/sandbox'
       preLoaderRoute: typeof SandboxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/trust': {
@@ -261,8 +321,11 @@ const rootRouteChildren: RootRouteChildren = {
   BriefingRoute: BriefingRoute,
   InstitutionsRoute: InstitutionsRoute,
   IntelligenceRoute: IntelligenceRoute,
+  LegalRoute: LegalRoute,
   PlatformRoute: PlatformRoute,
+  PrivacyRoute: PrivacyRoute,
   SandboxRoute: SandboxRoute,
+  TermsRoute: TermsRoute,
   TrustRoute: TrustRoute,
   ApiBriefingRoute: ApiBriefingRoute,
   InsightsCushBlockchainRoute: InsightsCushBlockchainRoute,
